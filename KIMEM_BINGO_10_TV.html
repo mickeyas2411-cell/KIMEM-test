@@ -615,35 +615,39 @@ justify-self:center!important
 #kimem-small-bingo-notice{position:fixed!important;z-index:99999!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;max-width:82vw!important;width:max-content!important;min-width:0!important;min-height:0!important;height:auto!important;padding:11px 18px!important;font-size:12px!important;line-height:18px!important;background:#112540!important;border:1px solid #e3ba61!important;border-radius:11px!important;box-shadow:0 10px 30px #0009!important;color:#ffe1a0!important;pointer-events:none!important}
 #kimem-small-bingo-notice.visible{opacity:1!important;visibility:visible!important;transform:translate(-50%,-50%)!important}
 </style><style id="qimem-tv-16x9">
-/* QIMEM BINGO 10 TV DISPLAY — 16:9 presentation layer.
-   Original game visuals and authoritative draw synchronization are retained.
-   This file is separate; the source game file is not modified. */
-html,body{width:100%;height:100%;overflow:hidden!important}
-body>.w-full.h-\\[100dvh\\]{width:100vw!important;height:100vh!important;max-width:none!important}
-@media (min-aspect-ratio: 16/9){
- body>.w-full.h-\\[100dvh\\]{height:100vh!important}
- #live-main{display:flex!important;flex-direction:column!important;gap:8px!important;padding:8px 1.2vw!important;overflow:hidden!important}
- #live-main>.stats-panel{flex:0 0 auto!important;min-height:64px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:8px 12px!important}
- #live-main>.bonus-row{display:none!important}
- #live-main>.live-layout{display:block!important;flex:1 1 auto!important;min-height:0!important;overflow:hidden!important}
- #live-main>.live-layout>div{display:block!important;height:100%!important;min-height:0!important}
- #live-main .live-stage{height:100%!important;min-height:0!important;display:grid!important;grid-template-rows:auto minmax(170px,29vh) minmax(0,1fr)!important;gap:8px!important;padding:10px 1vw!important}
- #live-main .draw-compact{grid-template-columns:minmax(0,1fr) minmax(190px,22vw)!important;gap:14px!important;min-height:0!important}
- #live-main .machine.digital-machine{height:100%!important;min-height:170px!important;max-height:29vh!important}
- #live-main .digital-side{min-width:0!important}
- #live-main .digital-side-card{height:100%!important;min-height:0!important}
- #live-main .digital-number{font-size:clamp(90px,12vh,180px)!important}
- #live-main #number-board{height:100%!important;min-height:0!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;overflow:hidden!important}
- #live-main #number-board .board-column{display:grid!important;grid-template-rows:30px repeat(15,minmax(0,1fr))!important;gap:4px!important;min-height:0!important}
- #live-main #number-board .board-letter{height:auto!important;font-size:clamp(18px,2vw,30px)!important}
- #live-main #number-board .board-number{height:auto!important;min-height:0!important;font-size:clamp(14px,1.4vw,24px)!important;border-radius:7px!important}
- #live-main #called-total,#kimem-cards-mount{display:none!important}
- body>.w-full.h-\\[100dvh\\]>div:first-child{padding:10px 1.4vw!important}
- .stage-top .stage-title{font-size:clamp(16px,1.4vw,26px)!important}
-}
-@media (max-aspect-ratio: 16/9){
+/* QIMEM BINGO TV — landscape 16:9 display. Keep original game data and live server sync. */
+html,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden!important}
+body>div.w-full.h-\\[100dvh\\]{width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-width:none!important;overflow:hidden!important}
+#live-main{width:100%!important;height:calc(100dvh - 54px)!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:7px!important;padding:7px 1.1vw!important;overflow:hidden!important;box-sizing:border-box!important}
+#live-main>.stats-panel{display:grid!important;flex:0 0 auto!important;min-height:58px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:7px 12px!important}
+#live-main>.bonus-row{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;flex:0 0 auto!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;min-height:46px!important;height:auto!important;max-height:none!important;overflow:visible!important}
+#live-main>.bonus-row>button{display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important;min-height:42px!important;height:auto!important;padding:5px 9px!important;align-items:center!important;gap:8px!important}
+#live-main>.bonus-row>button>div:first-child{width:29px!important;height:29px!important;flex:0 0 29px!important}
+#live-main>.bonus-row>button>div:last-child>div:first-child{font-size:clamp(9px,.75vw,13px)!important}
+#live-main>.bonus-row>button>div:last-child>div:last-child{font-size:clamp(12px,1vw,18px)!important}
+#live-main>.live-layout{display:block!important;flex:1 1 0!important;min-height:0!important;height:auto!important;overflow:hidden!important}
+#live-main>.live-layout>div{display:block!important;height:100%!important;min-height:0!important}
+#live-main .live-stage{height:100%!important;min-height:0!important;display:grid!important;grid-template-rows:auto minmax(150px,27%) minmax(0,1fr)!important;gap:7px!important;padding:9px 1vw!important;overflow:hidden!important}
+#live-main .draw-compact{grid-template-columns:minmax(0,1fr) minmax(170px,21vw)!important;gap:12px!important;min-height:0!important}
+#live-main .machine.digital-machine{height:100%!important;min-height:140px!important;max-height:none!important}
+#live-main .digital-side{min-width:0!important}
+#live-main .digital-side-card{height:100%!important;min-height:0!important}
+#live-main .digital-number{font-size:clamp(76px,11vh,170px)!important}
+#live-main #number-board{height:100%!important;min-height:0!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;overflow:hidden!important}
+#live-main #number-board .board-column{display:grid!important;grid-template-rows:26px repeat(15,minmax(0,1fr))!important;gap:3px!important;min-height:0!important}
+#live-main #number-board .board-letter{height:auto!important;font-size:clamp(16px,1.7vw,28px)!important}
+#live-main #number-board .board-number{height:auto!important;min-height:0!important;font-size:clamp(12px,1.25vw,22px)!important;border-radius:6px!important}
+#live-main #called-total{display:none!important}
+#live-main #kimem-cards-mount{display:none!important}
+.stage-top .stage-title{font-size:clamp(15px,1.3vw,25px)!important}
+@media (max-aspect-ratio: 1/1){
+ body{overflow:auto!important}
+ body>div.w-full.h-\\[100dvh\\]{height:auto!important;min-height:100dvh!important;overflow:visible!important}
+ #live-main{height:auto!important;min-height:calc(100dvh - 54px)!important;overflow:visible!important}
+ #live-main>.bonus-row{display:grid!important}
+ #live-main>.live-layout{overflow:visible!important;flex:1 1 auto!important}
+ #live-main .live-stage{height:auto!important;min-height:600px!important}
  #live-main #kimem-cards-mount{display:none!important}
- #live-main>.bonus-row{display:none!important}
 }
 </style></head><body class="cosmic-bg"><div class="w-full h-[100dvh] bg-[#020716] flex flex-col overflow-hidden"><div class="flex items-center justify-between px-3.5 py-2.5 bg-[#02081a]/90 border-b border-blue-900/40 shrink-0"><button onclick="location.href='./KIMEM_BINGO_Game_Lobby.html?sync=1&returned=1&v=20261021r2'" class="text-cyan-400 font-semibold text-xs"><i class="fa-solid fa-arrow-left mr-1.5"></i>LOBBY</button><span class="text-xs font-black tracking-widest text-amber-400">KIMEM • LIVE GAME</span><span class="text-[10px] text-emerald-400 font-bold">● LIVE DRAW</span></div><main class="flex-1 min-h-0 overflow-hidden px-2 py-1 space-y-1 pb-1" id="live-main">
 <div class="neon-panel rounded-lg grid grid-cols-5 gap-0.5 text-center items-center stats-panel"><div><i class="fa-solid fa-gamepad stat-icon text-sky-400"></i><div class="stat-label">GAME ID</div><div class="stat-value" style="font-size:11px;white-space:nowrap;letter-spacing:-0.35px"><span style="color:#fbbf24">AA</span>000000</div></div><div class="border-l border-blue-900/50"><i class="fa-solid fa-money-bill-wave stat-icon text-amber-400"></i><div class="stat-label">DERASH</div><div class="stat-value text-amber-400" id="kimem-verified-sales">— ETB</div></div><div class="border-l border-blue-900/50"><i class="fa-solid fa-users stat-icon text-cyan-300"></i><div class="stat-label">PLAYERS</div><div class="stat-value" id="kimem-verified-players">—</div></div><div class="border-l border-blue-900/50"><i class="fa-solid fa-coins stat-icon text-amber-400"></i><div class="stat-label">STAKE</div><div class="stat-value text-amber-400">10 ETB</div></div><div class="border-l border-blue-900/50"><i class="fa-solid fa-circle-dot stat-icon text-yellow-300"></i><div class="stat-label">BALLS DRAWN</div><div id="countdown" class="stat-value text-yellow-300">0/75</div></div></div>
