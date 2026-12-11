@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QIMEM BINGO 10 · Cashier</title>
+<style>
+:root{color-scheme:dark;--bg:#050b1a;--panel:#0b1730;--line:#20385f;--gold:#f4bd4f;--muted:#91a4c5;--blue:#2367d9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17366c 0,transparent 55%),var(--bg);color:#f6f8ff;font:15px Inter,system-ui,-apple-system,sans-serif;min-height:100vh}
+header{height:76px;border-bottom:1px solid #1c3153;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,54px);background:#071126cc}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ffe18a,#b97819);display:grid;place-items:center;color:#241704;font-weight:1000;font-size:21px;box-shadow:0 5px 22px #e5a52d35}.brand strong{letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+.pill{border:1px solid #375078;border-radius:30px;padding:8px 13px;color:#b9c9e4;font-size:12px}.wrap{max-width:1160px;margin:0 auto;padding:36px 22px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2.5px;font-weight:800}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}.heading h1{font-size:clamp(27px,4vw,42px);margin:9px 0 5px}.heading p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:20px}.panel{background:linear-gradient(145deg,#0e1d39,#091329);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 50px #0003}.panel h2{font-size:16px;margin:0 0 20px}.live-state{display:flex;align-items:center;gap:9px;color:#9db3d6;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#d99b32;box-shadow:0 0 12px #d99b32}
+.playarea{min-height:310px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #253d65;border-radius:16px;background:radial-gradient(circle at 50% 35%,#18346177,transparent 60%),#08152b;padding:24px}
+.counter{font-size:clamp(72px,12vw,112px);font-weight:900;line-height:1;color:var(--gold);text-shadow:0 0 35px #e8a72c55;font-variant-numeric:tabular-nums}.counter.ready{font-size:30px;letter-spacing:2px}.playhint{color:#9db0d0;margin:16px 0 22px;font-size:13px}.play{border:0;border-radius:13px;padding:16px 34px;background:linear-gradient(110deg,#f6cf70,#d99426);color:#241703;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 8px 28px #d9942640;min-width:220px}.play:disabled{opacity:.55;cursor:not-allowed}.secondary{display:block;margin:15px auto 0;color:#b4c7e7;background:none;border:0;text-decoration:underline;cursor:pointer}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:16px;border-radius:13px;background:#09152a;border:1px solid #1c3152}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;margin-top:8px;font-size:20px}.note{margin-top:18px;padding:13px 14px;border-radius:12px;background:#211b10;border:1px solid #6b4d20;color:#e9c77e;font-size:12px;line-height:1.65}.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.link{border:1px solid #314a70;border-radius:10px;padding:11px 14px;color:#dbe7ff;text-decoration:none;font-size:12px}.link:hover{border-color:var(--gold)}
+footer{max-width:1160px;margin:0 auto;padding:0 22px 30px;color:#637797;font-size:11px;display:flex;justify-content:space-between}
+@media(max-width:760px){header{height:66px}.grid{grid-template-columns:1fr}.wrap{padding-top:25px}.heading{align-items:start;flex-direction:column}.panel{padding:18px}.playarea{min-height:280px}footer{gap:10px;flex-direction:column}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">Q</div><div><strong>QIMEM BINGO 10</strong><small>CASHIER CONTROL</small></div></div><span class="pill">CASHIER · CONTROL PANEL</span></header>
+<main class="wrap">
+ <div class="heading"><div><div class="eyebrow">GAME OPERATIONS</div><h1>የጨዋታ መቆጣጠሪያ</h1><p>የጨዋታውን ማስጀመሪያ ከካሸር ይቆጣጠሩ።</p></div><div class="live-state"><span class="dot"></span><span id="status">READY · ለመጀመር ዝግጁ</span></div></div>
+ <div class="grid">
+  <section class="panel"><h2>▶ የጨዋታ ማስጀመሪያ</h2><div class="playarea"><div id="counter" class="counter ready">READY</div><div id="hint" class="playhint">Play ሲጫኑ 5 ሰከንድ ቆጠራ ይጀምራል።</div><button id="play" class="play">▶ &nbsp; PLAY · ጨዋታ ጀምር</button><button id="cancel" class="secondary" hidden>ቆጠራውን አቁም</button></div>
+   <div class="links"><a class="link" href="https://luminous-seed-ju8g8fp.shipstatic.com" target="_blank" rel="noopener">TV Display በተለየ መስኮት ክፈት ↗</a></div>
+  </section>
+  <aside class="panel"><h2>የክፍለ ጨዋታ መረጃ</h2><div class="stats"><div class="stat"><small>GAME</small><strong>BINGO 10</strong></div><div class="stat"><small>DISPLAY</small><strong>16:9 TV</strong></div><div class="stat"><small>START COUNTDOWN</small><strong>5 → 1</strong></div><div class="stat"><small>CONTROL</small><strong>Cashier</strong></div></div><div class="note"><b>የግንኙነት ማስታወሻ</b><br>ይህ የካሸር መጀመሪያ ስክሪን ነው። የPlay ቆጠራው ሲጨርስ TV Displayን ይከፍታል። የጨዋታውን የሰርቨር ራውንድ በቀጥታ ማስጀመር ግን ከተለየ የCashier–TV የቁጥጥር API ጋር ሲገናኝ ይሰራል።</div></aside>
+ </div>
+</main><footer><span>QIMEM · BINGO 10 CASHIER</span><span>Independent cashier interface · Original game files untouched</span></footer>
+<script>
+const play=document.getElementById('play'),cancel=document.getElementById('cancel'),counter=document.getElementById('counter'),hint=document.getElementById('hint'),status=document.getElementById('status');
+const tvUrl='https://luminous-seed-ju8g8fp.shipstatic.com';
+let timer=null,remaining=5;
+function reset(){clearInterval(timer);timer=null;remaining=5;counter.textContent='READY';counter.className='counter ready';hint.textContent='Play ሲጫኑ 5 ሰከንድ ቆጠራ ይጀምራል።';status.textContent='READY · ለመጀመር ዝግጁ';play.disabled=false;cancel.hidden=true;play.hidden=false;}
+play.addEventListener('click',()=>{
+ const tv=window.open('about:blank','qimemBingo10TV');
+ if(!tv){status.textContent='POP-UP BLOCKED · TV አልተከፈተም';hint.textContent='እባክዎ ለዚህ ገጽ pop-up ይፍቀዱ እና እንደገና Play ይጫኑ።';return;}
+ play.disabled=true;cancel.hidden=false;play.hidden=true;remaining=5;counter.className='counter';counter.textContent=remaining;hint.textContent='ጨዋታው ለመክፈት በመቁጠር ላይ ነው…';status.textContent='COUNTDOWN IN PROGRESS';
+ timer=setInterval(()=>{
+  remaining--;
+  if(remaining>0){counter.textContent=remaining;return;}
+  clearInterval(timer);timer=null;counter.textContent='GO!';hint.textContent='TV Display እየተከፈተ ነው…';status.textContent='TV DISPLAY OPENING';
+  tv.location.href=tvUrl;
+  setTimeout(()=>{counter.textContent='TV';counter.className='counter ready';hint.textContent='TV Display ተከፍቷል። የሰርቨር ራውንድ ቁጥጥር ቀጣይ የintegration ደረጃ ነው።';status.textContent='DISPLAY LAUNCHED';cancel.hidden=true;play.hidden=false;play.disabled=false;play.textContent='↻ እንደገና አስጀምር';},700);
+ },1000);
+});
+cancel.addEventListener('click',()=>{if(timer)clearInterval(timer);reset();});
+</script></body></html>
