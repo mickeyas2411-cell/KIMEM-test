@@ -4503,6 +4503,95 @@ body.menu-open{
  #appView #matches .match .more-markets-btn.compact span:last-child{font-size:13px!important}
 }
 
+
+/* R5: remove top-leagues presentation, unify Match Markets with KIMEM palette.
+   The slider DOM remains available to existing render and event functions. */
+#appView .content > .slider-wrap{display:none!important}
+#fullPage:has(> #fullPageBody > .market-page-hero){
+  background:#f5efe3!important;color:#30231b!important;
+}
+#fullPage:has(> #fullPageBody > .market-page-hero) > .full-page-head{
+  background:linear-gradient(100deg,#493326,#30231b)!important;
+  border-bottom:1px solid #bf932a!important;
+  color:#fcfcf7!important;box-shadow:none!important;
+  min-height:54px;padding:7px 10px;gap:8px;backdrop-filter:none;
+}
+#fullPage:has(> #fullPageBody > .market-page-hero) .full-back{
+  width:34px;height:34px;border:1px solid #dfc57b66!important;
+  background:#ffffff0c!important;color:#fcfcf7!important;border-radius:6px;
+}
+#fullPage:has(> #fullPageBody > .market-page-hero) .full-title-wrap small{
+  color:#dfc57b!important;font-size:8px;letter-spacing:1px;
+}
+#fullPage:has(> #fullPageBody > .market-page-hero) #fullPageTitle{
+  color:#fcfcf7!important;font-size:17px;font-weight:750;
+}
+#fullPage:has(> #fullPageBody > .market-page-hero) .full-page-balance{
+  background:#ffffff0c!important;border:1px solid #dfc57b66!important;
+  border-radius:6px;padding:5px 8px;
+}
+#fullPage:has(> #fullPageBody > .market-page-hero) .full-page-balance small{color:#eadfcf!important;font-size:8px}
+#fullPage:has(> #fullPageBody > .market-page-hero) #fullPageBalance{color:#dfc57b!important;font-size:12px}
+#fullPageBody:has(> .market-page-hero){padding-top:8px;padding-left:7px;padding-right:7px;color:#30231b!important}
+#fullPageBody > .market-page-hero{
+  background:linear-gradient(145deg,#fffdf8,#ece1ca)!important;
+  border:1px solid #d9c9a5!important;border-radius:8px;
+  padding:11px;box-shadow:none!important;color:#30231b!important;
+}
+#fullPageBody .market-page-league{color:#786957!important;font-size:10px;font-weight:650}
+#fullPageBody .market-page-match{gap:5px;margin-top:12px}
+#fullPageBody .market-page-team{color:#30231b!important;font-size:13px;font-weight:750;gap:5px}
+#fullPageBody .market-page-team-name{white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+#fullPageBody .market-page-team .club-crest{background:#fff!important;border:1px solid #d9c9a5!important;box-shadow:none!important;border-radius:6px;width:29px;height:29px;flex-basis:29px}
+#fullPageBody .market-page-team .club-crest img{width:24px;height:24px}
+#fullPageBody .market-page-team .crest-fallback{color:#87601d!important}
+#fullPageBody .market-page-score{color:#493326!important;font-size:20px;min-width:50px}
+#fullPageBody .market-page-score small{color:#786957!important;font-size:9px}
+#fullPageBody > .market-tabs{
+  margin:9px 0 7px;gap:4px;padding:0 0 3px;
+  border-bottom:1px solid #d9c9a5;scrollbar-width:none;
+}
+#fullPageBody > .market-tabs::-webkit-scrollbar{display:none}
+#fullPageBody .market-tab{
+  background:#fcfcf7!important;color:#493326!important;
+  border:1px solid #d9c9a5!important;border-radius:5px;
+  padding:8px 11px;font-size:11px;font-weight:650;min-height:34px;
+}
+#fullPageBody .market-tab.active{
+  background:#493326!important;color:#fcfcf7!important;border-color:#493326!important;
+  box-shadow:inset 0 -2px #dfc57b;
+}
+#fullPageBody > .market-groups{gap:6px}
+#fullPageBody .market-group{
+  background:#fcfcf7!important;border:1px solid #d9c9a5!important;
+  border-radius:5px;box-shadow:none!important;
+}
+#fullPageBody .market-group-head{
+  background:#ece1ca!important;border-bottom:1px solid #d9c9a5!important;
+  padding:8px 9px;min-height:32px;
+}
+#fullPageBody .market-group-head b{color:#30231b!important;font-size:12px;font-weight:750}
+#fullPageBody .market-group-head span{color:#786957!important;font-size:9px}
+#fullPageBody .market-selection-grid{padding:5px;gap:4px}
+#fullPageBody .market-selection-grid .market-odd{
+  background:#f5efe3!important;border:1px solid #e0d3bd!important;
+  color:#493326!important;border-radius:4px;min-height:37px;
+  padding:6px 8px;font-size:11px;font-weight:650;box-shadow:none!important;
+}
+#fullPageBody .market-selection-grid .market-odd span{color:#786957!important;font-size:11px}
+#fullPageBody .market-selection-grid .market-odd strong{color:#30231b!important;font-size:13px;font-weight:750}
+#fullPageBody .market-selection-grid .market-odd.selected{
+  background:#dfc57b!important;border-color:#bf932a!important;color:#30231b!important;
+}
+#fullPageBody .market-selection-grid .market-odd.selected span,
+#fullPageBody .market-selection-grid .market-odd.selected strong{color:#30231b!important}
+#fullPageBody .market-selection-grid .market-odd:disabled{opacity:.55}
+#fullPageBody > .market-page-note{
+  color:#786957!important;background:#fcfcf7!important;
+  border:1px solid #d9c9a5!important;border-radius:5px;
+  padding:9px;font-size:10px;line-height:1.5;
+}
+
 </style>
 </head>
 <body>
