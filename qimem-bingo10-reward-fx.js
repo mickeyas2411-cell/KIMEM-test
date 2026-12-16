@@ -3,9 +3,12 @@
 'use strict';
 const root=document.getElementById('lobby-main')||document.getElementById('live-main');
 const row=root?.querySelector('.bonus-row');
-if(!row)return;
+if(!root)return;
 const kinds=['daily','weekly','jackpot'];
-const buttons=[...row.children].filter(e=>e.tagName==='BUTTON');
+const buttons=row?[...row.children].filter(e=>e.tagName==='BUTTON'):[];
+// Broadcast TV moves the same three reward buttons into its header before this script runs.
+// Keep the approved layout; attach effects to those original, relocated buttons.
+if(buttons.length!==3)buttons.splice(0,buttons.length,...[...root.querySelectorAll('.tv-bonus-metric')].filter(e=>e.tagName==='BUTTON'));
 if(buttons.length!==3)return;
 const target=Object.fromEntries(kinds.map((k,i)=>[k,buttons[i]]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
