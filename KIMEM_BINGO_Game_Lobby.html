@@ -351,7 +351,7 @@ function kimemSyncRender(){
  window.location.href='./KIMEM_BINGO_Live_Game.html?cards='+encodeURIComponent(ids.join(','))+'&sync=1&v=20261021r2';
 }
 
-async function kimemRefreshVerifiedMoney(roundCode){
+async function kimemRefreshVerifiedMoney(roundCode,phase){
  if(!/^AA[0-9]{6}$/.test(roundCode||''))return;
  try{
   const response=await fetch('https://qimem-pay.mickeyas2411.workers.dev/api/v1/public/bingo10/stats?round='+encodeURIComponent(roundCode),{cache:'no-store'});
@@ -362,6 +362,7 @@ async function kimemRefreshVerifiedMoney(roundCode){
   const sales=document.getElementById('kimem-verified-sales');
   if(player)player.textContent=d.players.toLocaleString('en-US');
   if(sales)sales.textContent=d.derash.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ETB';
+  if(d.rewardData&&Number.isInteger(d.paidParticipants))window.dispatchEvent(new CustomEvent('qimem:verified-rewards',{detail:{...d.rewardData,roundCode:d.roundCode,phase,paidParticipants:d.paidParticipants}}));
   const funds=d.funds;
   if(funds&&['daily','weekly','jackpot'].every(k=>typeof funds[k]==='number'&&Number.isFinite(funds[k]))){
    const buttons=[...document.querySelectorAll('button')];
@@ -387,7 +388,7 @@ async function kimemSyncPoll(){
   const salesNode=document.getElementById('kimem-verified-sales');
   // Financial figures are supplied only by the verified purchase endpoint.
   // Do not overwrite them with unrelated draw-service counters.
-  kimemRefreshVerifiedMoney(r.gameId);
+  kimemRefreshVerifiedMoney(r.gameId,r.phase);
   kimemSyncRound=r;
   kimemOnRoundCardChange(r.gameId);
   kimemRefreshGlobalCardLocks(r.gameId);
@@ -488,5 +489,5 @@ function init(){
  syncTelegramViewport();window.addEventListener('resize',syncTelegramViewport);window.visualViewport?.addEventListener('resize',syncTelegramViewport);
  refreshLobbyBalance();updateUI();if(kimemSyncEnabled)kimemStartSyncedLobby();else{startTimer();kimemStartGameIdOnlySync();}
 }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-</script><script src="./qimem-bingo10-reward-fx.js" defer></script></body></html>
+</script><script src="./qimem-bingo10-reward-fx.js?v=20261216-burst3s" defer></script></body></html>
 

@@ -1261,7 +1261,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  const endpoint='https://kimem-bingo-backend.mickeyas2411.workers.dev/api/bingo/round?stake=10';
 
 let kimemVerifiedMoneyLastAt=0,kimemVerifiedMoneyLastRound='',kimemVerifiedMoneyBusy=false;
-async function kimemRefreshVerifiedMoney(roundCode){
+async function kimemRefreshVerifiedMoney(roundCode,phase){
  if(!/^AA[0-9]{6}$/.test(roundCode||''))return;
  const now=Date.now();
  // Finance figures are secondary to the live draw: refresh at most once per 7s,
@@ -1290,6 +1290,7 @@ async function kimemRefreshVerifiedMoney(roundCode){
    try{sessionStorage.removeItem('kimemSelectedCards')}catch(e){}
    cards();
   }
+  if(d.rewardData&&Number.isInteger(d.paidParticipants))window.dispatchEvent(new CustomEvent('qimem:verified-rewards',{detail:{...d.rewardData,roundCode:d.roundCode,phase,paidParticipants:d.paidParticipants}}));
   const funds=d.funds;
   if(funds&&['daily','weekly','jackpot'].every(k=>typeof funds[k]==='number'&&Number.isFinite(funds[k]))){
    const buttons=[...document.querySelectorAll('button')];
@@ -1354,7 +1355,7 @@ async function kimemRefreshVerifiedMoney(roundCode){
   const salesNode=document.getElementById('kimem-verified-sales');
   // Financial figures are supplied only by the verified purchase endpoint.
   // Do not overwrite them with unrelated draw-service counters.
-  kimemRefreshVerifiedMoney(r.gameId);
+  kimemRefreshVerifiedMoney(r.gameId,r.phase);
   if(activeRound!==null&&activeRound!==r.roundNumber){
     if(!redirecting){redirecting=true;location.replace('./KIMEM_BINGO_Game_Lobby.html?sync=1&returned=1&v=20261021r2')}
     return;
@@ -1520,4 +1521,4 @@ async function kimemRefreshVerifiedMoney(roundCode){
 #kimem-winner-overlay.kimem-multi-winners #kimem-winner-card .play-cell{
  height:clamp(22px,5.7vw,30px)!important;font-size:clamp(10px,3.1vw,13px)!important;
 }
-</style><script src="./qimem-bingo10-reward-fx.js" defer></script></body></html>
+</style><script src="./qimem-bingo10-reward-fx.js?v=20261216-burst3s" defer></script></body></html>
