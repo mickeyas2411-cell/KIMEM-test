@@ -4592,6 +4592,92 @@ body.menu-open{
   padding:9px;font-size:10px;line-height:1.5;
 }
 
+
+/* R7: warm cream sports dashboard and left-side league navigation.
+   Retain the current brand, compact table and existing event handlers. */
+#appView{background:#f5efe3!important;color:#30231b!important}
+#appView .topbar{
+  background:linear-gradient(180deg,#fffaf0,#eee3ce)!important;
+  color:#30231b!important;border-bottom:1px solid #d4c2a0!important;
+  box-shadow:none!important;
+}
+#appView .topbar .brand span{color:#30231b!important}
+#appView .topbar .brand small{color:#79591f!important}
+#appView .topbar .icon-btn,
+#appView .topbar .balance-box,
+#appView .topbar .wallet-chip{
+  background:#fffcf5!important;color:#493326!important;
+  border:1px solid #d8c8aa!important;box-shadow:none!important;
+}
+#appView .topbar .balance-box b{color:#30231b!important}
+#appView .topbar .balance-box small{color:#79591f!important}
+#appView .topbar .wallet-chip.deposit{
+  background:#dfc57b!important;border-color:#bc984a!important;color:#30231b!important;
+}
+#appView .topbar .wallet-chip.withdraw{color:#493326!important}
+#appView .topbar .search input{background:#fffcf5!important;border-color:#d8c8aa!important;color:#30231b!important}
+#appView .topbar .search input::placeholder{color:#786957!important}
+#appView .content .display-footer{background:#eee3ce!important;color:#493326!important;border-color:#d4c2a0!important}
+#appView .content .upload-label{background:#fffcf5!important;color:#493326!important;border-color:#d8c8aa!important}
+#appView #sidebar{background:#f5efe3!important;border-color:#d8c8aa!important;color:#30231b!important}
+#appView #sidebar .side-title{color:#79591f!important}
+#appView #sidebar .side-btn,
+#appView #sidebar .league-btn,
+#appView #sidebar .country-toggle,
+#appView #sidebar .league-copy b{color:#493326!important}
+#appView #sidebar .league-copy small,
+#appView #sidebar .country-toggle small,
+#appView #sidebar .country-chevron{color:#786957!important}
+#appView #sidebar .country-group,
+#appView #sidebar .country-flag,
+#appView #sidebar .country-leagues .league-btn{
+  background:#fffcf5!important;border-color:#d8c8aa!important;
+}
+#appView #sidebar .side-btn:hover,
+#appView #sidebar .league-btn:hover,
+#appView #sidebar .side-btn.active,
+#appView #sidebar .league-btn.active{background:#eaddc1!important;color:#30231b!important}
+#appView #sidebar .country-scroll{scrollbar-color:#c9b58e transparent}
+#appView #sidebar .country-scroll::-webkit-scrollbar-thumb{background:#c9b58e}
+#appView .content .filter-row #menuBtn{display:none!important}
+@media(max-width:760px){
+  #appView .topbar{grid-template-columns:minmax(86px,1fr) minmax(70px,auto) repeat(4,29px)!important;gap:3px!important}
+  #appView .topbar .wallet-chip,
+  #appView .topbar #notifyBtn,
+  #appView .topbar #profileBtn{width:29px!important;min-width:29px!important;height:29px!important;min-height:29px!important}
+  #appView .content .filter-row{
+    background:#eee3ce!important;border-bottom:1px solid #d4c2a0!important;min-height:38px!important;
+  }
+  #appView .content .filter-row .filter{
+    flex:1 1 auto!important;min-width:0;padding:7px 5px!important;color:#493326!important;
+  }
+  #appView .content .filter-row .filter.active{
+    color:#79591f!important;border-bottom-color:#a77e2d!important;
+    background:#f9f2e4!important;
+  }
+  #appView .content .filter-row #menuBtn{
+    order:-1;display:grid!important;place-items:center!important;flex:0 0 38px!important;
+    width:38px!important;min-width:38px!important;height:auto!important;min-height:38px!important;
+    border:0!important;border-right:1px solid #d4c2a0!important;border-radius:0!important;
+    background:#e4d5b8!important;color:#493326!important;font-size:20px!important;
+    box-shadow:none!important;padding:0!important;
+  }
+  #appView .content .kimem-sport-shortcuts{
+    background:#f5efe3!important;border-bottom-color:#d4c2a0!important;
+  }
+  #appView .content .kimem-sport-shortcuts button{color:#493326!important}
+  #appView .content .kimem-sport-shortcuts button.active{color:#79591f!important;border-bottom-color:#a77e2d!important}
+  #appView .content .section-head{background:#e5d7bc!important}
+  #appView .content .section-head h3{color:#30231b!important}
+  #appView .content .section-head span{color:#786957!important}
+  #appView #sidebar{top:44px!important;height:calc(100dvh - 44px)!important;max-height:calc(100dvh - 44px)!important;padding-top:8px!important}
+  #appView #overlay{top:44px!important}
+}
+@media(max-width:340px){
+  #appView .content .filter-row .filter{font-size:10px!important;padding-left:4px!important;padding-right:4px!important}
+  #appView .content .filter-row [data-mode="all"]{font-size:0!important}
+}
+
 </style>
 
 <link rel="preload" as="image" href="./kimem-logo-r6.png">
@@ -4686,8 +4772,6 @@ body.menu-open{
 <section id="appView" class="hidden">
 
 <header class="topbar">
-  <button class="menu-btn" id="menuBtn" type="button">☰</button>
-
   <div class="brand">
     <div class="brand-mark crown-k kimem-logo-mark" aria-label="KIMEM"><img src="./kimem-logo-r6.png" alt="KIMEM logo"></div>
     <span>KIMEM<small>SPORT BET</small></span>
@@ -4802,6 +4886,7 @@ body.menu-open{
   </div>
 
   <div class="filter-row">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open league menu" aria-controls="sidebar">☰</button>
     <button class="filter active" type="button" data-mode="all">All</button>
     <button class="filter" type="button" data-mode="live">Live</button>
     <button class="filter" type="button" data-mode="upcoming">Upcoming</button>
