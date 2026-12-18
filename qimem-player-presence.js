@@ -4,6 +4,10 @@
  window.__qimemPresenceStarted=true;
  const interval=120000,key="qimem.presence.last-success.v1";
  const api="https://qimem-pay.mickeyas2411.workers.dev/api/v1/customer/presence";
+ let interacted=0;
+ for(const type of ["pointerdown","keydown","touchstart","wheel"])document.addEventListener(type,event=>{
+  if(event.isTrusted&&document.visibilityState==="visible")interacted=Date.now();
+ },{passive:true,capture:true});
  let lastAttempt=0,inFlight=false,expired=false;
  const previous=()=>{try{return Number(sessionStorage.getItem(key))||0}catch{return 0}};
  async function heartbeat(){
@@ -16,7 +20,7 @@
   try{
    // A simple cross-origin POST avoids an extra preflight request. No account data is cached.
    const response=await fetch(api,{method:"POST",mode:"cors",credentials:"omit",headers:{"content-type":"text/plain;charset=UTF-8"},
-    body:JSON.stringify({initData:tg.initData}),signal:controller.signal});
+    body:JSON.stringify({initData:tg.initData,active:now-interacted<interval}),signal:controller.signal});
    if(response.status===401){expired=true;return}
    if(response.ok){const data=await response.json();if(data.ok===true){try{sessionStorage.setItem(key,String(Date.now()))}catch{}}}
   }catch{}finally{clearTimeout(timer);inFlight=false}
