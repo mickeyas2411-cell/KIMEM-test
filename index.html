@@ -22,7 +22,7 @@ function renderRanking(){
  const list=rankEl('List'),d=rankData,c=d.rules,esc=escapeLeaderboardText;
  const cash=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2})+' ETB';
  const box=t=>'<div class="rank-note">'+t+'</div>';
- const row=(p,history=false)=>'<div class="bl-leaderboard-row"><div class="bl-leaderboard-rank">#'+p.rank+'</div><div class="bl-leaderboard-name">'+esc(p.name)+'<span class="bl-leaderboard-id">'+(history?'Archived · payment unconfirmed':p.points<c.minimum?'Below minimum':p.prize?'Qualified · current rank':'Minimum met')+'</span></div><div class="bl-leaderboard-points">'+p.points+' PTS'+(p.prize?'<br>'+cash(p.prize):'')+'</div></div>';
+ const row=(p,history=false)=>'<div class="bl-leaderboard-row"><div class="bl-leaderboard-rank">#'+p.rank+'</div><div class="bl-leaderboard-name">'+esc(p.name)+'<span class="bl-leaderboard-id">'+(history?(p.paidAt?'Paid · Main Wallet':'Archived · payment unconfirmed'):p.points<c.minimum?'Below minimum':p.prize?'Qualified · current rank':'Minimum met')+'</span></div><div class="bl-leaderboard-points">'+p.points+' PTS'+(p.prize?'<br>'+cash(p.prize):'')+'</div></div>';
  const labels={card10:'Bingo 10',card20:'Bingo 20',deposit:'Deposit',invite:'Invite',online:'Active time'};
  const pool=c.prizes.reduce((a,b)=>a+b,0);
  rankEl('Week').textContent=d.start+' → '+d.end+' · 00:00 Addis Ababa · '+(c.enabled?'Min '+c.minimum+' PTS':'Paused');
@@ -32,7 +32,7 @@ function renderRanking(){
   if(d.history.length===10||d.more)html+='<button class="rank-more">Older results</button>';
  }else if(rankPage==='Rules'){
   const units={deposit:'per 100 ETB',invite:'per eligible invite',online:'per '+c.minutes+' active min',card10:'per paid card',card20:'per paid card'};
-  html=box('<b>Minimum · '+c.minimum+' PTS</b><br>Only prize positions meeting the minimum qualify. No award below the minimum. Ties use ascending Telegram ID as text. Periods start at midnight in Addis Ababa, weekly on Monday, monthly on the 1st.')+
+  html=box('<b>Minimum · '+c.minimum+' PTS</b><br>Only prize positions meeting the minimum qualify. Qualifying prizes go to your main wallet automatically after closing. No award below the minimum. Ties use ascending Telegram ID as text. Periods start at midnight in Addis Ababa, weekly on Monday, monthly on the 1st.')+
    Object.keys(labels).map(k=>box('<b>'+labels[k]+'</b> · '+(c[k]?c[k]+' PTS '+units[k]+(c[k+'Cap']?' · max '+c[k+'Cap']+' PTS/day':' · no daily cap'):'Off'))).join('')+
    box('Only confirmed deposits that raise your lifetime net deposit record count. Complete 100 ETB blocks are counted each day. Withdrawing and redepositing the same money adds no points.')+
    box('Invite points apply once, only if the first confirmed deposit is at least '+c.first+' ETB. No self-invites. Refunded cards do not count. Active time uses signed check-ins with recent interaction. Idle time does not count.')+
