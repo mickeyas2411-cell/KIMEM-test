@@ -32,7 +32,7 @@ function renderRanking(){
   if(d.history.length===10||d.more)html+='<button class="rank-more">Older results</button>';
  }else if(rankPage==='Rules'){
   const units={deposit:'per 100 ETB',invite:'per eligible invite',online:'per '+c.minutes+' active min',card10:'per paid card',card20:'per paid card'};
-  html=box('<b>Minimum · '+c.minimum+' PTS</b><br>Only prize positions meeting the minimum qualify. Qualifying prizes go to your main wallet automatically after closing. No award below the minimum. Ties use ascending Telegram ID as text. Periods start at midnight in Addis Ababa, weekly on Monday, monthly on the 1st.')+
+  html=box('<b>Minimum · '+c.minimum+' PTS</b><br>Membership in @kimemgame is required and rechecked at payout. Points earned before joining still count. Only prize positions meeting the minimum qualify. Qualifying prizes go to your main wallet automatically after closing. No award below the minimum. Ties use ascending Telegram ID as text. Periods start at midnight in Addis Ababa, weekly on Monday, monthly on the 1st.')+
    Object.keys(labels).map(k=>box('<b>'+labels[k]+'</b> · '+(c[k]?c[k]+' PTS '+units[k]+(c[k+'Cap']?' · max '+c[k+'Cap']+' PTS/day':' · no daily cap'):'Off'))).join('')+
    box('Only confirmed deposits that raise your lifetime net deposit record count. Complete 100 ETB blocks are counted each day. Withdrawing and redepositing the same money adds no points.')+
    box('Invite points apply once, only if the first confirmed deposit is at least '+c.first+' ETB. No self-invites. Refunded cards do not count. Active time uses signed check-ins with recent interaction. Idle time does not count.')+
@@ -48,27 +48,46 @@ function renderRanking(){
  const more=list.querySelector('.rank-more');
  if(more)more.onclick=()=>refreshBingo10Leaderboard(d.history.at(-1).starts);
 }
+function rankGate(reason){
+ rankData=null;
+ rankEl('Times').replaceChildren();rankEl('Views').replaceChildren();
+ rankEl('Week').textContent='';
+ const list=rankEl('List');
+ const messages={
+  telegram_required:'አባልነትዎን ለማረጋገጥ ጨዋታውን በቴሌግራም ቦቱ ውስጥ እንደገና ይክፈቱ።',
+  join_required:'Leaderboard ለማየት የቅመም ቻናል አባል ይሁኑ። እስካሁን የሰበሰቡት ፖይንት ይጠበቃል።'
+ };
+ list.innerHTML='<div class="bl-leaderboard-state"><b>@kimemgame</b><p></p><button type="button" class="rank-more">Join Channel</button><button type="button" class="rank-more" style="margin-top:10px">✓ አባልነቴን አረጋግጥ</button></div>';
+ list.querySelector('p').textContent=messages[reason]||'አባልነትዎን ለጊዜው ማረጋገጥ አልተቻለም። እባክዎ ድጋሚ ይሞክሩ።';
+ const [join,verify]=list.querySelectorAll('button');
+ join.onclick=()=>{
+  const url='https://t.me/kimemgame';
+  try{window.Telegram.WebApp.openTelegramLink(url)}catch{window.open(url,'_blank','noopener')}
+ };
+ verify.onclick=()=>refreshBingo10Leaderboard();
+}
 async function refreshBingo10Leaderboard(before){
  const ticket=++rankTicket,list=rankEl('List');
  if(!rankData){list.textContent='Loading…';rankEl('Week').textContent='';list.scrollTop=0}
  try{
   const res=await fetch('https://qimem-pay.mickeyas2411.workers.dev/api/v1/customer/leaderboard',{method:'POST',headers:{'content-type':'text/plain;charset=UTF-8'},body:JSON.stringify({period:rankPeriod,before,initData:window.Telegram?.WebApp?.initData||''})});
-  if(!res.ok)throw Error();
   const data=await res.json();
   if(ticket!==rankTicket)return;
+  if(!res.ok||data.personal!==true)return rankGate(data.error);
+  if(!rankData)rankTabs();
   if(before&&rankData)data.history=rankData.history.concat(data.history);
   data.more=before&&data.history.length-rankData.history.length===10;
   rankData=data;renderRanking();
- }catch{if(ticket===rankTicket){rankData=null;list.innerHTML='<div class="bl-leaderboard-state">Ranking unavailable. <button class="rank-more">Retry</button></div>';list.querySelector('button').onclick=()=>refreshBingo10Leaderboard()}}
+ }catch{if(ticket===rankTicket)rankGate('pending')}
 }
 function openBingo10Leaderboard(){
  rankEl('Overlay').classList.add('open');document.body.style.overflow='hidden';
- rankPage='Top 100';rankData=null;rankTabs();refreshBingo10Leaderboard();
+ rankPage='Top 100';rankData=null;rankEl('Times').replaceChildren();rankEl('Views').replaceChildren();refreshBingo10Leaderboard();
  clearInterval(bingo10LeaderboardRefreshTimer);
- bingo10LeaderboardRefreshTimer=setInterval(()=>{if(!document.hidden&&rankPage==='Top 100')refreshBingo10Leaderboard()},30000);
+ bingo10LeaderboardRefreshTimer=setInterval(()=>{if(!document.hidden&&rankData)refreshBingo10Leaderboard()},30000);
 }
 function closeBingo10Leaderboard(){
- rankTicket++;clearInterval(bingo10LeaderboardRefreshTimer);rankEl('Overlay').classList.remove('open');document.body.style.overflow='';
+ rankTicket++;rankData=null;rankEl('List').replaceChildren();clearInterval(bingo10LeaderboardRefreshTimer);rankEl('Overlay').classList.remove('open');document.body.style.overflow='';
 }
 function escapeLeaderboardText(value){
   return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
