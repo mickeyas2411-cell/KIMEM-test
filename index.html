@@ -524,7 +524,7 @@ function bingoLobbyTab(name){
  }else if(name==='Wallet'){
   panel.innerHTML='<h3>Wallet</h3><p id="qimemTabWalletBalance">Loading verified QIMEM PAY balance…</p><div class="account-status" id="qimemTabWalletHeld">Connecting securely to QIMEM PAY…</div>';
  }else if(name==='History'){
-  panel.innerHTML="<h3>History</h3><div id=\"kimemGameHistory\" aria-label=\"Bingo 10 game history\"><div class=\"kh-head\"><span>BINGO 10 · GAME HISTORY</span><span class=\"kh-sub\">Completed rounds only</span></div><div class=\"kh-periods\" role=\"group\" aria-label=\"History period\"><button type=\"button\" data-kh-period=\"today\" onclick=\"kimemHistorySetPeriod('today')\">Today</button><button type=\"button\" data-kh-period=\"7d\" onclick=\"kimemHistorySetPeriod('7d')\">7 Days</button><button type=\"button\" data-kh-period=\"30d\" onclick=\"kimemHistorySetPeriod('30d')\">30 Days</button><button type=\"button\" data-kh-period=\"all\" onclick=\"kimemHistorySetPeriod('all')\">All Time</button></div><div class=\"kh-totals\"><button type=\"button\" class=\"kh-total\" data-kh-filter=\"all\" onclick=\"kimemHistorySetFilter('all')\"><span>GAMES</span><strong id=\"khGames\">—</strong></button><button type=\"button\" class=\"kh-total kh-win\" data-kh-filter=\"WIN\" onclick=\"kimemHistorySetFilter('WIN')\"><span>WIN</span><strong id=\"khWins\">—</strong></button><button type=\"button\" class=\"kh-total kh-lost\" data-kh-filter=\"LOST\" onclick=\"kimemHistorySetFilter('LOST')\"><span>LOST</span><strong id=\"khLosses\">—</strong></button></div><div class=\"kh-list-title\"><span>GAME RESULTS</span><span id=\"khCardCount\"></span></div><div id=\"khStatus\" class=\"kh-message\" aria-live=\"polite\">Loading verified games…</div><div id=\"khResults\" class=\"kh-results\"></div><div id=\"khMore\" class=\"kh-footnote\" hidden>Showing the most recent 100 cards. Counters include all completed games.</div></div><div class=\"kh-transactions-title\">QIMEM PAY TRANSACTIONS</div><div id=\"qimemTabTransactions\" class=\"account-status\">Loading transaction history…</div>";
+  panel.innerHTML="<h3>History</h3><div id=\"kimemGameHistory\" aria-label=\"Bingo game history\"><div class=\"kh-head\"><span id=\"khGameHeading\">BINGO 10 · GAME HISTORY</span><span class=\"kh-sub\">Completed rounds only</span></div><div class=\"kh-periods kh-stakes\" role=\"group\" aria-label=\"Select Bingo game\"><button type=\"button\" data-kh-game=\"10\" onclick=\"kimemHistorySetGame(10)\" aria-pressed=\"true\">Bingo 10</button><button type=\"button\" data-kh-game=\"20\" onclick=\"kimemHistorySetGame(20)\" aria-pressed=\"false\">Bingo 20</button></div><div class=\"kh-periods\" role=\"group\" aria-label=\"History period\"><button type=\"button\" data-kh-period=\"today\" onclick=\"kimemHistorySetPeriod('today')\">Today</button><button type=\"button\" data-kh-period=\"7d\" onclick=\"kimemHistorySetPeriod('7d')\">7 Days</button><button type=\"button\" data-kh-period=\"30d\" onclick=\"kimemHistorySetPeriod('30d')\">30 Days</button><button type=\"button\" data-kh-period=\"all\" onclick=\"kimemHistorySetPeriod('all')\">All Time</button></div><div class=\"kh-totals\"><button type=\"button\" class=\"kh-total\" data-kh-filter=\"all\" onclick=\"kimemHistorySetFilter('all')\"><span>GAMES</span><strong id=\"khGames\">—</strong></button><button type=\"button\" class=\"kh-total kh-win\" data-kh-filter=\"WIN\" onclick=\"kimemHistorySetFilter('WIN')\"><span>WIN</span><strong id=\"khWins\">—</strong></button><button type=\"button\" class=\"kh-total kh-lost\" data-kh-filter=\"LOST\" onclick=\"kimemHistorySetFilter('LOST')\"><span>LOST</span><strong id=\"khLosses\">—</strong></button></div><div id=\"kh20Money\" class=\"kh-money\" hidden><div><span>Total stakes</span><strong id=\"kh20Stake\">—</strong></div><div><span>Winner prizes</span><strong id=\"kh20Prize\">—</strong></div></div><div class=\"kh-list-title\"><span>GAME RESULTS</span><span id=\"khCardCount\"></span></div><div id=\"khStatus\" class=\"kh-message\" aria-live=\"polite\">Loading verified games…</div><div id=\"khResults\" class=\"kh-results\"></div><div id=\"khMore\" class=\"kh-footnote\" hidden>Showing the most recent 100 cards. Counters include all completed games.</div></div><div class=\"kh-transactions-title\">QIMEM PAY TRANSACTIONS</div><div id=\"qimemTabTransactions\" class=\"account-status\">Loading transaction history…</div>";
  }
  if(name==='Wallet'||name==='History'){renderQimemLobbyWallet();refreshQimemLobbyBalance()}
  if(name==='History')kimemHistoryLoad();
@@ -668,8 +668,20 @@ const qimemStartParam=window.Telegram?.WebApp?.initDataUnsafe?.start_param||new 
 #kimemAccountPanel .kh-footnote{font-size:10px;color:#96a9c6;margin:8px 0}
 #kimemAccountPanel .kh-transactions-title{font-size:11px;font-weight:850;letter-spacing:.65px;color:#e8c889;margin:20px 0 0;border-top:1px solid #324763;padding-top:15px}
 #kimemAccountPanel .kh-transactions-title+#qimemTabTransactions{margin-top:8px}
+#kimemAccountPanel .kh-stakes{grid-template-columns:1fr 1fr;margin-bottom:10px}#kimemAccountPanel .kh-money{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#kimemAccountPanel .kh-money[hidden]{display:none}#kimemAccountPanel .kh-money>div{padding:10px;border:1px solid #2a496a;border-radius:10px;background:#12253e}#kimemAccountPanel .kh-money span{display:block;color:#adbdd0;font-size:10px}#kimemAccountPanel .kh-money strong{display:block;color:#f2d195;font-size:14px;margin-top:4px}
 </style><script id="kimem-bingo10-game-history-only">
+let kimemHistoryGame=10;
 let kimemHistoryPeriod='all',kimemHistoryFilter='all',kimemHistoryData=null,kimemHistoryRequest=0;
+function kimemHistorySetGame(stake){
+ if(![10,20].includes(stake)||stake===kimemHistoryGame)return;
+ kimemHistoryGame=stake;kimemHistoryFilter='all';kimemHistoryData=null;
+ kimemHistoryLoad();
+}
+function kimemHistorySwitchUI(root){
+ root.querySelector('#khGameHeading').textContent='BINGO '+kimemHistoryGame+' · GAME HISTORY';
+ root.querySelectorAll('[data-kh-game]').forEach(b=>{const active=Number(b.dataset.khGame)===kimemHistoryGame;b.classList.toggle('kh-active',active);b.setAttribute('aria-pressed',String(active))});
+ root.querySelector('#kh20Money').hidden=kimemHistoryGame!==20;
+}
 function kimemHistorySetPeriod(period){
  if(!['today','7d','30d','all'].includes(period))return;
  kimemHistoryPeriod=period;
@@ -685,16 +697,18 @@ function kimemHistoryRender(){
  if(!root)return;
  root.querySelectorAll('[data-kh-period]').forEach(b=>b.classList.toggle('kh-active',b.dataset.khPeriod===kimemHistoryPeriod));
  root.querySelectorAll('[data-kh-filter]').forEach(b=>b.classList.toggle('kh-selected',b.dataset.khFilter===kimemHistoryFilter));
+ kimemHistorySwitchUI(root);
  const info=kimemHistoryData;
- if(!info||info.period!==kimemHistoryPeriod)return;
+ if(!info||info.period!==kimemHistoryPeriod||info.historyStake!==kimemHistoryGame)return;
  root.querySelector('#khGames').textContent=info.games.toLocaleString('en-US');
  root.querySelector('#khWins').textContent=info.wins.toLocaleString('en-US');
  root.querySelector('#khLosses').textContent=info.losses.toLocaleString('en-US');
  root.querySelector('#khCardCount').textContent=info.totalCards+' CARDS';
+ if(kimemHistoryGame===20){const fmt=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ETB';root.querySelector('#kh20Stake').textContent=fmt(info.totalStakeBirr);root.querySelector('#kh20Prize').textContent=fmt(info.totalPrizeBirr);}
  const host=root.querySelector('#khResults'),status=root.querySelector('#khStatus');
  const records=info.items.filter(x=>kimemHistoryFilter==='all'||x.result===kimemHistoryFilter);
  host.replaceChildren();
- status.textContent=records.length?'':info.totalCards===0?'No completed Bingo 10 games in this period.':'No '+(kimemHistoryFilter==='WIN'?'winning':kimemHistoryFilter==='LOST'?'lost':'matching')+' cards in the displayed results.';
+ status.textContent=records.length?'':info.totalCards===0?'No completed Bingo '+kimemHistoryGame+' games in this period.':'No '+(kimemHistoryFilter==='WIN'?'winning':kimemHistoryFilter==='LOST'?'lost':'matching')+' cards in the displayed results.';
  for(const item of records){
   if(!/^AA[0-9]{6}$/.test(String(item.gameId||''))||
      !Number.isInteger(item.card)||item.card<1||item.card>3000||
@@ -714,21 +728,25 @@ function kimemHistoryRender(){
   const prize=Number(item.prizeBirr);
   amount.textContent=item.result==='WIN'&&Number.isFinite(prize)&&prize>0?
    '+'+prize.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ETB':
-   'Stake '+Number(item.stakeBirr||10).toFixed(2)+' ETB';
+   'Stake '+Number(item.stakeBirr||kimemHistoryGame).toFixed(2)+' ETB';
   end.append(result,amount);line.append(main,end);host.append(line);
  }
  root.querySelector('#khMore').hidden=!info.hasMore;
 }
 async function kimemHistoryLoad(){
  const root=document.getElementById('kimemGameHistory');if(!root)return;
- const request=++kimemHistoryRequest,period=kimemHistoryPeriod;
+ const request=++kimemHistoryRequest,period=kimemHistoryPeriod,stake=kimemHistoryGame;
+ kimemHistorySwitchUI(root);
+ kimemHistoryData=null;
+ for(const id of ['khGames','khWins','khLosses','kh20Stake','kh20Prize'])root.querySelector('#'+id).textContent='—';
+ root.querySelector('#khCardCount').textContent='';root.querySelector('#khResults').replaceChildren();root.querySelector('#khMore').hidden=true;
  root.querySelectorAll('[data-kh-period]').forEach(b=>b.classList.toggle('kh-active',b.dataset.khPeriod===period));
  const status=root.querySelector('#khStatus');
  status.textContent='Loading verified games…';
  const initData=window.Telegram?.WebApp?.initData;
  if(!initData){status.textContent='Open the Mini App in Telegram to view verified game history.';return}
  try{
-  const response=await fetch('https://qimem-pay.mickeyas2411.workers.dev/api/v1/customer/bingo10/game-history',{
+  const response=await fetch('https://qimem-pay.mickeyas2411.workers.dev/api/v1/customer/bingo'+stake+'/game-history',{
    method:'POST',headers:{'content-type':'application/json'},cache:'no-store',
    body:JSON.stringify({initData,period})
   });
@@ -737,8 +755,9 @@ async function kimemHistoryLoad(){
   if(!data?.ok||data.period!==period||!Number.isSafeInteger(data.games)||
      !Number.isSafeInteger(data.wins)||!Number.isSafeInteger(data.losses)||
      !Number.isSafeInteger(data.totalCards)||!Array.isArray(data.items))throw Error('invalid_history');
-  if(request!==kimemHistoryRequest)return;
-  kimemHistoryData=data;kimemHistoryRender();
+  if(stake===20&&(data.game!=='bingo20'||!Number.isFinite(data.totalStakeBirr)||data.totalStakeBirr<0||!Number.isFinite(data.totalPrizeBirr)||data.totalPrizeBirr<0))throw Error('invalid_bingo20_history');
+  if(request!==kimemHistoryRequest||stake!==kimemHistoryGame)return;
+  kimemHistoryData={...data,historyStake:stake};kimemHistoryRender();
  }catch(e){if(request===kimemHistoryRequest)status.textContent='Could not load game history. Please reopen History to retry.'}
 }
 </script><script src="./bonus-center.js" defer></script>
