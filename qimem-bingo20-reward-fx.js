@@ -20,7 +20,7 @@ css.textContent=`
 .q-reward-heartbeat{animation:qRewardBeat var(--beat,1s) ease-in-out infinite!important;transform-origin:center center;position:relative;z-index:1;will-change:filter,transform}
 .q-reward-burst{animation:qRewardBurst .6s ease-in-out 5!important;position:relative!important}
 .q-reward-spark{position:absolute!important;left:50%;top:50%;width:5px;height:5px;background:#ffe9a6;border-radius:50%;box-shadow:0 0 8px #ffcf4b;z-index:10;pointer-events:none;animation:qRewardSpark 1s ease-out both!important}
-#q-reward-notice{position:fixed;z-index:2000;left:50%;top:calc(20px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:#302307f5;border:1px solid #e3b75e;border-radius:12px;color:#ffe3a6;max-width:90vw;padding:10px 16px;font:bold clamp(14px,2vw,32px) system-ui;text-align:center;box-shadow:0 6px 30px #000b;pointer-events:none;opacity:0;transition:opacity .2s}
+#q-reward-notice{position:fixed;z-index:2000;right:12px;top:calc(12px + env(safe-area-inset-top,0px));left:auto;transform:none;background:#302307f5;border:1px solid #e3b75e;border-radius:12px;color:#ffe3a6;max-width:min(350px,80vw);padding:10px 14px;font:700 clamp(12px,1.7vw,17px) system-ui;text-align:center;box-shadow:0 6px 25px #000b;pointer-events:none;opacity:0;transition:opacity .2s;line-height:1.4}
 #q-reward-notice.show{opacity:1;transition:none}
 .q-reward-burst-amount{position:absolute!important;inset:0!important;z-index:12;display:flex!important;align-items:center;justify-content:center;pointer-events:none;background:#714507;color:#fff3bc;font:bold clamp(10px,2.8vw,18px) system-ui;border-radius:inherit;white-space:nowrap;text-shadow:0 1px 3px #000;box-shadow:inset 0 0 0 1px #e2b650;}
 #q-reward-notice{visibility:hidden;display:block;transition:none!important}
@@ -30,8 +30,9 @@ css.textContent=`
 document.head.append(css);
 const notice=document.createElement('div');notice.id='q-reward-notice';notice.setAttribute('role','status');document.body.append(notice);
 
-const DISPLAY_MS=3000,MAX_EVENT_AGE_MS=30000,STATS_FRESH_MS=18000;
-const seenKey='qimem-bingo20-seen-rewards-v2';
+const DISPLAY_MS=2700,MAX_EVENT_AGE_MS=30000,STATS_FRESH_MS=18000;
+const isLiveScreen=root.id==='live-main';
+const seenKey='qimem-bingo20-seen-rewards-v3-live';
 let rules=[],seen=new Set(),queue=[],busy=false,active=null,lastStats=null,clockOffset=0;
 try{const saved=JSON.parse(sessionStorage.getItem(seenKey)||'[]');if(Array.isArray(saved))seen=new Set(saved.filter(x=>typeof x==='string').slice(-80));}catch{}
 function remember(id){
@@ -108,6 +109,9 @@ function accept(data,context){
  for(const e of events){
   if(seen.has(e.id))continue;
   const age=now-Date.parse(e.at);if(age< -5000)continue;
+  // Celebrate ONLY in the actual live game after a confirmed payout
+  // for the current paid round. No fake winners, no lobby interception.
+  if(!isLiveScreen||!lastStats||lastStats.phase!=='live'||e.roundCode!==lastStats.roundCode)continue;
   remember(e.id);if(age<=MAX_EVENT_AGE_MS)queue.push(e);
  }
  pulse();showNext();
