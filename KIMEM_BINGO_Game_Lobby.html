@@ -360,7 +360,7 @@ async function kimemRefreshVerifiedMoney(roundCode,phase){
   if(!d.ok||d.roundCode!==roundCode||!Number.isSafeInteger(d.players)||!Number.isSafeInteger(d.cardsSold)||!Number.isFinite(d.derash))return;
   const player=document.getElementById('kimem-verified-players');
   const sales=document.getElementById('kimem-verified-sales');
-  if(player)player.textContent=d.players.toLocaleString('en-US');
+  if(player)player.textContent=d.cardsSold.toLocaleString('en-US');
   if(sales)sales.textContent=d.derash.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ETB';
   if(d.rewardData&&Number.isInteger(d.paidParticipants))window.dispatchEvent(new CustomEvent('qimem:verified-rewards',{detail:{...d.rewardData,roundCode:d.roundCode,phase,paidParticipants:d.paidParticipants}}));
   const funds=d.funds;
