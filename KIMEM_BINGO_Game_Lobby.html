@@ -271,21 +271,30 @@ function renderBingoPreview(){const hdr=$('bingo-header');if(!hdr.childElementCo
 function updateUI(){renderCardGrid();renderLockedCards();renderBingoPreview();$('selected-badge').textContent=selectedCards.length+' / 3 SELECTED';$('preview-title').textContent=activeCard?'CARD #'+String(activeCard).padStart(4,'0'):'NO CARD SELECTED';$('preview-title').className='text-[9px] font-black tracking-wider uppercase '+(activeCard?'text-amber-400':'text-blue-400')}
 function handleSearch(){searchQuery=$('card-search-input').value.replace(/[^0-9]/g,'').slice(0,4);$('card-search-input').value=searchQuery;renderCardGrid();if(searchQuery){const target=Number(searchQuery);if(target>=1&&target<=3000){const el=$('card-btn-'+target);if(el){const area=$('card-matrix');area.scrollTop=Math.max(0,el.offsetTop-area.offsetTop-area.clientHeight/2+el.offsetHeight/2)}}}}
 function clearSearch(){$('card-search-input').value='';searchQuery='';renderCardGrid()}
-function leaveToLobby(){window.location.replace('./index.html?screen=bingo&v=20261219b#bingo')}
-function kimemWatchCurrentLive(){
- const r=kimemSyncRound;
- if(!r||r.phase!=='live'){triggerToast('Live game is not available yet');return;}
- const ids=selectedCards.slice(0,3);
- window.location.href='./KIMEM_BINGO_Live_Game.html?cards='+encodeURIComponent(ids.join(','))+'&sync=1&watch=1&v=20261219';
+function leaveToLobby(){window.location.href='./index.html?screen=bingo&v=20261219fix10#bingo'}
+async function kimemWatchCurrentLive(){
+ const btn=document.getElementById('kimem-watch-live-btn');
+ if(btn)btn.disabled=true;
+ try{
+  const response=await fetch(kimemRoundEndpoint,{cache:'no-store'});
+  if(!response.ok)throw Error('Live status unavailable');
+  const payload=await response.json();
+  const r=payload.round;
+  if(!payload.ok||!r||String(r.stake)!=='10'||r.phase!=='live'){
+   triggerToast('No live game right now');return;
+  }
+  const ids=selectedCards.slice(0,3);
+  window.location.href='./KIMEM_BINGO_Live_Game.html?cards='+encodeURIComponent(ids.join(','))+'&sync=1&watch=1&v=20261219fix10';
+ }catch(e){triggerToast('Unable to open live game. Please retry.');}
+ finally{if(btn)btn.disabled=false;}
 }
 function kimemUpdateWatchLiveButton(){
  const btn=document.getElementById('kimem-watch-live-btn');
  if(!btn)return;
- const r=kimemSyncRound;
- const live=!!r&&r.phase==='live';
- btn.disabled=!live;
- btn.style.opacity=live?'1':'.5';
- btn.title=live?'Watch the current game':'Waiting for live game';
+ const live=!!kimemSyncRound&&kimemSyncRound.phase==='live';
+ btn.disabled=false;
+ btn.style.opacity='1';
+ btn.title=live?'Watch the current game':'Check for a live game';
 }
 function enterLiveGame(){
  if(!selectedCards.length){triggerToast('Select at least 1 card to play!');return}
