@@ -855,4 +855,12 @@ async function kimemHistoryLoad(){
  refresh();setInterval(refresh,15000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 })();
-</script></body></html>
+</script><script id="kimem-return-to-bingo-selector">(function(){
+ function restoreBingoSelector(){
+  if(new URLSearchParams(location.search).get('screen')!=='bingo')return;
+  if(typeof window.showScreen==='function')window.showScreen('bingo');
+  if(typeof window.bingoLobbyTab==='function')window.bingoLobbyTab('Game');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreBingoSelector,{once:true});
+ else restoreBingoSelector();
+})();</script></body></html>
