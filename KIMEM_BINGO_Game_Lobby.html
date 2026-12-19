@@ -330,6 +330,13 @@ function kimemSyncRender(){
     (lastPlayed===null||laterRound);
   const laterLive=laterRound&&r.phase==='live';
   if(!newLobby&&!laterLive){
+   // On an explicit return from Live, keep the lobby open while the
+   // current round is live; WATCH LIVE is the user's way back.
+   if(new URLSearchParams(location.search).get('returned')==='1'&&r.phase==='live'){
+    $('countdown').textContent='LIVE';
+    resetCountdownScene();
+    return;
+   }
    // The returned round may still be drawing all 75 balls: show the
    // real live state rather than suggesting NEXT is a frozen timer.
    $('countdown').textContent=r.phase==='live'?'LIVE':'NEXT';
@@ -341,7 +348,7 @@ function kimemSyncRender(){
   kimemSyncLastSecond=null;
   try{sessionStorage.removeItem('kimemLastCompletedRound10')}catch(e){}
  }
- if(r.phase==='finished'){$('countdown').textContent='NEXT';resetCountdownScene();return;}
+ if(r.phase==='finished'){$('countdown').textContent='NEXT';kimemUpdateWatchLiveButton();resetCountdownScene();return;}
  if(r.phase==='lobby'&&now<r.liveStartsAt){
   kimemCountdownRound=String(r.roundNumber);
   const left=Math.max(0,Math.ceil((r.liveStartsAt-now)/1000));
@@ -357,6 +364,11 @@ function kimemSyncRender(){
  // The backend is authoritative: when the round is live, open the live
  // screen even if the player arrived after the lobby countdown began.
  // The returned-from-winner guard above prevents replaying the old round.
+ if(new URLSearchParams(location.search).get('returned')==='1'&&r.phase==='live'){
+  $('countdown').textContent='LIVE';
+  kimemUpdateWatchLiveButton();
+  return;
+ }
  if(kimemSyncMoving)return;
  kimemSyncMoving=true;
  resetCountdownScene();
