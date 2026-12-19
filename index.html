@@ -831,28 +831,40 @@ async function kimemHistoryLoad(){
 #lobby .game.sport .football svg{display:block;width:100%;height:auto;overflow:visible}
 </style>
 <script src="./qimem-player-presence.js?v=20261218-rank" defer></script><script id="qimem-live-player-count-script">
-/* Read-only live counts. Never invent a count when the backend is unavailable. */
+/* Room counters show verified cards purchased for the CURRENT round, never online presence. */
 (function(){
- const origin='https://kimem-bingo-backend.mickeyas2411.workers.dev';
+ const gameOrigin='https://kimem-bingo-backend.mickeyas2411.workers.dev';
+ const payOrigin='https://qimem-pay.mickeyas2411.workers.dev';
+ let requestVersion=0;
  async function refresh(){
   if(document.hidden)return;
+  const version=++requestVersion;
   await Promise.all([10,20].map(async stake=>{
-   const node=document.getElementById('qimemOnline'+stake);if(!node)return;
+   const node=document.getElementById('qimemOnline'+stake);
+   if(!node)return;
    try{
-    const response=await fetch(origin+'/api/bingo/online-players?stake='+stake,{cache:'no-store',signal:AbortSignal.timeout(7000)});
-    if(!response.ok)throw Error('Unavailable');
-    const data=await response.json();
-    const count=data?.onlinePlayers??data?.playersOnline;
-    if(!Number.isSafeInteger(count)||count<0)throw Error('Invalid count');
+    const roundRes=await fetch(gameOrigin+'/api/bingo/round?stake='+stake,{cache:'no-store',signal:AbortSignal.timeout(7000)});
+    if(!roundRes.ok)throw Error('Round unavailable');
+    const current=await roundRes.json();
+    const round=current?.round;
+    if(!current?.ok||!round||String(round.stake)!==String(stake)||!/^AA[0-9]{6}$/.test(round.gameId))throw Error('Invalid current round');
+    const statsRes=await fetch(payOrigin+'/api/v1/public/bingo'+stake+'/stats?round='+encodeURIComponent(round.gameId),{cache:'no-store',signal:AbortSignal.timeout(7000)});
+    if(!statsRes.ok)throw Error('Verified purchases unavailable');
+    const stats=await statsRes.json();
+    const count=stats?.cardsSold;
+    if(!stats?.ok||stats.roundCode!==round.gameId||!Number.isSafeInteger(count)||count<0)throw Error('Invalid verified card count');
+    if(version!==requestVersion)return;
     node.dataset.state='live';
     node.querySelector('.bl-online-label').textContent=count+' player'+(count===1?'':'s')+' online';
    }catch(_){
+    if(version!==requestVersion)return;
     node.dataset.state='unavailable';
     node.querySelector('.bl-online-label').textContent='Players online: —';
    }
   }));
  }
- refresh();setInterval(refresh,15000);
+ refresh();
+ setInterval(refresh,15000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 })();
 </script><script id="kimem-return-to-bingo-selector">(function(){
