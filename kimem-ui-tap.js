@@ -37,7 +37,7 @@ document.addEventListener('pointerdown',event=>{
 },{capture:true,passive:true});
 // Keyboard and assistive-tech activation fires click without pointerdown.
 document.addEventListener('click',event=>{
- if(event.detail!==0||Date.now()-lastPointerAt<250||!isButton(event.target))return;
+ if(Date.now()-lastPointerAt<250||!isButton(event.target))return;
  sound();
 },true);
 })();
