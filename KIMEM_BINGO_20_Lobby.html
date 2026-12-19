@@ -281,7 +281,7 @@ function renderBingoPreview(){const hdr=$('bingo-header');if(!hdr.childElementCo
 function updateUI(){renderCardGrid();renderLockedCards();renderBingoPreview();$('selected-badge').textContent=selectedCards.length+' / 3 SELECTED';$('preview-title').textContent=activeCard?'CARD #'+String(activeCard).padStart(4,'0'):'NO CARD SELECTED';$('preview-title').className='text-[9px] font-black tracking-wider uppercase '+(activeCard?'text-amber-400':'text-blue-400')}
 function handleSearch(){searchQuery=$('card-search-input').value.replace(/[^0-9]/g,'').slice(0,4);$('card-search-input').value=searchQuery;renderCardGrid();if(searchQuery){const target=Number(searchQuery);if(target>=1&&target<=3000){const el=$('card-btn-'+target);if(el){const area=$('card-matrix');area.scrollTop=Math.max(0,el.offsetTop-area.offsetTop-area.clientHeight/2+el.offsetHeight/2)}}}}
 function clearSearch(){$('card-search-input').value='';searchQuery='';renderCardGrid()}
-function leaveToLobby(){window.location.href='./index.html?screen=bingo'}
+function leaveToLobby(){window.location.replace('./index.html?screen=bingo&v=20261219b#bingo')}
 function kimemWatchCurrentLive(){
  const r=kimemSyncRound;
  if(!r||r.phase!=='live'){triggerToast('Live game is not available yet');return;}
