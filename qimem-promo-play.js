@@ -16,9 +16,11 @@ function render(){
  if(document.getElementById("qimem-promo-play"))return;
  const balanceLabel=document.getElementById("lobby-balance");
  if(!balanceLabel)return;
- const container=balanceLabel.parentElement?.parentElement||balanceLabel.parentElement;
- if(!container)return;
- const box=label(container,"div","","display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px;padding:5px 6px;border-radius:10px;background:#140f2c;border:1px solid #6f5296");
+ const hero=balanceLabel.closest(".hero-banner");
+ if(!hero?.parentElement)return;
+ const box=document.createElement("div");
+ box.style.cssText="display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px;margin:3px 0;padding:5px 6px;border-radius:10px;background:#140f2c;border:1px solid #6f5296";
+ hero.insertAdjacentElement("afterend",box);
  box.id="qimem-promo-play";
  const main=label(box,"button","💳 Main Wallet","padding:5px 8px;font-size:10px;border-radius:7px;color:#051629;border:1px solid #efcd88;background:#efcd88;font-weight:800;cursor:pointer");
  const promo=label(box,"button","🎁 Promo Bonus","padding:5px 8px;font-size:10px;border-radius:7px;color:#c4b1e6;border:1px solid #66498f;background:#211337;font-weight:800;cursor:pointer");
