@@ -237,8 +237,8 @@ function toggleCard(id){
  const tg=window.Telegram?.WebApp;
  if(!tg?.initData||!qimemBingo10WalletFrame?.contentWindow){triggerToast('Connecting verified wallet. Try again');refreshLobbyBalance();return}
  const requestId='b10-'+Date.now()+'-'+id;
- kimemCardRequest={requestId,id,action,roundCode:round.gameId};
- qimemBingo10WalletFrame.contentWindow.postMessage({type:'qimem-bingo10-card-change',requestId,card:id,action,roundCode:round.gameId,fundingSource:window.qimemPromoFundingSource?.()||'main'},qimemBingo10WalletOrigin);
+ kimemCardRequest={requestId,id,action,roundCode:round.gameId,fundingSource:window.qimemPromoFundingSource?.()||'main'};
+ qimemBingo10WalletFrame.contentWindow.postMessage({type:'qimem-bingo10-card-change',requestId,card:id,action,roundCode:round.gameId,fundingSource:kimemCardRequest.fundingSource},qimemBingo10WalletOrigin);
  triggerToast('Processing card #'+id+'…');
  setTimeout(()=>{if(kimemCardRequest?.requestId===requestId){kimemCardRequest=null;triggerToast('Card request timed out. Refresh to verify before retrying')}},15000);
 }
@@ -251,18 +251,18 @@ window.addEventListener('message',event=>{
  if(req.action==='select'){qimemOtherPlayerLocks.add(req.id);
   if(!selectedCards.includes(req.id))selectedCards.push(req.id);
   activeCard=req.id;
-  triggerToast('10 ETB charged · Card #'+req.id);
+  triggerToast((req.fundingSource==='promo'?'10 Promo Bonus used':'10 ETB charged')+' · Card #'+req.id);
  }else{qimemOtherPlayerLocks.delete(req.id);
   const i=selectedCards.indexOf(req.id);if(i>=0)selectedCards.splice(i,1);
   if(activeCard===req.id)activeCard=selectedCards[selectedCards.length-1]||null;
-  triggerToast('10 ETB refunded · Card #'+req.id);
+  triggerToast('Card refunded · Card #'+req.id);
  }
  if(typeof event.data.balance==='number'&&Number.isFinite(event.data.balance)){
   kimemVerifiedLobbyBalance=event.data.balance;
   const balanceNode=document.getElementById('lobby-balance');
   if(balanceNode)balanceNode.textContent=event.data.balance.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
  }
- updateUI();kimemRefreshGlobalCardLocks(req.roundCode,true);
+ updateUI();window.qimemPromoRefresh?.();kimemRefreshGlobalCardLocks(req.roundCode,true);
 });
 function renderLockedCards(){const row=$('locked-cards');row.replaceChildren();for(const id of selectedCards){const btn=document.createElement('button');btn.type='button';btn.className='locked-chip'+(id===activeCard?' active':'');btn.innerHTML='🔒 #'+String(id).padStart(4,'0')+' <span>×</span>';btn.title='Unmark card '+id;btn.addEventListener('click',()=>toggleCard(id));row.appendChild(btn)}
  if(!selectedCards.length){const msg=document.createElement('span');msg.className='text-[10px] text-slate-500';msg.textContent='No cards selected';row.appendChild(msg)}
