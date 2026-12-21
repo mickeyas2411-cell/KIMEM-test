@@ -4,6 +4,7 @@
 "use strict";
 const path=location.pathname;
 const stake=/BINGO_20_Lobby/.test(path)?20:10;
+const game=stake===20?"bingo20":"bingo10";
 const tg=window.Telegram?.WebApp,auth=tg?.initData||"";
 let mode="main",balance=null,loaded=false;
 window.qimemPromoFundingSource=()=>mode;
@@ -44,11 +45,11 @@ function render(){
  async function refresh(){
   if(!auth)return;
   try{
-   const res=await fetch("https://qimem-pay.mickeyas2411.workers.dev/api/v1/customer/promo/wallet",{
-    method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:auth}),cache:"no-store"});
+   const res=await fetch("https://qimem-pay.mickeyas2411.workers.dev/api/v1/customer/promo/game-balance",{
+    method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:auth,game}),cache:"no-store"});
    const data=await res.json();
-   if(!res.ok||data.ok!==true||!Number.isFinite(Number(data.promoBalance))||Number(data.promoBalance)<0)throw Error("promo_unavailable");
-   loaded=true;balance=Number(data.promoBalance);if(mode==="promo"&&balance<stake)mode="main";paint();
+   if(!res.ok||data.ok!==true||data.game!==game||!Number.isFinite(Number(data.availableBirr))||Number(data.availableBirr)<0)throw Error("promo_unavailable");
+   loaded=true;balance=Number(data.availableBirr);if(mode==="promo"&&balance<stake)mode="main";paint();
   }catch{loaded=false;balance=null;mode="main";paint()}
  }
  window.qimemPromoRefresh=refresh;
