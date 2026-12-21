@@ -17,44 +17,48 @@ function install(){
  if(!welcome||document.getElementById("qa-coupon"))return;
  const css=document.createElement("style");
  css.textContent=`
- #qa-coupon{background:linear-gradient(130deg,#131d38,#241b39);border:1px solid #8564a6;border-radius:17px;padding:14px;margin:16px 0 20px;box-shadow:0 8px 24px #0004;color:#f7f0ff;box-sizing:border-box}
- #qa-coupon .qa-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
- #qa-coupon .qa-head strong{font-size:14px;color:#f5d087;letter-spacing:.4px}
- #qa-coupon .qa-head small{font-size:10px;color:#bdc4de}
- #qa-coupon .qa-row{display:flex;align-items:stretch;gap:8px;margin-top:10px}
- #qa-coupon .qa-row input{flex:1;min-width:0;padding:11px 12px;background:#070f26;border:1px solid #7663a1;border-radius:10px;color:#fff;font-size:14px;font-weight:750;letter-spacing:1.2px;text-transform:uppercase;outline:none}
+ #qa-coupon{background:linear-gradient(120deg,#161b35,#1b1733);border:1px solid #6d568f;border-radius:13px;padding:10px 11px;margin:10px 0 13px;color:#f7f0ff;box-sizing:border-box}
+ #qa-coupon .qa-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+ #qa-coupon .qa-head strong{font-size:13px;color:#f0cd83;font-weight:850;white-space:nowrap}
+ #qa-coupon .qa-bonus{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
+ #qa-coupon .qa-bonus small{font-size:10px;color:#cbbbe1;font-weight:650}
+ #qa-coupon .qa-bonus b{font-size:12px;color:#f1d39a;font-variant-numeric:tabular-nums}
+ #qa-coupon .qa-row{display:flex;gap:7px;margin-top:8px;align-items:stretch;min-width:0}
+ #qa-coupon .qa-row input{flex:1;min-width:0;height:38px;padding:8px 10px;background:#090f23;border:1px solid #67548f;border-radius:8px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;outline:none}
  #qa-coupon .qa-row input:focus{border-color:#f1c674;box-shadow:0 0 0 2px #e9bf6e33}
- #qa-coupon .qa-row button{background:linear-gradient(135deg,#f7dfa5,#c9943f);border:0;border-radius:10px;color:#21162c;font-size:12px;font-weight:850;padding:10px 15px;cursor:pointer;white-space:nowrap}
+ #qa-coupon .qa-row input::placeholder{color:#abb1ca;letter-spacing:.5px}
+ #qa-coupon .qa-row button{flex:0 0 auto;background:linear-gradient(135deg,#f5d99a,#cfa04f);border:0;border-radius:8px;color:#20182a;font-size:11px;font-weight:850;padding:0 13px;cursor:pointer}
  #qa-coupon .qa-row button:disabled{opacity:.55;cursor:wait}
- #qa-coupon .qa-balances{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
- #qa-coupon .qa-balances>div{flex:1;min-width:105px;background:#151a34;border:1px solid #51426c;border-radius:10px;padding:8px 10px}
- #qa-coupon .qa-balances small{display:block;font-size:9px;color:#bdc4de;margin-bottom:3px}
- #qa-coupon .qa-balances b{font-size:12px;color:#e5d0ff;font-variant-numeric:tabular-nums}
- #qa-coupon .qa-note{font-size:10px;color:#b9c3d9;line-height:1.5;margin:9px 0 0}
- #qa-coupon #qa-message{font-size:11px;color:#f1d59c;line-height:1.5;margin:9px 0 0;min-height:1em}
- `;
+ #qa-coupon .qa-footer{display:flex;align-items:center;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;margin-top:7px;color:#baaed1;font-size:10px;line-height:1.35}
+ #qa-coupon .qa-footer b{color:#ead3ff;font-weight:700;font-variant-numeric:tabular-nums}
+ #qa-coupon #qa-message{margin:7px 0 0;font-size:11px;color:#f1d59c;line-height:1.45}
+ #qa-coupon #qa-message[hidden]{display:none!important}
+ @media(max-width:350px){
+  #qa-coupon .qa-head strong{font-size:11px}
+  #qa-coupon .qa-bonus small{font-size:9px}
+  #qa-coupon .qa-row button{padding:0 9px}
+ }
+`;
  document.head.append(css);
+
  const box=document.createElement("section");box.id="qa-coupon";box.setAttribute("aria-label","Coupon Code Redeem");
  const top=node(box,"div",null,"qa-head");
  node(top,"strong","🎟 COUPON CODE");
- node(top,"small","GROUP COUPONS · QIMEM GAME ARENA");
- const hint=node(box,"p","ከቅመም ጌም ግሩፕ ያገኙትን ኩፖን ኮድ እዚህ ያስገቡ።","qa-note");
- hint.style.margin="0";
+ const bonus=node(top,"div",null,"qa-bonus");
+ node(bonus,"small","🎁 Bonus");
+ const balance=node(bonus,"b","— ETB");
  const form=node(box,"form",null,"qa-row");
  const input=node(form,"input",null);
- input.placeholder="ENTER COUPON CODE";input.maxLength=24;input.autocomplete="off";input.required=true;
+ input.placeholder="ENTER GROUP COUPON";input.maxLength=24;input.autocomplete="off";input.required=true;
  input.setAttribute("aria-label","Coupon Code");input.pattern="[A-Za-z0-9][A-Za-z0-9_-]{3,23}";
  const redeem=node(form,"button","REDEEM");redeem.type="submit";
- const balances=node(box,"div",null,"qa-balances");
- const credit=node(balances,"div");
- node(credit,"small","Promo Bonus · Play Only");
- const balance=node(credit,"b","— ETB");
- const pending=node(balances,"div");
- node(pending,"small","Pending Promo Winnings");
+ const footer=node(box,"div",null,"qa-footer");
+ node(footer,"span","🔒 Play Only · No Withdraw");
+ const pending=node(footer,"span",null);
+ pending.append(document.createTextNode("Pending Wins: "));
  const pendingBalance=node(pending,"b","— ETB");
- const status=node(box,"p",auth?"የPromo Bonus መረጃ እየተጫነ ነው…":"ኩፖን ለመጠቀም በTelegram Mini App ይግቡ።");
- status.id="qa-message";status.setAttribute("role","status");
- node(box,"p","Promo Bonus ወደ Main Wallet አይገባም። በPromo የተገኘ ሽልማት ብቻ በማረጋገጫ መስፈርት ይተላለፋል።","qa-note");
+ const status=node(box,"p",auth?"":"Open from the official Telegram Mini App");
+ status.id="qa-message";status.setAttribute("role","status");status.setAttribute("aria-live","polite");status.hidden=!!auth;
  welcome.after(box);
  const startParam=tg?.initDataUnsafe?.start_param||new URLSearchParams(location.search).get("tgWebAppStartParam")||"";
  if(startParam==="coupon")requestAnimationFrame(()=>{box.scrollIntoView({block:"center",behavior:"smooth"});input.focus({preventScroll:true})});
@@ -72,10 +76,10 @@ function install(){
    const wallet=await call("/wallet");
    balance.textContent=money(wallet.promoBalance);
    pendingBalance.textContent=money(wallet.pendingWinnings);
-   status.textContent="የCoupon Bonus ሂሳብ ከMain Wallet ተለይቶ ተዘጋጅቷል።";
+   if(!status.textContent.startsWith("✅")){status.textContent="";status.hidden=true;}
   }catch{
    balance.textContent="— ETB";pendingBalance.textContent="— ETB";
-   status.textContent="Promo Bonus አልተጫነም። በTelegram ተመልሰው ይሞክሩ።";
+   status.hidden=false;status.textContent="Promo Bonus አልተጫነም። በTelegram ተመልሰው ይሞክሩ።";
   }
  }
  form.addEventListener("submit",async event=>{
@@ -83,15 +87,15 @@ function install(){
   if(busy)return;
   const code=input.value.trim().toUpperCase();
   if(!/^[A-Z0-9][A-Z0-9_-]{3,23}$/.test(code)){
-   status.textContent="ትክክለኛ ኩፖን ኮድ ያስገቡ።";return;
+   status.hidden=false;status.textContent="ትክክለኛ ኩፖን ኮድ ያስገቡ።";return;
   }
-  busy=true;redeem.disabled=true;status.textContent="ኩፖኑ እየተረጋገጠ ነው…";
+  busy=true;redeem.disabled=true;status.hidden=false;status.textContent="ኩፖኑ እየተረጋገጠ ነው…";
   try{
    const result=await call("/redeem",{code});
    input.value="";
    await refresh();
-   status.textContent="✅ "+money(result.creditedBirr)+" ወደ Promo Bonus Balance ገብቷል። ወደ Main Wallet አልገባም።";
-  }catch(error){status.textContent="ኩፖኑ አልተቀበለም፦ "+String(error.message||"invalid_coupon")}
+   status.hidden=false;status.textContent="✅ "+money(result.creditedBirr)+" ወደ Promo Bonus Balance ገብቷል። ወደ Main Wallet አልገባም።";
+  }catch(error){status.hidden=false;status.textContent="ኩፖኑ አልተቀበለም፦ "+String(error.message||"invalid_coupon")}
   finally{busy=false;redeem.disabled=false}
  });
  if(auth)refresh();
