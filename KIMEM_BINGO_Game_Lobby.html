@@ -233,12 +233,12 @@ function toggleCard(id){
  if(!selected&&!qimemLocksReady){triggerToast('Connecting to verified card locks. Retry shortly');return}
  if(!selected&&qimemOtherPlayerLocks.has(id)){triggerToast('Card #'+id+' is already locked by another player');kimemRefreshGlobalCardLocks(round.gameId,true);return}
  if(!selected&&selectedCards.length>=3){triggerToast('Maximum 3 cards allowed!');return}
- if(!selected&&kimemVerifiedLobbyBalance!==null&&kimemVerifiedLobbyBalance<10){triggerToast('Insufficient wallet balance');return}
+ if(!selected&&window.qimemPromoFundingSource?.()!=='promo'&&kimemVerifiedLobbyBalance!==null&&kimemVerifiedLobbyBalance<10){triggerToast('Insufficient wallet balance');return}
  const tg=window.Telegram?.WebApp;
  if(!tg?.initData||!qimemBingo10WalletFrame?.contentWindow){triggerToast('Connecting verified wallet. Try again');refreshLobbyBalance();return}
  const requestId='b10-'+Date.now()+'-'+id;
  kimemCardRequest={requestId,id,action,roundCode:round.gameId};
- qimemBingo10WalletFrame.contentWindow.postMessage({type:'qimem-bingo10-card-change',requestId,card:id,action,roundCode:round.gameId},qimemBingo10WalletOrigin);
+ qimemBingo10WalletFrame.contentWindow.postMessage({type:'qimem-bingo10-card-change',requestId,card:id,action,roundCode:round.gameId,fundingSource:window.qimemPromoFundingSource?.()||'main'},qimemBingo10WalletOrigin);
  triggerToast('Processing card #'+id+'…');
  setTimeout(()=>{if(kimemCardRequest?.requestId===requestId){kimemCardRequest=null;triggerToast('Card request timed out. Refresh to verify before retrying')}},15000);
 }
@@ -538,5 +538,5 @@ function init(){
  heartbeat();setInterval(heartbeat,20000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)heartbeat()});
 })();
-</script></body></html>
+</script><script src="./qimem-promo-play.js" defer></script></body></html>
 
