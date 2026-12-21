@@ -56,6 +56,8 @@ function install(){
  status.id="qa-message";status.setAttribute("role","status");
  node(box,"p","Promo Bonus ወደ Main Wallet አይገባም። በPromo የተገኘ ሽልማት ብቻ በማረጋገጫ መስፈርት ይተላለፋል።","qa-note");
  welcome.after(box);
+ const startParam=tg?.initDataUnsafe?.start_param||new URLSearchParams(location.search).get("tgWebAppStartParam")||"";
+ if(startParam==="coupon")requestAnimationFrame(()=>{box.scrollIntoView({block:"center",behavior:"smooth"});input.focus({preventScroll:true})});
  let busy=false;
  async function call(route,data={}){
   if(!auth)throw Error("Open the official Telegram Mini App");
