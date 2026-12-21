@@ -962,6 +962,16 @@ const tg=window.Telegram?.WebApp;
 const auth=tg?.initData||"";
 const endpoint="https://qimem-pay.mickeyas2411.workers.dev/api/v1/customer/promo";
 const money=v=>Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" ETB";
+const promoErrors={
+ promo_not_found:"ይህ ኮድ አልተገኘም። በMaster Admin ተቀምጦ የተነቃ ኮድ መሆኑን ያረጋግጡ።",
+ promo_inactive_or_expired:"ይህ ኮድ ገና አልተነቃም ወይም ጊዜው አልፏል።",
+ promo_disabled:"የፕሮሞ ኮዶች ለጊዜው ተዘግተዋል።",
+ promo_limit_reached:"የዚህ ኮድ የአጠቃቀም ብዛት ተሟልቷል።",
+ promo_already_redeemed:"ይህን ኮድ አስቀድመው ተጠቅመዋል።",
+ not_eligible_for_welcome_promo:"ይህ የአዲስ ተጫዋች ኮድ ለዚህ መለያ አይሰራም።",
+ verified_deposit_required:"ይህ ኮድ የተረጋገጠ ዲፖዚት ይፈልጋል።",
+ wallet_registration_required:"መጀመሪያ የተጫዋች መለያዎን በTelegram ውስጥ ይክፈቱ።"
+};
 function node(host,tag,value,cls){
  const n=document.createElement(tag);
  if(value!==null)n.textContent=value;
@@ -1051,7 +1061,7 @@ function install(){
    input.value="";
    await refresh();
    status.hidden=false;status.textContent="✅ "+money(result.creditedBirr)+" ወደ Promo Bonus Balance ገብቷል። ወደ Main Wallet አልገባም።";
-  }catch(error){status.hidden=false;status.textContent="ኩፖኑ አልተቀበለም፦ "+String(error.message||"invalid_coupon")}
+  }catch(error){status.hidden=false;status.textContent="ኩፖኑ አልተቀበለም፦ "+(promoErrors[error.message]||"የኮዱ ማረጋገጫ አልተሳካም። እንደገና ይሞክሩ።")}
   finally{busy=false;redeem.disabled=false}
  });
  if(auth)refresh();
