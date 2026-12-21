@@ -495,7 +495,133 @@ html,body{height:100%;height:100dvh;overflow:hidden}body{overscroll-behavior:non
 .bl-online-count{display:flex;align-items:center;gap:6px;margin-top:8px;color:#a7e7c5;font-size:11px;font-weight:700;letter-spacing:.2px}
 .bl-online-count .bl-online-dot{width:7px;height:7px;border-radius:50%;background:#48d89a;box-shadow:0 0 9px #48d89a88}
 .bl-online-count[data-state="unavailable"]{color:#9ba9bf}.bl-online-count[data-state="unavailable"] .bl-online-dot{background:#75859b;box-shadow:none}
-</style></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">K</div><div><strong>ቅመም ጌምስ</strong><small>GAME ARENA</small></div></div></header><section id="lobby" class="screen active"><div class="welcome"><div class="eyebrow">እንኳን ወደ ቅመም ጌምስ በደህና መጡ</div><h1 id="greeting">Welcome, Player</h1><p>የእርስዎ ጨዋታ፣ የእርስዎ ምርጫ።</p><div class="identity"><div class="avatar" id="avatar">P</div><span id="username">Open in Telegram to see your profile</span></div></div><div class="section-head"><div><div class="eyebrow">የቅመም ጌሞች</div><h2>ጨዋታዎን ይምረጡ</h2></div><p>5 ጨዋታዎች</p></div><div class="games"><article class="game bingo"><div class="g-inner"><div class="watermark">75</div><div class="g-title"><small>ቅመም ORIGINAL</small>BINGO</div><div class="g-sub">የ75 ቁጥሮች ቢንጎ</div><div class="art"><div class="ticket" id="miniTicket"></div><div class="ball b1">7</div><div class="ball b2">18</div><div class="ball b3">32</div></div><button class="g-action" onclick="showScreen('bingo')">አሁን ይጫወቱ &nbsp; →</button></div></article><article class="game sport"><div class="g-inner"><div class="watermark">1X2</div><div class="g-title"><small>ቅመም SPORTS</small>SPORT BETTING</div><div class="g-sub">የቀጥታ ጨዋታ እና የውርርድ መጠን</div><div class="art"><div class="stadium"></div><div class="sport-lights"></div><div class="football">⚽</div><div class="odds"><span><b>1</b>1.85</span><span><b>X</b>3.20</span><span><b>2</b>4.10</span></div></div><button class="g-action alt" onclick="window.location.href='./sport/index.html?v=20261217r7'">PLAY NOW &nbsp; →</button></div></article><article class="game spin"><div class="g-inner"><div class="watermark">SPIN</div><div class="g-title"><small>ቅመም LUCKY</small>SPIN</div><div class="g-sub">የዕድል መንኮራኩር</div><div class="art"><div class="pointer"></div><div class="wheel"></div><div class="spin-stand"></div></div><button class="g-action alt" onclick="showScreen('spin')">EXPLORE &nbsp; ↗</button></div></article><article class="game keno"><div class="g-inner"><div class="watermark">80</div><div class="g-title"><small>ቅመም ORIGINAL</small>KENO</div><div class="g-sub">የቁጥር ምርጫ እና የቀጥታ ዕጣ</div><div class="art"><div class="keno-board" id="kenoBoard"></div><div class="keno-drum" aria-hidden="true"><span>●</span><span>●</span><span>●</span></div><div class="keno-ball kb1">5</div><div class="keno-ball kb2">24</div><div class="keno-ball kb3">37</div></div><button class="g-action alt" onclick="showScreen('keno')">EXPLORE &nbsp; ↗</button></div></article><article class="game crash" aria-label="QIMEM Crash KIMEM X coming soon"><div class="g-inner crash-inner"><div class="crash-brand"><div class="crash-kicker">ቅመም ክራሽ</div><div class="crash-title">KIMEM <b>X</b></div><div class="crash-caption">JET X · CRASH GAME</div></div><div class="crash-flight" aria-hidden="true"><div class="crash-skyline"></div><div class="crash-trajectory"></div><svg class="crash-jet" viewBox="0 0 520 220" role="presentation" aria-hidden="true">
+</style>
+<style id="kimem-lobby-card-balance-premium-20261221">
+/* Home game cards only. No game logic, screen switching, or other panels change. */
+#lobby .games{
+ grid-template-rows:repeat(2,clamp(236px,29dvh,310px)) 236px;
+ align-items:stretch;
+}
+#lobby .game:not(.crash){box-sizing:border-box;min-width:0;min-height:0;height:100%}
+#lobby .game:not(.crash) .g-inner{
+ box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);
+ grid-template-rows:42px 30px minmax(0,1fr) 37px;
+ align-items:stretch;width:100%;height:100%;
+}
+#lobby .game:not(.crash) .g-title{align-self:start;margin:0;min-width:0;line-height:1.15}
+#lobby .game:not(.crash) .g-sub{
+ align-self:start;margin-top:3px;line-height:1.35;
+ max-height:2.7em;overflow:hidden;min-width:0;
+}
+#lobby .game:not(.crash) .art{
+ box-sizing:border-box;align-self:stretch;width:100%;height:100%;
+ min-width:0;min-height:0;overflow:hidden;
+}
+#lobby .game:not(.crash) .g-action{
+ align-self:end;display:flex;align-items:center;justify-content:center;
+ height:37px;min-height:37px;margin:0;
+ font-weight:900;letter-spacing:.7px;
+ box-shadow:inset 0 1px 0 #fff9,0 7px 18px #0008;
+ transition:filter .18s ease,box-shadow .18s ease;
+}
+#lobby .game:not(.crash) .g-action:focus-visible{
+ outline:2px solid #fff;outline-offset:2px;
+}
+#lobby .game:not(.crash) .g-action:active{filter:brightness(1.1)}
+/* Brighter premium CTAs, retaining each card's existing identity. */
+#lobby .game.bingo .g-action{
+ background:linear-gradient(115deg,#126cdd 0%,#60b9ff 53%,#1466ca 100%);
+ border-color:#bcf1ff;color:#fff;
+ text-shadow:0 1px 3px #16467a;
+ box-shadow:inset 0 1px #e9faffab,0 0 13px #39abfa58,0 7px 17px #0008;
+}
+#lobby .game.sport .g-action{
+ background:linear-gradient(115deg,#efb953,#fff2bd 52%,#e5aa48);
+ border-color:#fff7d0;color:#332009;
+}
+#lobby .game.spin .g-action{
+ background:linear-gradient(115deg,#d48a39,#ffe0a4 51%,#dc943d);
+ border-color:#fff0be;color:#341b07;
+}
+#lobby .game.keno .g-action{
+ background:linear-gradient(115deg,#0ca68c,#68f1d3 51%,#11a78b);
+ border-color:#adffe5;color:#062f2a;
+}
+/* Bingo hero art: richer physical depth, glass balls and gold-edged ticket. */
+#lobby .game.bingo{
+ border-color:#88d9ff;
+ box-shadow:0 12px 29px #000a,0 0 0 1px #9bdcff28,0 0 22px #2698ed33;
+}
+#lobby .game.bingo .g-title{
+ color:#fff0bc;
+ text-shadow:0 2px 8px #001630,0 0 14px #ffe39d57;
+}
+#lobby .game.bingo .art{
+ background:
+ radial-gradient(ellipse at 50% 66%,#75bbff35,transparent 56%),
+ radial-gradient(circle at 24% 19%,#f2d79a16 0 2px,transparent 3px),
+ radial-gradient(circle at 79% 75%,#e0f6ff2b 0 1px,transparent 3px);
+}
+#lobby .game.bingo .art:before{
+ content:"";position:absolute;inset:8% 6%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse,#64b4ff65 0%,#298ff527 36%,transparent 70%);
+ filter:blur(8px);
+}
+#lobby .game.bingo .art:after{
+ content:"";position:absolute;inset:13% 8%;border-radius:50%;
+ pointer-events:none;
+ background:radial-gradient(ellipse at 48% 52%,transparent 37%,#bbe5ff13 55%,transparent 68%);
+}
+#lobby .game.bingo .ticket{
+ z-index:1;
+ background:linear-gradient(135deg,#fffdf5 0%,#e3f0ff 48%,#a8c8f0 100%);
+ border:4px solid #f1d28b;
+ border-top-color:#fff2bf;border-right-color:#b98b46;
+ box-shadow:inset 0 1px 1px #fff,0 3px 0 #8b673c,0 13px 19px #000b,0 0 21px #ffe1a36b;
+ transform:perspective(340px) rotateY(-13deg) rotateZ(10deg) scale(.87);
+ transform-origin:center;
+}
+#lobby .game.bingo .ticket:before{
+ content:"";position:absolute;inset:1px;z-index:3;pointer-events:none;
+ background:linear-gradient(120deg,#ffffff80 0%,#ffffff0a 43%,transparent 62%);
+ border-radius:2px;
+}
+#lobby .game.bingo .ball{
+ z-index:2;
+ background:radial-gradient(circle at 29% 17%,#fff 0%,#fff 20%,#dfedff 44%,#85addf 77%,#294b7f 100%);
+ box-shadow:inset -8px -11px 12px #12295e7a,inset 3px 4px 8px #fff8,0 10px 15px #0009,0 0 19px #73c6ff73;
+ text-shadow:0 1px 1px #fff8;
+}
+#lobby .game.bingo .ball:before{
+ content:"";position:absolute;top:10%;left:16%;width:44%;height:29%;
+ border-radius:50%;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 35%,#fffefcdb,#ffffff26 76%,transparent);
+ transform:rotate(-27deg);
+}
+#lobby .game.bingo .b2{
+ background:radial-gradient(circle at 28% 17%,#fff 0%,#fff5f6 22%,#ffdae4 48%,#e4a5b9 78%,#914761 100%);
+ box-shadow:inset -8px -10px 12px #71354980,inset 3px 3px 7px #fff9,0 10px 15px #0009,0 0 18px #ffbbce69;
+}
+#lobby .game.bingo .b3{
+ background:radial-gradient(circle at 28% 17%,#fff 0%,#f0fffb 24%,#c0f3e7 50%,#7cc7b7 78%,#227e79 100%);
+ box-shadow:inset -7px -9px 12px #155c5980,inset 3px 3px 7px #fff9,0 9px 14px #0009,0 0 18px #8cffe080;
+}
+@media(max-height:670px){
+ #lobby .games{grid-template-rows:repeat(2,224px) 236px}
+ #lobby .game:not(.crash) .g-inner{grid-template-rows:36px 0 minmax(0,1fr) 34px}
+ #lobby .game:not(.crash) .g-action{height:34px;min-height:34px}
+ #lobby .game.bingo .ticket{transform:perspective(340px) rotateY(-13deg) rotateZ(10deg) scale(.7)}
+}
+@media(max-width:365px) and (min-height:671px){
+ #lobby .games{grid-template-rows:repeat(2,238px) 236px}
+ #lobby .game:not(.crash) .g-inner{grid-template-rows:38px 29px minmax(0,1fr) 35px}
+ #lobby .game:not(.crash) .g-action{height:35px;min-height:35px}
+ #lobby .game.bingo .ticket{transform:perspective(340px) rotateY(-13deg) rotateZ(10deg) scale(.76)}
+}
+@media(prefers-reduced-motion:reduce){
+ #lobby .game:not(.crash) .g-action{transition:none}
+}
+</style></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">K</div><div><strong>ቅመም ጌምስ</strong><small>GAME ARENA</small></div></div></header><section id="lobby" class="screen active"><div class="welcome"><div class="eyebrow">እንኳን ወደ ቅመም ጌምስ በደህና መጡ</div><h1 id="greeting">Welcome, Player</h1><p>የእርስዎ ጨዋታ፣ የእርስዎ ምርጫ።</p><div class="identity"><div class="avatar" id="avatar">P</div><span id="username">Open in Telegram to see your profile</span></div></div><div class="section-head"><div><div class="eyebrow">የቅመም ጌሞች</div><h2>ጨዋታዎን ይምረጡ</h2></div><p>5 ጨዋታዎች</p></div><div class="games"><article class="game bingo"><div class="g-inner"><div class="watermark">75</div><div class="g-title"><small>ቅመም ORIGINAL</small>BINGO</div><div class="g-sub">የ75 ቁጥሮች ቢንጎ</div><div class="art"><div class="ticket" id="miniTicket"></div><div class="ball b1">7</div><div class="ball b2">18</div><div class="ball b3">32</div></div><button class="g-action" onclick="showScreen('bingo')">PLAY NOW &nbsp; →</button></div></article><article class="game sport"><div class="g-inner"><div class="watermark">1X2</div><div class="g-title"><small>ቅመም SPORTS</small>SPORT BETTING</div><div class="g-sub">የቀጥታ ጨዋታ እና የውርርድ መጠን</div><div class="art"><div class="stadium"></div><div class="sport-lights"></div><div class="football">⚽</div><div class="odds"><span><b>1</b>1.85</span><span><b>X</b>3.20</span><span><b>2</b>4.10</span></div></div><button class="g-action alt" onclick="window.location.href='./sport/index.html?v=20261217r7'">PLAY NOW &nbsp; →</button></div></article><article class="game spin"><div class="g-inner"><div class="watermark">SPIN</div><div class="g-title"><small>ቅመም LUCKY</small>SPIN</div><div class="g-sub">የዕድል መንኮራኩር</div><div class="art"><div class="pointer"></div><div class="wheel"></div><div class="spin-stand"></div></div><button class="g-action alt" onclick="showScreen('spin')">EXPLORE &nbsp; ↗</button></div></article><article class="game keno"><div class="g-inner"><div class="watermark">80</div><div class="g-title"><small>ቅመም ORIGINAL</small>KENO</div><div class="g-sub">የቁጥር ምርጫ እና የቀጥታ ዕጣ</div><div class="art"><div class="keno-board" id="kenoBoard"></div><div class="keno-drum" aria-hidden="true"><span>●</span><span>●</span><span>●</span></div><div class="keno-ball kb1">5</div><div class="keno-ball kb2">24</div><div class="keno-ball kb3">37</div></div><button class="g-action alt" onclick="showScreen('keno')">EXPLORE &nbsp; ↗</button></div></article><article class="game crash" aria-label="QIMEM Crash KIMEM X coming soon"><div class="g-inner crash-inner"><div class="crash-brand"><div class="crash-kicker">ቅመም ክራሽ</div><div class="crash-title">KIMEM <b>X</b></div><div class="crash-caption">JET X · CRASH GAME</div></div><div class="crash-flight" aria-hidden="true"><div class="crash-skyline"></div><div class="crash-trajectory"></div><svg class="crash-jet" viewBox="0 0 520 220" role="presentation" aria-hidden="true">
 <defs>
  <linearGradient id="shipHull" x1="0" y1="0" x2="0.15" y2="1"><stop stop-color="#f7fbff"/><stop offset=".24" stop-color="#b9cddd"/><stop offset=".55" stop-color="#607f9d"/><stop offset=".82" stop-color="#29445f"/><stop offset="1" stop-color="#12263d"/></linearGradient>
  <linearGradient id="shipWing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eaf5ff"/><stop offset=".48" stop-color="#7897b5"/><stop offset="1" stop-color="#1b3551"/></linearGradient>
