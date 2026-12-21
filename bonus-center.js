@@ -6,7 +6,7 @@
  if(!auth)return;
  const p=new URLSearchParams(location.search);
  const start=tg?.initDataUnsafe?.start_param||p.get("tgWebAppStartParam")||"";
- const bonusLaunch=["bonus","bonus_history","referral","ref_enter","bonus_help"].includes(start)||/^ref_[a-f0-9]{16}$/.test(start);
+ const bonusLaunch=["bonus","bonus_history","referral","ref_enter","bonus_help","promo"].includes(start)||/^ref_[a-f0-9]{16}$/.test(start);
  const endpoint="https://qimem-pay.mickeyas2411.workers.dev/api/v1/customer/bonus-center";
  const signup=fetch("https://kimem-bingo-backend.mickeyas2411.workers.dev/api/player/register",{
   method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:auth})
@@ -24,15 +24,53 @@
  const status=add(card,"p","የቦነስ መረጃ እየተጫነ ነው…","color:#adbbd1;line-height:1.7");
  const nav=add(card,"div",null,"display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0");
  
- const tabs=[["bonus_history","📋 Bonus History"],["referral","🎟 My Referral Code"],["ref_enter","✍️ Enter Code"],["bonus_help","ℹ️ How to Earn"]];
+ const tabs=[["bonus_history","📋 Bonus History"],["referral","🎟 My Referral Code"],["ref_enter","✍️ Enter Code"],["promo","🎁 Promo Code"],["bonus_help","ℹ️ How to Earn"]];
  const view=add(card,"section",null,"background:#0a192f;border:1px solid #2b4564;border-radius:14px;padding:14px;min-height:130px");
  let active=tabs.some(x=>x[0]===start)?start:start==="bonus"?"bonus_history":/^ref_/.test(start)?"referral":"bonus_history";
  let profile=null,starting=null;
  const text=(label,value)=>{const line=add(view,"p",null,"margin:12px 0;line-height:1.65");add(line,"strong",label,"color:#e9d096");line.append(document.createTextNode(" "+value));return line};
  const action=(parent,label,handler)=>{const b=add(parent,"button",label,"display:block;width:100%;padding:12px;margin-top:12px;border:0;border-radius:10px;color:#091324;background:#e2ba65;font-weight:700;cursor:pointer");b.onclick=handler;return b};
+ let promoData=null,promoLoaded=false,promoFetching=false;
+ const promoBase="https://qimem-pay.mickeyas2411.workers.dev/api/v1/customer/promo";
+ async function promoRequest(path,data={}){
+  const r=await fetch(promoBase+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:auth,...data}),cache:"no-store"});
+  const result=await r.json().catch(()=>({}));if(!r.ok||result.ok!==true)throw Error(result.error||"promo_service_unavailable");return result;
+ }
+ async function loadPromo(force=false){
+  if(promoFetching)return;
+  promoFetching=true;
+  try{promoData=await promoRequest("/wallet");promoLoaded=true}
+  catch{promoData=null;promoLoaded=true}
+  finally{promoFetching=false;if(active==="promo")show()}
+ }
  const show=()=>{
   view.replaceChildren();
-  if(active==="bonus_help"){
+  if(active==="promo"){
+   add(view,"h3","🎁 QIMEM PROMO CODE","margin:0 0 12px");
+   if(!promoLoaded){text("Status","Promo Bonus እየተጫነ ነው…");if(!promoFetching)loadPromo();return}
+   if(!promoData){text("Status","የPromo Balance መረጃ አልተገኘም።");action(view,"↻ Retry",()=>{promoLoaded=false;loadPromo()});return}
+   text("Promo Bonus Balance",Number(promoData.promoBalance).toFixed(2)+" ETB · Play Only · Non-withdrawable");
+   text("Pending Promo Winnings",Number(promoData.pendingWinnings).toFixed(2)+" ETB · Awaiting verified release");
+   const input=add(view,"input",null,"width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #8567bb;background:#140d2b;color:#fff;padding:13px;text-transform:uppercase");
+   input.placeholder="Enter Promo Code";
+   const redeem=action(view,"🎁 Redeem Promo Code",async()=>{
+    const code=input.value.trim().toUpperCase();
+    if(!/^[A-Z0-9][A-Z0-9_-]{3,23}$/.test(code)){status.textContent="ትክክለኛ Promo Code አስገባ።";return}
+    redeem.disabled=true;status.textContent="Promo Code እየተረጋገጠ ነው…";
+    try{
+     const result=await promoRequest("/redeem",{code});
+     if(result.ok!==true)throw Error("promo_not_accepted");
+     await loadPromo(true);
+     status.textContent="✅ "+result.creditedBirr+" ETB ወደ Promo Bonus Balance ገብቷል። ወደ Main Wallet አልገባም።";
+    }catch(e){status.textContent="Promo Code አልተቀበለም፦ "+e.message}
+    finally{redeem.disabled=false}
+   });
+   const history=(promoData.history||[]).slice(0,15);
+   if(history.length){add(view,"h4","Recent Promo Activity","margin:16px 0 5px;color:#e9d096");for(const h of history){
+    const date=Number.isFinite(Date.parse(h.date))?new Date(h.date).toLocaleString("en-GB"):"";
+    text(String(h.type||"Promo").replaceAll("_"," "),Number(h.amountBirr).toFixed(2)+" ETB · "+date);
+   }}
+  }else if(active==="bonus_help"){
    add(view,"h3","ℹ️ How to Earn Bonus");
    text("🎉 Welcome Bonus","አዲስ ተጫዋች ሲመዘገብ 10 ብር አንድ ጊዜ ብቻ ወደ Main Wallet ይገባል።");
    text("🤝 Referral Bonus","Master Admin የሰጠህን Referral Code ለጓደኞችህ አጋራ። የጋበዝከው ተጫዋች የመጀመሪያውን Approved Deposit ሲያደርግ 10% ወደ Main Wallet ይገባል።");
