@@ -13,15 +13,15 @@
   --panel2:#2c0a10;
   --line:#49131f;
   --line2:#6b1f31;
-  --lime:#D7B36A;
-  --lime2:#E6C886;
-  --gold:#D7B36A;
-  --text:#E6C886;
+  --lime:#E8DCC6;
+  --lime2:#F2E9D8;
+  --gold:#E8DCC6;
+  --text:#F2E9D8;
   --muted:#839187;
   --muted2:#adb8b0;
   --red:#ff566a;
   --green:#22d889;
-  --gold2:#C29854;
+  --gold2:#C8B797;
   --emerald:#16452b;
   --emerald2:#2e0a10;
   --shadow:0 24px 70px rgba(0,0,0,.44);
@@ -40,7 +40,7 @@ html,body{
 body{
   background:
     radial-gradient(circle at 88% -8%,rgba(93,26,42,.46),transparent 31rem),
-    radial-gradient(circle at -10% 35%,rgba(231,184,86,.08),transparent 27rem),
+    radial-gradient(circle at -10% 35%,rgba(242,233,216,.08),transparent 27rem),
     linear-gradient(180deg,#2e0a10 0%,#22060a 38%,#2F101C 76%);
 }
 
@@ -61,7 +61,7 @@ button{cursor:pointer}
   overflow:hidden;
   position:relative;
   background:
-    radial-gradient(circle at 12% 18%,rgba(231,184,86,.10),transparent 25rem),
+    radial-gradient(circle at 12% 18%,rgba(242,233,216,.10),transparent 25rem),
     radial-gradient(circle at 88% 15%,rgba(93,26,42,.62),transparent 30rem),
     linear-gradient(145deg,#2F101C 0%,#22060a 42%,#2F101C 100%);
 }
@@ -90,7 +90,7 @@ button{cursor:pointer}
   position:relative;
   z-index:1;
   background:#1f0509;
-  box-shadow:0 45px 120px rgba(0,0,0,.52),0 0 0 1px rgba(231,184,86,.025) inset;
+  box-shadow:0 45px 120px rgba(0,0,0,.52),0 0 0 1px rgba(242,233,216,.025) inset;
 }
 
 .login-visual{
@@ -103,7 +103,7 @@ button{cursor:pointer}
   justify-content:space-between;
   background:
     radial-gradient(circle at 78% 20%,rgba(168,255,47,.11),transparent 18rem),
-    radial-gradient(circle at 8% 95%,rgba(231,184,86,.12),transparent 18rem),
+    radial-gradient(circle at 8% 95%,rgba(242,233,216,.12),transparent 18rem),
     linear-gradient(145deg,#3b0f18 0%,#29090e 48%,#1b0407 100%);
 }
 
@@ -112,11 +112,11 @@ button{cursor:pointer}
   position:absolute;
   width:360px;
   height:360px;
-  border:1px solid rgba(231,184,86,.18);
+  border:1px solid rgba(242,233,216,.18);
   border-radius:50%;
   top:-150px;
   right:-120px;
-  box-shadow:0 0 0 58px rgba(231,184,86,.025),0 0 0 118px rgba(168,255,47,.018);
+  box-shadow:0 0 0 58px rgba(242,233,216,.025),0 0 0 118px rgba(168,255,47,.018);
 }
 
 .login-visual:after{
@@ -162,7 +162,7 @@ button{cursor:pointer}
 
 .login-feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .login-feature{padding:10px;border:1px solid #511623;border-radius:12px;background:rgba(31,5,9,.65)}
-.login-feature b{display:block;color:#D7B36A;font-size:9px}
+.login-feature b{display:block;color:#E8DCC6;font-size:9px}
 .login-feature small{display:block;margin-top:3px;color:#708078;font-size:7px}
 
 .login-card{
@@ -176,13 +176,13 @@ button{cursor:pointer}
   flex-direction:column;
   justify-content:center;
   background:
-    radial-gradient(circle at 100% 0,rgba(231,184,86,.07),transparent 14rem),
+    radial-gradient(circle at 100% 0,rgba(242,233,216,.07),transparent 14rem),
     linear-gradient(180deg,#27080d,#1f0509);
   box-shadow:none;
 }
 
 .brand{display:flex;align-items:center;gap:11px;font-weight:950}
-.brand-mark{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#120d03;font-size:20px;font-weight:1000;box-shadow:0 14px 38px rgba(231,184,86,.17);border:1px solid rgba(255,211,106,.38)}
+.brand-mark{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#35121F;font-size:20px;font-weight:1000;box-shadow:0 14px 38px rgba(242,233,216,.17);border:1px solid rgba(242,233,216,.38)}
 .brand small{display:block;margin-top:2px;color:#77857c;font-size:9px;letter-spacing:2px}
 .login-card h1{margin:29px 0 8px;font-size:32px;letter-spacing:-1px}
 .login-card>p{margin:0 0 21px;color:var(--muted);font-size:11px;line-height:1.6}
@@ -190,13 +190,13 @@ button{cursor:pointer}
 .field label{display:block;margin-bottom:7px;font-size:8px;font-weight:950;color:#9eaaa2;letter-spacing:.8px}
 .login-input-wrap{position:relative}
 .login-input-wrap .input-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#76867c;font-size:13px;pointer-events:none}
-.field input{width:100%;border:1px solid #511623;border-radius:13px;padding:14px 42px 14px 39px;background:#21060a;color:#E6C886;outline:none;transition:.18s}
-.field input:focus{border-color:#775f2f;box-shadow:0 0 0 4px rgba(231,184,86,.055);background:#23070b}
+.field input{width:100%;border:1px solid #511623;border-radius:13px;padding:14px 42px 14px 39px;background:#21060a;color:#F2E9D8;outline:none;transition:.18s}
+.field input:focus{border-color:#641E36;box-shadow:0 0 0 4px rgba(242,233,216,.055);background:#23070b}
 .password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;border-radius:8px;padding:7px;background:transparent;color:#7e8c83;font-size:10px}
 .login-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;color:#77857c;font-size:8px}
 .remember-line{display:flex;align-items:center;gap:6px}.remember-line input{accent-color:var(--gold)}
 .link-btn{border:0;background:transparent;padding:0;color:var(--gold2);font-size:8px;font-weight:900}
-.signin{width:100%;margin-top:18px;border:0;border-radius:13px;padding:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#120d03;font-weight:1000;letter-spacing:.45px;box-shadow:0 14px 34px rgba(231,184,86,.12);transition:.18s}
+.signin{width:100%;margin-top:18px;border:0;border-radius:13px;padding:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#35121F;font-weight:1000;letter-spacing:.45px;box-shadow:0 14px 34px rgba(242,233,216,.12);transition:.18s}
 .signin:hover{transform:translateY(-1px);filter:brightness(1.04)}
 .login-security{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:17px}
 .login-security div{border:1px solid #45121d;border-radius:10px;padding:8px 5px;text-align:center;background:#22060a;color:#718078;font-size:7px}.login-security b{display:block;margin-bottom:2px;color:#b9c3bc;font-size:8px}
@@ -244,7 +244,7 @@ button{cursor:pointer}
   border:1px solid #571827;
   border-radius:12px;
   background:#2c0a10;
-  color:#E6C886;
+  color:#F2E9D8;
   font-size:18px;
 }
 
@@ -261,7 +261,7 @@ button{cursor:pointer}
   border-radius:12px;
   padding:10px 12px;
   background:#26080c;
-  color:#E6C886;
+  color:#F2E9D8;
   outline:none;
   font-size:11px;
 }
@@ -290,7 +290,7 @@ button{cursor:pointer}
 .withdraw{
   border:1px solid #5a1928;
   background:#2f0b11;
-  color:#D7B36A;
+  color:#E8DCC6;
 }
 
 .icon-btn{
@@ -299,7 +299,7 @@ button{cursor:pointer}
   border:1px solid #4d1522;
   border-radius:12px;
   background:#2c0a10;
-  color:#E6C886;
+  color:#F2E9D8;
   display:grid;
   place-items:center;
   position:relative;
@@ -395,7 +395,7 @@ button{cursor:pointer}
 .side-btn.active,
 .league-btn.active{
   background:#330c14;
-  color:#E6C886;
+  color:#F2E9D8;
 }
 
 .side-btn.active,
@@ -425,7 +425,7 @@ button{cursor:pointer}
   overflow:hidden;
   background:
     radial-gradient(circle at 76% 20%,rgba(93,26,42,.55),transparent 18rem),
-    radial-gradient(circle at 8% 95%,rgba(231,184,86,.13),transparent 16rem),
+    radial-gradient(circle at 8% 95%,rgba(242,233,216,.13),transparent 16rem),
     linear-gradient(135deg,#390e17,#21060a);
 }
 
@@ -488,10 +488,10 @@ button{cursor:pointer}
   border:0;
   border-radius:50%;
   background:linear-gradient(135deg,var(--gold2),var(--gold));
-  color:#120d03;
+  color:#35121F;
   font-size:17px;
   font-weight:950;
-  box-shadow:0 0 0 7px rgba(231,184,86,.07);
+  box-shadow:0 0 0 7px rgba(242,233,216,.07);
 }
 
 .display-footer{
@@ -511,7 +511,7 @@ button{cursor:pointer}
   border:1px solid #571827;
   border-radius:9px;
   background:#2f0b11;
-  color:#C29854;
+  color:#C8B797;
   font-size:8px;
   font-weight:900;
   cursor:pointer;
@@ -562,7 +562,7 @@ button{cursor:pointer}
 
 .slide-card.hot{
   background:
-    radial-gradient(circle at 100% 0,rgba(240,191,89,.10),transparent 8rem),
+    radial-gradient(circle at 100% 0,rgba(242,233,216,.10),transparent 8rem),
     linear-gradient(145deg,#2c0a10,#21060a);
 }
 
@@ -597,7 +597,7 @@ button{cursor:pointer}
   border-radius:8px;
   padding:7px 5px;
   background:#29090e;
-  color:#C29854;
+  color:#C8B797;
   text-align:center;
   font-size:8px;
   font-weight:900;
@@ -641,16 +641,16 @@ button{cursor:pointer}
 }
 
 .filter.active{
-  border-color:#5a4a28;
-  background:linear-gradient(135deg,#390e17,#2b2412);
+  border-color:#641E36;
+  background:linear-gradient(135deg,#390e17,#35121F);
   color:var(--gold2);
 }
 
 #bestGamesFilter.active{
-  border-color:#8d6b2d;
-  background:linear-gradient(135deg,#2b2412,#320c13);
+  border-color:#641E36;
+  background:linear-gradient(135deg,#35121F,#320c13);
   color:var(--gold2);
-  box-shadow:0 0 0 1px rgba(231,184,86,.08) inset;
+  box-shadow:0 0 0 1px rgba(242,233,216,.08) inset;
 }
 
 .league-card{
@@ -725,7 +725,7 @@ button{cursor:pointer}
 .meta .score{
   display:block;
   margin-top:2px;
-  color:#E6C886;
+  color:#F2E9D8;
   font-size:11px;
   font-weight:950;
 }
@@ -742,7 +742,7 @@ button{cursor:pointer}
   border-radius:10px;
   padding:8px 9px;
   background:#29090e;
-  color:#C29854;
+  color:#C8B797;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -751,7 +751,7 @@ button{cursor:pointer}
 }
 
 .odd strong{
-  color:#E6C886;
+  color:#F2E9D8;
   font-size:11px;
 }
 
@@ -816,9 +816,9 @@ button{cursor:pointer}
 }
 
 .bet-tab.active{
-  background:#211d12;
+  background:#35121F;
   color:var(--gold2);
-  box-shadow:inset 0 0 0 1px rgba(231,184,86,.16);
+  box-shadow:inset 0 0 0 1px rgba(242,233,216,.16);
 }
 
 .bet-list{
@@ -905,7 +905,7 @@ button{cursor:pointer}
   border:0;
   outline:0;
   background:transparent;
-  color:#E6C886;
+  color:#F2E9D8;
   padding:9px;
 }
 
@@ -931,7 +931,7 @@ button{cursor:pointer}
   font-size:9px;
 }
 
-.sum-row b{color:#E6C886}
+.sum-row b{color:#F2E9D8}
 .sum-row.win b{color:var(--lime);font-size:11px}
 
 .place-bet{
@@ -989,7 +989,7 @@ button{cursor:pointer}
   border:0;
   border-radius:10px;
   background:#350d15;
-  color:#E6C886;
+  color:#F2E9D8;
 }
 
 .modal-grid{
@@ -1075,7 +1075,7 @@ button{cursor:pointer}
   border-radius:10px;
   padding:11px;
   background:#1e0508;
-  color:#E6C886;
+  color:#F2E9D8;
   outline:none;
 }
 
@@ -1120,13 +1120,13 @@ button{cursor:pointer}
 
 /* ================= PREMIUM GOLD/EMERALD FINISH ================= */
 .brand-mark{
-  border:1px solid rgba(255,211,106,.38);
+  border:1px solid rgba(242,233,216,.38);
 }
 .balance-box{
   background:linear-gradient(145deg,#2c0a10,#23070b);
   border-color:#6b1f31;
 }
-.balance-box b{color:#E6C886}
+.balance-box b{color:#F2E9D8}
 .wallet-chip.deposit,
 .place-bet,
 .full-place,
@@ -1143,19 +1143,19 @@ button{cursor:pointer}
   background:linear-gradient(90deg,#2f0b11,#2c0a10);
 }
 .slide-card.hot{
-  border-color:#5d4c29;
+  border-color:#641E36;
   background:
-    radial-gradient(circle at 100% 0,rgba(231,184,86,.14),transparent 8rem),
+    radial-gradient(circle at 100% 0,rgba(242,233,216,.14),transparent 8rem),
     linear-gradient(145deg,#2e0a10,#21060a);
 }
 .slide-card.hot .slide-tag{color:var(--gold2)}
 .screen-badge{
-  border-color:#5a4a2a;
+  border-color:#641E36;
   background:rgba(35,7,11,.78);
 }
 .upload-label:hover,
 .icon-btn:hover{
-  border-color:#5c4d2c;
+  border-color:#641E36;
   color:var(--gold2);
 }
 .full-page-head{
@@ -1376,7 +1376,7 @@ button{cursor:pointer}
     display:grid;
     place-items:center;
     background:var(--red);
-    color:#E6C886;
+    color:#F2E9D8;
     font-size:7px;
     font-weight:950;
   }
@@ -1403,7 +1403,7 @@ button{cursor:pointer}
   flex-direction:column;
   background:
     radial-gradient(circle at 88% -8%,rgba(93,26,42,.44),transparent 29rem),
-    radial-gradient(circle at 8% 95%,rgba(231,184,86,.06),transparent 24rem),
+    radial-gradient(circle at 8% 95%,rgba(242,233,216,.06),transparent 24rem),
     linear-gradient(180deg,#2e0a10 0%,#22060a 45%,#2F101C 80%);
 }
 .full-page.hidden{display:none!important}
@@ -1422,7 +1422,7 @@ button{cursor:pointer}
 }
 .full-back{
   width:40px;height:40px;border:1px solid #571827;border-radius:12px;
-  background:#2c0a10;color:#E6C886;font-size:18px;
+  background:#2c0a10;color:#F2E9D8;font-size:18px;
 }
 .full-title-wrap{min-width:0;flex:1}
 .full-title-wrap small{display:block;color:#6f7e74;font-size:7px;font-weight:900;letter-spacing:1px}
@@ -1450,13 +1450,13 @@ button{cursor:pointer}
 .full-page-section-title span{font-size:8px;color:#708078}
 .profile-hero{
   padding:17px;border:1px solid #571827;border-radius:18px;
-  background:radial-gradient(circle at 90% 0,rgba(231,184,86,.12),transparent 12rem),linear-gradient(145deg,#350d15,#21060a);
+  background:radial-gradient(circle at 90% 0,rgba(242,233,216,.12),transparent 12rem),linear-gradient(145deg,#350d15,#21060a);
   display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:center;
 }
 .profile-avatar{
   width:62px;height:62px;border-radius:19px;display:grid;place-items:center;
-  background:linear-gradient(135deg,#44121d,#3d3520);color:var(--gold2);font-size:20px;font-weight:1000;
-  border:1px solid #705d2e;
+  background:linear-gradient(135deg,#44121d,#35121F);color:var(--gold2);font-size:20px;font-weight:1000;
+  border:1px solid #641E36;
 }
 .profile-hero h3{margin:0 0 4px;font-size:18px}
 .profile-hero p{margin:0;color:#7c8a81;font-size:9px}
@@ -1469,11 +1469,11 @@ button{cursor:pointer}
 .full-card b{display:block;margin-top:4px;font-size:11px}
 .full-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .full-action{
-  border:1px solid #581928;border-radius:11px;padding:11px;background:#2e0a10;color:#D7B36A;font-size:9px;font-weight:900;
+  border:1px solid #581928;border-radius:11px;padding:11px;background:#2e0a10;color:#E8DCC6;font-size:9px;font-weight:900;
 }
 .full-action.primary{border:0;background:var(--lime);color:#21060a}
 .settings-list{overflow:hidden;border:1px solid #42111b;border-radius:15px;background:#23070b}
-.settings-row{width:100%;border:0;border-bottom:1px solid #3c0f18;background:transparent;color:#D7B36A;padding:13px;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.settings-row{width:100%;border:0;border-bottom:1px solid #3c0f18;background:transparent;color:#E8DCC6;padding:13px;display:flex;justify-content:space-between;align-items:center;text-align:left}
 .settings-row:last-child{border-bottom:0}
 .settings-row b{font-size:10px}.settings-row small{display:block;margin-top:3px;color:#6f7e74;font-size:7px}
 .settings-row span{color:#6f7d74}
@@ -1484,7 +1484,7 @@ button{cursor:pointer}
 .full-bet-summary .ticket-head{display:flex;justify-content:space-between;gap:8px}.full-bet-summary h4{margin:0;font-size:11px}.full-bet-summary p{margin:5px 0 0;color:#728078;font-size:8px;line-height:1.5}
 .full-slip-card{border:1px solid #45121d;border-radius:15px;background:#24070c;overflow:hidden}
 .full-slip-item{padding:12px;border-bottom:1px solid #3c0f18}.full-slip-item:last-child{border-bottom:0}.full-slip-item .pick{font-size:10px}.full-slip-item .game{font-size:9px}
-.full-slip-controls{padding:13px;border-top:1px solid #42111b;background:#21060a}.full-stake{display:flex;align-items:center;gap:8px}.full-stake label{font-size:8px;color:#7c8981;font-weight:900}.full-stake input{flex:1;border:1px solid #4e1522;border-radius:10px;padding:11px;background:#21060a;color:#E6C886;outline:none}.full-place{width:100%;margin-top:10px;border:0;border-radius:11px;padding:12px;background:var(--lime);color:#21060a;font-weight:950}.full-place:disabled{background:#390e17;color:#59655e}
+.full-slip-controls{padding:13px;border-top:1px solid #42111b;background:#21060a}.full-stake{display:flex;align-items:center;gap:8px}.full-stake label{font-size:8px;color:#7c8981;font-weight:900}.full-stake input{flex:1;border:1px solid #4e1522;border-radius:10px;padding:11px;background:#21060a;color:#F2E9D8;outline:none}.full-place{width:100%;margin-top:10px;border:0;border-radius:11px;padding:12px;background:var(--lime);color:#21060a;font-weight:950}.full-place:disabled{background:#390e17;color:#59655e}
 .full-live-card{margin-bottom:10px;overflow:hidden}
 @media(min-width:761px){
   .full-page-head{padding-left:22px;padding-right:22px}.full-page-body{padding-top:20px}.full-grid{grid-template-columns:repeat(4,1fr)}
@@ -1516,8 +1516,8 @@ button{cursor:pointer}
 }
 
 .ticket-filter.active{
-  border-color:#725d2e;
-  background:linear-gradient(135deg,#231e12,#330c14);
+  border-color:#641E36;
+  background:linear-gradient(135deg,#35121F,#330c14);
   color:var(--gold2);
 }
 
@@ -1532,9 +1532,9 @@ button{cursor:pointer}
   border-radius:16px;
   padding:0;
   background:
-    radial-gradient(circle at 100% 0,rgba(231,184,86,.06),transparent 9rem),
+    radial-gradient(circle at 100% 0,rgba(242,233,216,.06),transparent 9rem),
     linear-gradient(180deg,#2a090f,#21060a);
-  color:#D7B36A;
+  color:#E8DCC6;
   text-align:left;
   overflow:hidden;
   box-shadow:0 10px 26px rgba(0,0,0,.12);
@@ -1631,7 +1631,7 @@ button{cursor:pointer}
 }
 
 .ticket-preview-row b{
-  color:#D7B36A;
+  color:#E8DCC6;
   font-size:8px;
   font-weight:850;
 }
@@ -1660,7 +1660,7 @@ button{cursor:pointer}
 .ticket-summary-cell b{
   display:block;
   margin-top:3px;
-  color:#E6C886;
+  color:#F2E9D8;
   font-size:9px;
 }
 
@@ -1673,7 +1673,7 @@ button{cursor:pointer}
   border:1px solid #581928;
   border-radius:16px;
   background:
-    radial-gradient(circle at 90% 0,rgba(231,184,86,.10),transparent 11rem),
+    radial-gradient(circle at 90% 0,rgba(242,233,216,.10),transparent 11rem),
     linear-gradient(145deg,#350d15,#21060a);
 }
 
@@ -1751,7 +1751,7 @@ button{cursor:pointer}
 .ticket-total-box{
   margin-top:10px;
   padding:12px;
-  border:1px solid #3f3823;
+  border:1px solid #35121F;
   border-radius:14px;
   background:linear-gradient(145deg,#2F101C,#23070b);
 }
@@ -1765,7 +1765,7 @@ button{cursor:pointer}
   font-size:9px;
 }
 
-.ticket-total-row b{color:#E6C886}
+.ticket-total-row b{color:#F2E9D8}
 .ticket-total-row.total b{
   color:var(--gold2);
   font-size:13px;
@@ -1784,7 +1784,7 @@ button{cursor:pointer}
   border-bottom:1px solid #3d1019;
   padding:13px;
   background:transparent;
-  color:#D7B36A;
+  color:#E8DCC6;
   display:grid;
   grid-template-columns:auto 1fr auto;
   gap:10px;
@@ -1853,7 +1853,7 @@ button{cursor:pointer}
 }
 
 .info-field b{
-  color:#D7B36A;
+  color:#E8DCC6;
   font-size:9px;
   text-align:right;
 }
@@ -1886,13 +1886,13 @@ button{cursor:pointer}
   border-radius:9px;
   padding:7px 9px;
   background:#2e0a10;
-  color:#D7B36A;
+  color:#E8DCC6;
   font-size:7px;
   font-weight:900;
 }
 
 .small-action.gold{
-  border-color:#65542c;
+  border-color:#641E36;
   color:var(--gold2);
 }
 
@@ -1963,7 +1963,7 @@ button{cursor:pointer}
 }
 
 .limit-row-top span{color:#77857c}
-.limit-row-top b{color:#D7B36A}
+.limit-row-top b{color:#E8DCC6}
 
 .progress{
   height:6px;
@@ -2005,12 +2005,12 @@ button{cursor:pointer}
 .edit-field{display:grid;gap:6px}
 .edit-field.full{grid-column:1/-1}
 .edit-field label{color:#829087;font-size:7px;font-weight:950;letter-spacing:.65px}
-.edit-field input,.edit-field select,.edit-field textarea{width:100%;border:1px solid #541725;border-radius:11px;padding:11px 12px;background:#21060a;color:#E6C886;outline:none;font:inherit;font-size:9px}
+.edit-field input,.edit-field select,.edit-field textarea{width:100%;border:1px solid #541725;border-radius:11px;padding:11px 12px;background:#21060a;color:#F2E9D8;outline:none;font:inherit;font-size:9px}
 .edit-field textarea{min-height:78px;resize:vertical}
-.edit-field input:focus,.edit-field select:focus,.edit-field textarea:focus{border-color:#77602f;box-shadow:0 0 0 3px rgba(231,184,86,.05)}
+.edit-field input:focus,.edit-field select:focus,.edit-field textarea:focus{border-color:#641E36;box-shadow:0 0 0 3px rgba(242,233,216,.05)}
 .form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
-.save-btn{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#150f04;font-size:8px;font-weight:1000;letter-spacing:.35px}
-.secondary-btn{border:1px solid #601b2c;border-radius:11px;padding:10px 14px;background:#2c0a10;color:#C29854;font-size:8px;font-weight:900}
+.save-btn{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#35121F;font-size:8px;font-weight:1000;letter-spacing:.35px}
+.secondary-btn{border:1px solid #601b2c;border-radius:11px;padding:10px 14px;background:#2c0a10;color:#C8B797;font-size:8px;font-weight:900}
 .form-note{padding:10px 11px;border:1px solid #4b1420;border-radius:11px;background:#23070b;color:#718078;font-size:7px;line-height:1.55}
 .security-form-block{padding:13px;border:1px solid #48131f;border-radius:14px;background:#23070b;margin-bottom:10px}
 .security-form-block h4{margin:0 0 4px;font-size:11px}.security-form-block>p{margin:0 0 12px;color:#718078;font-size:7px;line-height:1.5}
@@ -2147,7 +2147,7 @@ button{cursor:pointer}
     overflow:auto;
     background:
       radial-gradient(circle at 85% 4%,rgba(93,26,42,.55),transparent 22rem),
-      radial-gradient(circle at 10% 18%,rgba(231,184,86,.10),transparent 17rem),
+      radial-gradient(circle at 10% 18%,rgba(242,233,216,.10),transparent 17rem),
       linear-gradient(180deg,#22060a 0%,#2F101C 62%);
   }
 
@@ -2166,7 +2166,7 @@ button{cursor:pointer}
     padding:28px 20px 20px;
     justify-content:flex-end;
     background:
-      radial-gradient(circle at 82% 10%,rgba(231,184,86,.11),transparent 13rem),
+      radial-gradient(circle at 82% 10%,rgba(242,233,216,.11),transparent 13rem),
       radial-gradient(circle at 15% 60%,rgba(93,26,42,.52),transparent 17rem),
       linear-gradient(155deg,#3b0f18 0%,#29090e 48%,#1b0407 100%);
   }
@@ -2189,7 +2189,7 @@ button{cursor:pointer}
     margin-top:-8px;
     padding:28px 20px calc(24px + env(safe-area-inset-bottom));
     background:
-      radial-gradient(circle at 100% 0,rgba(231,184,86,.07),transparent 13rem),
+      radial-gradient(circle at 100% 0,rgba(242,233,216,.07),transparent 13rem),
       linear-gradient(180deg,#27080d,#1d0507);
   }
 
@@ -2222,12 +2222,12 @@ button{cursor:pointer}
   border-radius:18px;
   padding:16px;
   background:
-    radial-gradient(circle at 92% 0,rgba(231,184,86,.12),transparent 12rem),
+    radial-gradient(circle at 92% 0,rgba(242,233,216,.12),transparent 12rem),
     radial-gradient(circle at 5% 100%,rgba(168,255,47,.05),transparent 10rem),
     linear-gradient(145deg,#350d15,#21060a);
 }
 .account-hero small{display:block;color:#77857c;font-size:7px;font-weight:900;letter-spacing:.7px}
-.account-hero h3{margin:5px 0 0;font-size:26px;color:#E6C886}
+.account-hero h3{margin:5px 0 0;font-size:26px;color:#F2E9D8}
 .account-hero p{margin:6px 0 0;color:#748279;font-size:8px;line-height:1.5}
 .account-hero-actions{display:flex;gap:7px;margin-top:13px}
 .account-hero-actions button{flex:1}
@@ -2250,8 +2250,8 @@ button{cursor:pointer}
   font-weight:950;
 }
 .section-tab.active{
-  border-color:#6d592d;
-  background:#211d12;
+  border-color:#641E36;
+  background:#35121F;
   color:var(--gold2);
 }
 
@@ -2287,11 +2287,11 @@ button{cursor:pointer}
   border-radius:10px;
   padding:8px 9px;
   background:#23070b;
-  color:#D7B36A;
+  color:#E8DCC6;
   outline:none;
   font-size:8px;
 }
-.setting-control:focus{border-color:#6f592c}
+.setting-control:focus{border-color:#641E36}
 
 .wallet-methods{
   display:grid;
@@ -2346,15 +2346,15 @@ button{cursor:pointer}
   border-radius:10px;
   padding:10px;
   background:#21060a;
-  color:#E6C886;
+  color:#F2E9D8;
   outline:none;
   font-size:8px;
 }
 .wallet-form input:focus,.wallet-form select:focus,
 .support-form input:focus,.support-form select:focus,.support-form textarea:focus,
 .limit-form input:focus,.limit-form select:focus{
-  border-color:#735e2e;
-  box-shadow:0 0 0 3px rgba(231,184,86,.045);
+  border-color:#641E36;
+  box-shadow:0 0 0 3px rgba(242,233,216,.045);
 }
 .wallet-form-actions,.support-form-actions,.limit-form-actions{
   display:flex;justify-content:flex-end;gap:7px;
@@ -2366,7 +2366,7 @@ button{cursor:pointer}
   white-space:nowrap;border:1px solid #511623;background:#24070c;color:#7d8a82;
   border-radius:999px;padding:7px 9px;font-size:7px;font-weight:900
 }
-.tx-filter.active{border-color:#6d592d;color:var(--gold2);background:#211d12}
+.tx-filter.active{border-color:#641E36;color:var(--gold2);background:#35121F}
 
 .preference-grid{
   display:grid;
@@ -2400,7 +2400,7 @@ button{cursor:pointer}
 }
 .responsible-alert{
   padding:13px;
-  border:1px solid #4e4126;
+  border:1px solid #35121F;
   border-radius:14px;
   background:linear-gradient(145deg,#2F101C,#23070b);
 }
@@ -2417,12 +2417,12 @@ button{cursor:pointer}
   border-radius:12px;
   padding:11px 8px;
   background:#24070c;
-  color:#C29854;
+  color:#C8B797;
   text-align:center;
   font-size:8px;
   font-weight:900;
 }
-.break-card:hover{border-color:#6e5a2d;color:var(--gold2)}
+.break-card:hover{border-color:#641E36;color:var(--gold2)}
 
 .faq-list{
   display:grid;
@@ -2435,7 +2435,7 @@ button{cursor:pointer}
   background:#23070b;
 }
 .faq-q{
-  width:100%;border:0;background:transparent;color:#D7B36A;
+  width:100%;border:0;background:transparent;color:#E8DCC6;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:12px;text-align:left;font-size:9px;font-weight:900
 }
@@ -2501,7 +2501,7 @@ button{cursor:pointer}
     padding:0;
     overflow:hidden;
     background:
-      radial-gradient(circle at 85% 0,rgba(231,184,86,.12),transparent 17rem),
+      radial-gradient(circle at 85% 0,rgba(242,233,216,.12),transparent 17rem),
       radial-gradient(circle at 12% 28%,rgba(93,26,42,.58),transparent 18rem),
       linear-gradient(180deg,#23070b 0%,#2F101C 70%);
   }
@@ -2529,7 +2529,7 @@ button{cursor:pointer}
       13px;
     justify-content:flex-start;
     background:
-      radial-gradient(circle at 84% 8%,rgba(231,184,86,.14),transparent 11rem),
+      radial-gradient(circle at 84% 8%,rgba(242,233,216,.14),transparent 11rem),
       radial-gradient(circle at 16% 80%,rgba(93,26,42,.60),transparent 14rem),
       linear-gradient(155deg,#3d1019 0%,#29090e 52%,#1b0407 100%);
   }
@@ -2601,7 +2601,7 @@ button{cursor:pointer}
     padding:18px 18px calc(14px + env(safe-area-inset-bottom));
     justify-content:flex-start;
     background:
-      radial-gradient(circle at 100% 0,rgba(231,184,86,.065),transparent 12rem),
+      radial-gradient(circle at 100% 0,rgba(242,233,216,.065),transparent 12rem),
       linear-gradient(180deg,#27080d,#1d0507);
     scrollbar-width:none;
   }
@@ -2672,7 +2672,7 @@ button{cursor:pointer}
   font-weight:1000;
   letter-spacing:1.25px;
 }
-.league-section-label.gold{color:#a98a49}
+.league-section-label.gold{color:#B9A685}
 
 .league-btn.enhanced{
   min-height:47px;
@@ -2694,15 +2694,15 @@ button{cursor:pointer}
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
-  color:#C29854;
+  color:#C8B797;
   font-size:9px;
 }
 .league-btn.enhanced .league-copy small{
   color:#66756c;
   font-size:6.5px;
 }
-.league-btn.enhanced.active .league-copy b{color:#E6C886}
-.league-btn.enhanced.active .league-copy small{color:#b3a06e}
+.league-btn.enhanced.active .league-copy b{color:#F2E9D8}
+.league-btn.enhanced.active .league-copy small{color:#B9A685}
 
 .league-logo{
   width:32px;
@@ -2737,7 +2737,7 @@ button{cursor:pointer}
 .league-logo span{
   position:relative;
   z-index:2;
-  color:#E6C886;
+  color:#F2E9D8;
   font-size:8px;
   font-weight:1000;
   letter-spacing:-.3px;
@@ -2748,11 +2748,11 @@ button{cursor:pointer}
 .league-logo.sm span{font-size:7px}
 
 .badge-pl{--lc1:#5d1768;--lc2:#1bc5a8}
-.badge-champ{--lc1:#17396c;--lc2:#c9a23d}
+.badge-champ{--lc1:#17396c;--lc2:#E8DCC6}
 .badge-laliga{--lc1:#e52b3c;--lc2:#122746}
-.badge-segunda{--lc1:#214f91;--lc2:#e8b646}
+.badge-segunda{--lc1:#214f91;--lc2:#F2E9D8}
 .badge-ucl{--lc1:#192b77;--lc2:#693da8}
-.badge-uel{--lc1:#ee7e14;--lc2:#1a1a1a}
+.badge-uel{--lc1:#F2E9D8;--lc2:#1a1a1a}
 .badge-seriea{--lc1:#214eb6;--lc2:#76c8ff}
 .badge-bundes{--lc1:#ce1e2b;--lc2:#2F101C}
 .badge-ligue1{--lc1:#1c315f;--lc2:#b6ff32}
@@ -2771,7 +2771,7 @@ button{cursor:pointer}
   border:0;
   padding:10px 11px;
   background:transparent;
-  color:#C29854;
+  color:#C8B797;
   display:grid;
   grid-template-columns:auto 1fr auto;
   gap:9px;
@@ -2813,10 +2813,10 @@ button{cursor:pointer}
   width:46px;height:46px;border-radius:15px;padding:5px;
   display:grid;place-items:center;
   background:
-    radial-gradient(circle at 30% 18%,rgba(255,244,190,.44),transparent 30%),
-    linear-gradient(145deg,#f5d478 0%,#c99637 48%,#72501d 100%);
-  border:1px solid rgba(255,222,127,.72);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -8px 18px rgba(74,44,7,.22),0 10px 28px rgba(231,184,86,.18);
+    radial-gradient(circle at 30% 18%,rgba(242,233,216,.44),transparent 30%),
+    linear-gradient(145deg,#F2E9D8 0%,#E8DCC6 48%,#641E36 100%);
+  border:1px solid rgba(242,233,216,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -8px 18px rgba(53,18,31,.22),0 10px 28px rgba(242,233,216,.18);
 }
 .brand-mark.crown-k svg{width:100%;height:100%;overflow:visible}
 .brand-mark.crown-k .crown{fill:#27080d;stroke:#27080d;stroke-width:.7;stroke-linejoin:round}
@@ -2828,7 +2828,7 @@ button{cursor:pointer}
 .signin-live-strip{
   width:100%;max-width:500px;margin:12px 0 3px;padding:10px 11px;
   border:1px solid #581928;border-radius:14px;
-  background:radial-gradient(circle at 100% 0,rgba(231,184,86,.08),transparent 9rem),linear-gradient(145deg,#2e0a10,#21060a);
+  background:radial-gradient(circle at 100% 0,rgba(242,233,216,.08),transparent 9rem),linear-gradient(145deg,#2e0a10,#21060a);
   box-shadow:0 12px 26px rgba(0,0,0,.12);
 }
 .signin-live-top{display:flex;justify-content:space-between;align-items:center;color:#7c8b82;font-size:6.5px;font-weight:950;letter-spacing:.55px}
@@ -2838,9 +2838,9 @@ button{cursor:pointer}
 .signin-live-game{margin:8px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
 .signin-live-game>div{display:flex;align-items:center;gap:6px;min-width:0}
 .signin-live-game>div:last-child{justify-content:flex-end}
-.signin-live-game b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;color:#D7B36A}
+.signin-live-game b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;color:#E8DCC6}
 .signin-live-game strong{color:var(--gold2);font-size:13px}
-.mini-club{width:25px;height:25px;flex:0 0 25px;border-radius:8px;display:grid;place-items:center;font-size:7px;font-weight:1000;color:#E6C886;border:1px solid rgba(255,255,255,.22)}
+.mini-club{width:25px;height:25px;flex:0 0 25px;border-radius:8px;display:grid;place-items:center;font-size:7px;font-weight:1000;color:#F2E9D8;border:1px solid rgba(255,255,255,.22)}
 .mini-club.red{background:linear-gradient(145deg,#c52637,#6d101a)}
 .mini-club.sky{background:linear-gradient(145deg,#75c7ee,#285b7c)}
 .signin-live-odds{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
@@ -2884,23 +2884,23 @@ button{cursor:pointer}
 .quick-market-odds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .quick-market-odds.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .market-odd{min-height:34px;border:1px solid #4f1623;border-radius:9px;padding:6px 7px;background:#29090e;color:#9aa79f;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:7px;font-weight:850}
-.market-odd strong{color:#E6C886;font-size:8px}
+.market-odd strong{color:#F2E9D8;font-size:8px}
 .market-odd.selected{border-color:var(--lime);background:var(--lime);color:#21060a}
 .market-odd.selected strong{color:#21060a}
-.more-markets-btn{width:100%;margin-top:8px;min-height:34px;border:1px solid #493e25;border-radius:10px;background:linear-gradient(135deg,#2c0a10,#211c10);color:var(--gold2);display:flex;justify-content:space-between;align-items:center;padding:7px 10px;font-size:7.5px;font-weight:950}
+.more-markets-btn{width:100%;margin-top:8px;min-height:34px;border:1px solid #35121F;border-radius:10px;background:linear-gradient(135deg,#2c0a10,#35121F);color:var(--gold2);display:flex;justify-content:space-between;align-items:center;padding:7px 10px;font-size:7.5px;font-weight:950}
 .more-markets-btn span:last-child{font-size:12px}
 
-.market-page-hero{border:1px solid #6b1f31;border-radius:18px;padding:14px;background:radial-gradient(circle at 92% 0,rgba(231,184,86,.12),transparent 12rem),linear-gradient(145deg,#350d15,#21060a)}
+.market-page-hero{border:1px solid #6b1f31;border-radius:18px;padding:14px;background:radial-gradient(circle at 92% 0,rgba(242,233,216,.12),transparent 12rem),linear-gradient(145deg,#350d15,#21060a)}
 .market-page-league{display:flex;align-items:center;gap:9px;color:#7c8a82;font-size:7px;font-weight:900}
 .market-page-match{margin-top:12px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
-.market-page-team{min-width:0;color:#E6C886;font-size:13px;font-weight:950}
+.market-page-team{min-width:0;color:#F2E9D8;font-size:13px;font-weight:950}
 .market-page-team:first-child{text-align:left}
 .market-page-team:last-child{text-align:right}
 .market-page-score{min-width:70px;color:var(--gold2);font-size:18px;font-weight:1000}
 .market-page-score small{display:block;margin-top:3px;color:#738178;font-size:7px;font-weight:800}
 .market-tabs{display:flex;gap:6px;overflow:auto;margin:12px 0 10px;padding-bottom:2px}
 .market-tab{white-space:nowrap;border:1px solid #4f1623;border-radius:999px;padding:8px 11px;background:#24070c;color:#7b8980;font-size:7px;font-weight:950}
-.market-tab.active{border-color:#735d2d;background:#211d12;color:var(--gold2)}
+.market-tab.active{border-color:#641E36;background:#35121F;color:var(--gold2)}
 .market-groups{display:grid;gap:8px}
 .market-group{overflow:hidden;border:1px solid #45121d;border-radius:14px;background:linear-gradient(180deg,#29090e,#21060a)}
 .market-group-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;border-bottom:1px solid #3d1019}
@@ -2920,7 +2920,7 @@ button{cursor:pointer}
 
 
 .league-logo{
-  border-color:rgba(255,226,154,.20);
+  border-color:rgba(242,233,216,.20);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -7px 14px rgba(0,0,0,.24),0 6px 15px rgba(0,0,0,.20);
 }
 .league-logo span{font-family:Arial,sans-serif}
@@ -2948,7 +2948,7 @@ button{cursor:pointer}
   right:42px;
   top:0;
   height:1px;
-  background:linear-gradient(90deg,transparent,rgba(231,184,86,.32),transparent);
+  background:linear-gradient(90deg,transparent,rgba(242,233,216,.32),transparent);
 }
 
 .login-access-panel{
@@ -2963,7 +2963,7 @@ button{cursor:pointer}
   border:1px solid #611c2d;
   border-radius:13px;
   background:
-    radial-gradient(circle at 100% 0,rgba(231,184,86,.09),transparent 9rem),
+    radial-gradient(circle at 100% 0,rgba(242,233,216,.09),transparent 9rem),
     linear-gradient(145deg,#2c0a10,#22060a);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
 }
@@ -2974,8 +2974,8 @@ button{cursor:pointer}
   border-radius:11px;
   display:grid;
   place-items:center;
-  border:1px solid #725c2d;
-  background:linear-gradient(145deg,#2b2515,#2F101C);
+  border:1px solid #641E36;
+  background:linear-gradient(145deg,#35121F,#2F101C);
 }
 
 .login-access-icon svg{
@@ -2990,7 +2990,7 @@ button{cursor:pointer}
 
 .login-access-copy b{
   display:block;
-  color:#D7B36A;
+  color:#E8DCC6;
   font-size:9px;
 }
 
@@ -3064,7 +3064,7 @@ button{cursor:pointer}
 
 .login-security.premium b{
   margin-bottom:2px;
-  color:#C29854;
+  color:#C8B797;
   font-size:7px;
   letter-spacing:.35px;
 }
@@ -3153,7 +3153,7 @@ button{cursor:pointer}
 
 /* ================= GOLD HORIZONTAL HEADER SYSTEM ================= */
 .topbar{
-  border-bottom-color:#4a3b22;
+  border-bottom-color:#35121F;
   box-shadow:0 8px 22px rgba(0,0,0,.18);
 }
 
@@ -3162,9 +3162,9 @@ button{cursor:pointer}
 .balance-box,
 .wallet-chip,
 .icon-btn{
-  border-color:#6d572b!important;
+  border-color:#641E36!important;
   box-shadow:
-    inset 0 1px 0 rgba(255,226,147,.055),
+    inset 0 1px 0 rgba(242,233,216,.055),
     0 6px 16px rgba(0,0,0,.12);
 }
 
@@ -3173,7 +3173,7 @@ button{cursor:pointer}
 .balance-box,
 .withdraw{
   background:
-    radial-gradient(circle at 100% 0,rgba(231,184,86,.08),transparent 5rem),
+    radial-gradient(circle at 100% 0,rgba(242,233,216,.08),transparent 5rem),
     linear-gradient(145deg,#2a090f,#22060a)!important;
 }
 
@@ -3184,11 +3184,11 @@ button{cursor:pointer}
 
 .topbar .brand{
   min-height:40px;
-  border:1px solid #6d572b;
+  border:1px solid #641E36;
   border-radius:12px;
   padding:3px 7px 3px 4px;
   background:
-    linear-gradient(145deg,#2a2415,#29090e);
+    linear-gradient(145deg,#35121F,#29090e);
 }
 
 .topbar .brand .brand-mark.crown-k{
@@ -3201,20 +3201,20 @@ button{cursor:pointer}
 }
 
 .deposit{
-  border:1px solid #e5bb60!important;
-  background:linear-gradient(135deg,#ffd66e,#d6a640)!important;
-  color:#171003!important;
+  border:1px solid #E8DCC6!important;
+  background:linear-gradient(135deg,#F2E9D8,#E8DCC6)!important;
+  color:#35121F!important;
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.28),
-    0 7px 18px rgba(231,184,86,.15)!important;
+    0 7px 18px rgba(242,233,216,.15)!important;
 }
 
 .withdraw{
-  color:#f0d58b!important;
+  color:#F2E9D8!important;
 }
 
 .notify-dot{
-  border:1px solid #171003;
+  border:1px solid #35121F;
 }
 
 @media(max-width:760px){
@@ -3422,15 +3422,15 @@ body.menu-open{
 /* ================= LOGIN WATERMARK DEPTH ================= */
 .login-visual{
   background:
-    radial-gradient(circle at 14% 16%,rgba(255,216,108,.14),transparent 14rem),
+    radial-gradient(circle at 14% 16%,rgba(242,233,216,.14),transparent 14rem),
     radial-gradient(circle at 82% 26%,rgba(55,182,108,.16),transparent 17rem),
     linear-gradient(135deg,#27080d 0%,#390e17 38%,#3e101a 65%,#28080d 100%)!important;
   overflow:hidden;
 }
 .login-visual:before{
   background:
-    radial-gradient(circle at 24% 22%,rgba(255,217,111,.08),transparent 0 28%),
-    radial-gradient(circle at 78% 20%,rgba(255,217,111,.07),transparent 0 34%),
+    radial-gradient(circle at 24% 22%,rgba(242,233,216,.08),transparent 0 28%),
+    radial-gradient(circle at 78% 20%,rgba(242,233,216,.07),transparent 0 34%),
     radial-gradient(circle at 80% 78%,rgba(74,255,128,.10),transparent 0 30%)!important;
   opacity:1!important;
 }
@@ -3439,9 +3439,9 @@ body.menu-open{
   height:520px!important;
   right:-150px!important;
   bottom:-170px!important;
-  border:1px solid rgba(234,193,94,.18)!important;
-  background:radial-gradient(circle at 40% 40%,rgba(234,193,94,.08),transparent 58%)!important;
-  box-shadow:0 0 0 36px rgba(234,193,94,.05),0 0 0 84px rgba(234,193,94,.03)!important;
+  border:1px solid rgba(242,233,216,.18)!important;
+  background:radial-gradient(circle at 40% 40%,rgba(242,233,216,.08),transparent 58%)!important;
+  box-shadow:0 0 0 36px rgba(242,233,216,.05),0 0 0 84px rgba(242,233,216,.03)!important;
 }
 .login-visual-top:after{
   content:"KIMEM";
@@ -3451,7 +3451,7 @@ body.menu-open{
   font-size:76px;
   font-weight:1000;
   letter-spacing:4px;
-  color:rgba(255,222,137,.055);
+  color:rgba(242,233,216,.055);
   pointer-events:none;
   line-height:1;
 }
@@ -3462,7 +3462,7 @@ body.menu-open{
   bottom:10px;
   font-size:24px;
   letter-spacing:7px;
-  color:rgba(255,228,161,.05);
+  color:rgba(242,233,216,.05);
   font-weight:900;
 }
 @media(max-width:800px){
@@ -3476,32 +3476,32 @@ body.menu-open{
 .balance-box,
 .wallet-chip,
 .topbar .brand{
-  border-color:rgba(224,180,83,.62)!important;
+  border-color:rgba(232,220,198,.62)!important;
 }
 .menu-btn,
 .icon-btn,
 .balance-box,
 .withdraw{
   background:
-    radial-gradient(circle at 100% 0,rgba(240,199,102,.13),transparent 4.2rem),
-    linear-gradient(145deg,#171408,#22060a)!important;
+    radial-gradient(circle at 100% 0,rgba(242,233,216,.13),transparent 4.2rem),
+    linear-gradient(145deg,#35121F,#22060a)!important;
 }
 .menu-btn,
 .icon-btn,
 .withdraw,
 .balance-box small,
 .balance-box b{
-  color:#f0d38c!important;
+  color:#F2E9D8!important;
 }
-.balance-box b{color:#E6C886!important}
+.balance-box b{color:#F2E9D8!important}
 .menu-btn:hover,
 .icon-btn:hover,
 .withdraw:hover{
-  box-shadow:0 0 0 1px rgba(236,197,101,.18),0 10px 20px rgba(0,0,0,.18)!important;
+  box-shadow:0 0 0 1px rgba(242,233,216,.18),0 10px 20px rgba(0,0,0,.18)!important;
 }
 .deposit{
-  background:linear-gradient(145deg,#f7d472,#d6a640)!important;
-  border-color:#f0c868!important;
+  background:linear-gradient(145deg,#F2E9D8,#E8DCC6)!important;
+  border-color:#F2E9D8!important;
 }
 
 /* ================= SPORTS ACCORDION ================= */
@@ -3510,7 +3510,7 @@ body.menu-open{
 .sport-parent-right small{
   display:inline-flex;align-items:center;justify-content:center;
   min-width:18px;height:18px;padding:0 6px;border-radius:999px;
-  border:1px solid #6c1f32;background:#330c14;color:#E6C886;
+  border:1px solid #6c1f32;background:#330c14;color:#F2E9D8;
   font-size:6px;font-weight:900;
 }
 #sportsAccordionChevron{
@@ -3537,7 +3537,7 @@ body.menu-open{
 }
 .featured-market-label{
   margin-bottom:7px;
-  color:#d9bf78;
+  color:#E8DCC6;
   font-size:7px;
   font-weight:900;
   letter-spacing:.45px;
@@ -3558,7 +3558,7 @@ body.menu-open{
   position:relative;
   overflow:hidden;
   background:
-    radial-gradient(circle at 86% 12%,rgba(236,198,97,.07),transparent 11rem),
+    radial-gradient(circle at 86% 12%,rgba(242,233,216,.07),transparent 11rem),
     radial-gradient(circle at 16% 78%,rgba(57,196,120,.05),transparent 10rem),
     linear-gradient(145deg,rgba(31,5,9,.98),rgba(35,7,11,.96))!important;
 }
@@ -3569,8 +3569,8 @@ body.menu-open{
   width:290px;
   height:290px;
   border-radius:50%;
-  border:1px solid rgba(231,184,86,.10);
-  box-shadow:0 0 0 26px rgba(231,184,86,.04),0 0 0 58px rgba(231,184,86,.025);
+  border:1px solid rgba(242,233,216,.10);
+  box-shadow:0 0 0 26px rgba(242,233,216,.04),0 0 0 58px rgba(242,233,216,.025);
   pointer-events:none;
 }
 .login-card .wm-login-mark{
@@ -3581,7 +3581,7 @@ body.menu-open{
   font-weight:1000;
   letter-spacing:3px;
   line-height:1;
-  color:rgba(234,201,114,.045);
+  color:rgba(242,233,216,.045);
   pointer-events:none;
   user-select:none;
 }
@@ -3596,7 +3596,7 @@ body.menu-open{
 .login-access-panel{
   background:
     linear-gradient(145deg,rgba(44,10,16,.92),rgba(34,6,10,.94)),
-    radial-gradient(circle at 100% 0,rgba(231,184,86,.10),transparent 8rem)!important;
+    radial-gradient(circle at 100% 0,rgba(242,233,216,.10),transparent 8rem)!important;
 }
 .login-trust-row span{
   background:linear-gradient(145deg,rgba(39,8,13,.92),rgba(31,5,9,.96))!important;
@@ -3612,9 +3612,9 @@ body.menu-open{
 .balance-box,
 .wallet-chip,
 .icon-btn{
-  background:linear-gradient(145deg,#f7d77d 0%,#e0b14d 48%,#bb8428 100%)!important;
-  border:1px solid #f1cb6b!important;
-  color:#181206!important;
+  background:linear-gradient(145deg,#F2E9D8 0%,#E8DCC6 48%,#B9A685 100%)!important;
+  border:1px solid #F2E9D8!important;
+  color:#35121F!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 10px 22px rgba(0,0,0,.16)!important;
 }
 .menu-btn,
@@ -3623,26 +3623,26 @@ body.menu-open{
 .balance-box b,
 .wallet-chip,
 .withdraw{
-  color:#181206!important;
+  color:#35121F!important;
 }
 .topbar .brand span,
 .topbar .brand small{
-  color:#181206!important;
+  color:#35121F!important;
 }
 .topbar .brand .brand-mark.crown-k{
-  background:linear-gradient(145deg,#ffe39b,#e2b24f 55%,#bb8628)!important;
-  border-color:rgba(120,80,16,.35)!important;
+  background:linear-gradient(145deg,#F2E9D8,#E8DCC6 55%,#B9A685)!important;
+  border-color:rgba(100,30,54,.35)!important;
 }
 .topbar .brand .brand-mark.crown-k .crown,
 .topbar .brand .brand-mark.crown-k .kmark{
   fill:#2F101C!important;
   stroke:#2F101C!important;
 }
-.notify-dot{border-color:#D7B36A!important}
+.notify-dot{border-color:#E8DCC6!important}
 
 @media(max-width:760px){
   .topbar{gap:5px}
-  .balance-box{background:linear-gradient(145deg,#f6d47a 0%,#deaf4c 48%,#bf8a2e 100%)!important}
+  .balance-box{background:linear-gradient(145deg,#F2E9D8 0%,#E8DCC6 48%,#B9A685 100%)!important}
 }
 
 /* ===== REMOVE QUICK FOOTER IN DRAWER ===== */
@@ -3659,7 +3659,7 @@ body.menu-open{
 }
 .quick-market-label,
 .featured-market-label{
-  color:#e5c777!important;
+  color:#E8DCC6!important;
   font-size:6.8px!important;
   letter-spacing:.38px;
   text-transform:uppercase;
@@ -3684,7 +3684,7 @@ body.menu-open{
   top:118px!important;
   right:26px!important;
   font-size:84px!important;
-  color:rgba(235,198,107,.05)!important;
+  color:rgba(242,233,216,.05)!important;
 }
 .login-card-graphic{
   position:absolute;
@@ -3692,32 +3692,32 @@ body.menu-open{
   width:300px;
   height:300px;
   border-radius:50%;
-  border:1px solid rgba(231,184,86,.09);
-  box-shadow:0 0 0 28px rgba(231,184,86,.035),0 0 0 64px rgba(231,184,86,.02);
+  border:1px solid rgba(242,233,216,.09);
+  box-shadow:0 0 0 28px rgba(242,233,216,.035),0 0 0 64px rgba(242,233,216,.02);
   pointer-events:none;
   opacity:.95;
 }
 .login-card-graphic span{position:absolute;display:block;border-radius:50%;pointer-events:none}
-.login-card-graphic span:nth-child(1){inset:16px;border:1px solid rgba(231,184,86,.08)}
-.login-card-graphic span:nth-child(2){width:11px;height:11px;left:34px;bottom:72px;background:rgba(231,184,86,.22);box-shadow:0 0 12px rgba(231,184,86,.12)}
+.login-card-graphic span:nth-child(1){inset:16px;border:1px solid rgba(242,233,216,.08)}
+.login-card-graphic span:nth-child(2){width:11px;height:11px;left:34px;bottom:72px;background:rgba(242,233,216,.22);box-shadow:0 0 12px rgba(242,233,216,.12)}
 .login-card-graphic span:nth-child(3){width:120px;height:120px;right:-10px;top:84px;background:radial-gradient(circle,rgba(44,171,97,.08),transparent 70%)}
 .login-card:before{
   left:34px!important;
   right:34px!important;
-  background:linear-gradient(90deg,transparent,rgba(231,184,86,.28),rgba(79,199,132,.12),transparent)!important;
+  background:linear-gradient(90deg,transparent,rgba(242,233,216,.28),rgba(79,199,132,.12),transparent)!important;
 }
 .login-card:after{
   width:360px!important;
   height:360px!important;
   right:-74px!important;
   bottom:-84px!important;
-  border-color:rgba(231,184,86,.08)!important;
-  box-shadow:0 0 0 34px rgba(231,184,86,.03),0 0 0 84px rgba(231,184,86,.018)!important;
+  border-color:rgba(242,233,216,.08)!important;
+  box-shadow:0 0 0 34px rgba(242,233,216,.03),0 0 0 84px rgba(242,233,216,.018)!important;
 }
 .login-access-panel{
   border-color:#641d2e!important;
   background:
-    radial-gradient(circle at 100% 0,rgba(231,184,86,.11),transparent 8rem),
+    radial-gradient(circle at 100% 0,rgba(242,233,216,.11),transparent 8rem),
     linear-gradient(145deg,rgba(40,8,13,.96),rgba(32,6,9,.98))!important;
 }
 .login-trust-row span,
@@ -3744,8 +3744,8 @@ body.menu-open{
     height:74px!important;
     padding:8px!important;
     border-radius:24px!important;
-    border:1px solid #f1cb6b!important;
-    background:linear-gradient(145deg,#f7d77c 0%,#e0b14d 48%,#bb8428 100%)!important;
+    border:1px solid #F2E9D8!important;
+    background:linear-gradient(145deg,#F2E9D8 0%,#E8DCC6 48%,#B9A685 100%)!important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10px 24px rgba(0,0,0,.18)!important;
   }
   .topbar::before{
@@ -3753,7 +3753,7 @@ body.menu-open{
     position:absolute;
     inset:7px;
     border-radius:18px;
-    background:rgba(255,247,222,.14);
+    background:rgba(242,233,216,.14);
     pointer-events:none;
   }
   .topbar>*{position:relative;z-index:1}
@@ -3762,13 +3762,13 @@ body.menu-open{
   .balance-box,
   .wallet-chip,
   .icon-btn{
-    background:rgba(255,239,190,.24)!important;
-    border:1px solid rgba(120,80,16,.30)!important;
+    background:rgba(242,233,216,.24)!important;
+    border:1px solid rgba(100,30,54,.30)!important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.16)!important;
-    color:#181206!important;
+    color:#35121F!important;
     backdrop-filter:saturate(110%);
   }
-  .menu-btn,.icon-btn,.wallet-chip,.balance-box small,.balance-box b,.topbar .brand span,.topbar .brand small{color:#181206!important}
+  .menu-btn,.icon-btn,.wallet-chip,.balance-box small,.balance-box b,.topbar .brand span,.topbar .brand small{color:#35121F!important}
   .topbar .brand{height:100%!important;min-height:56px!important;display:flex;align-items:center;justify-content:center;border-radius:16px!important}
   .topbar .brand .brand-mark.crown-k{width:34px!important;height:34px!important;border-radius:11px!important}
   .balance-box{height:100%;min-height:56px!important;border-radius:16px!important}
@@ -3776,8 +3776,8 @@ body.menu-open{
   .icon-btn,.menu-btn{height:56px!important;border-radius:16px!important}
   .menu-btn{width:48px!important;flex-basis:48px!important}
   .icon-btn{width:42px!important;flex-basis:42px!important}
-  .wallet-chip.deposit{background:rgba(255,244,208,.33)!important}
-  .topbar .brand .brand-mark.crown-k{background:linear-gradient(145deg,#ffe39b,#e2b24f 55%,#bb8628)!important}
+  .wallet-chip.deposit{background:rgba(242,233,216,.33)!important}
+  .topbar .brand .brand-mark.crown-k{background:linear-gradient(145deg,#F2E9D8,#E8DCC6 55%,#B9A685)!important}
 }
 
 /* ===== MATCH CARD CLEAN PROFESSIONAL LAYOUT ===== */
@@ -3794,9 +3794,9 @@ body.menu-open{
   margin-top:10px!important;
   min-height:48px!important;
   border-radius:16px!important;
-  border:1px solid #62481f!important;
-  background:linear-gradient(145deg,#2F101C,#241c10)!important;
-  color:#f0d28a!important;
+  border:1px solid #641E36!important;
+  background:linear-gradient(145deg,#2F101C,#35121F)!important;
+  color:#F2E9D8!important;
   font-size:11px!important;
   letter-spacing:.45px;
 }
@@ -3811,44 +3811,44 @@ body.menu-open{
 /* ===== LOGIN BRIGHTER FINAL TUNE ===== */
 .login-visual{
   background:
-    radial-gradient(circle at 14% 14%, rgba(255,221,126,.18), transparent 15rem),
+    radial-gradient(circle at 14% 14%, rgba(242,233,216,.18), transparent 15rem),
     radial-gradient(circle at 84% 24%, rgba(70,225,128,.18), transparent 19rem),
     linear-gradient(135deg, #46131e 0%, #631c2d 40%, #106437 72%, #380e16 100%) !important;
 }
 .login-visual:before{
   background:
-    radial-gradient(circle at 22% 24%, rgba(255,227,145,.11), transparent 0 30%),
-    radial-gradient(circle at 76% 18%, rgba(255,222,132,.10), transparent 0 34%),
+    radial-gradient(circle at 22% 24%, rgba(242,233,216,.11), transparent 0 30%),
+    radial-gradient(circle at 76% 18%, rgba(242,233,216,.10), transparent 0 34%),
     radial-gradient(circle at 82% 78%, rgba(91,255,152,.14), transparent 0 31%) !important;
   opacity:1 !important;
 }
 .login-visual:after{
-  border-color: rgba(239,205,112,.18) !important;
-  background: radial-gradient(circle at 42% 42%, rgba(239,205,112,.12), transparent 58%) !important;
-  box-shadow: 0 0 0 40px rgba(239,205,112,.06), 0 0 0 92px rgba(239,205,112,.03) !important;
+  border-color: rgba(242,233,216,.18) !important;
+  background: radial-gradient(circle at 42% 42%, rgba(242,233,216,.12), transparent 58%) !important;
+  box-shadow: 0 0 0 40px rgba(242,233,216,.06), 0 0 0 92px rgba(242,233,216,.03) !important;
 }
 .login-visual-copy{
-  color:#E6C886 !important;
+  color:#F2E9D8 !important;
 }
 .login-card{
   background:
-    radial-gradient(circle at 84% 16%, rgba(242,206,111,.10), transparent 12rem),
+    radial-gradient(circle at 84% 16%, rgba(242,233,216,.10), transparent 12rem),
     radial-gradient(circle at 18% 82%, rgba(66,212,126,.08), transparent 12rem),
     linear-gradient(145deg, rgba(49,11,18,.98), rgba(42,9,15,.97)) !important;
 }
 .login-card:after{
-  border-color: rgba(239,205,112,.11) !important;
-  box-shadow: 0 0 0 36px rgba(239,205,112,.04), 0 0 0 88px rgba(239,205,112,.022) !important;
+  border-color: rgba(242,233,216,.11) !important;
+  box-shadow: 0 0 0 36px rgba(242,233,216,.04), 0 0 0 88px rgba(242,233,216,.022) !important;
 }
 .login-card .wm-login-mark{
-  color: rgba(243,212,128,.07) !important;
+  color: rgba(242,233,216,.07) !important;
 }
 .login-card-graphic span:nth-child(1){
-  border-color: rgba(239,205,112,.12) !important;
+  border-color: rgba(242,233,216,.12) !important;
 }
 .login-card-graphic span:nth-child(2){
-  background: rgba(239,205,112,.28) !important;
-  box-shadow: 0 0 15px rgba(239,205,112,.18) !important;
+  background: rgba(242,233,216,.28) !important;
+  box-shadow: 0 0 15px rgba(242,233,216,.18) !important;
 }
 .login-card-graphic span:nth-child(3){
   background: radial-gradient(circle, rgba(92,233,146,.12), transparent 70%) !important;
@@ -3861,7 +3861,7 @@ body.menu-open{
 }
 .login-access-panel{
   background:
-    radial-gradient(circle at 100% 0, rgba(239,205,112,.13), transparent 8rem),
+    radial-gradient(circle at 100% 0, rgba(242,233,216,.13), transparent 8rem),
     linear-gradient(145deg, rgba(56,14,22,.96), rgba(40,8,13,.98)) !important;
 }
 .login-input-wrap{
@@ -3877,36 +3877,36 @@ body.menu-open{
 /* Login returns to the darker premium emerald direction. */
 .login-visual{
   background:
-    radial-gradient(circle at 14% 16%,rgba(255,216,108,.11),transparent 14rem),
+    radial-gradient(circle at 14% 16%,rgba(242,233,216,.11),transparent 14rem),
     radial-gradient(circle at 82% 26%,rgba(55,182,108,.12),transparent 17rem),
     linear-gradient(135deg,#27080d 0%,#390e17 38%,#3e101a 65%,#28080d 100%)!important;
 }
 .login-visual:before{
   background:
-    radial-gradient(circle at 24% 22%,rgba(255,217,111,.07),transparent 0 28%),
-    radial-gradient(circle at 78% 20%,rgba(255,217,111,.06),transparent 0 34%),
+    radial-gradient(circle at 24% 22%,rgba(242,233,216,.07),transparent 0 28%),
+    radial-gradient(circle at 78% 20%,rgba(242,233,216,.06),transparent 0 34%),
     radial-gradient(circle at 80% 78%,rgba(74,255,128,.08),transparent 0 30%)!important;
 }
 .login-visual:after{
-  border-color:rgba(234,193,94,.15)!important;
-  background:radial-gradient(circle at 40% 40%,rgba(234,193,94,.065),transparent 58%)!important;
-  box-shadow:0 0 0 36px rgba(234,193,94,.04),0 0 0 84px rgba(234,193,94,.022)!important;
+  border-color:rgba(242,233,216,.15)!important;
+  background:radial-gradient(circle at 40% 40%,rgba(242,233,216,.065),transparent 58%)!important;
+  box-shadow:0 0 0 36px rgba(242,233,216,.04),0 0 0 84px rgba(242,233,216,.022)!important;
 }
 .login-visual-copy{color:#aab8af!important}
 .login-card{
   background:
-    radial-gradient(circle at 86% 12%,rgba(236,198,97,.07),transparent 11rem),
+    radial-gradient(circle at 86% 12%,rgba(242,233,216,.07),transparent 11rem),
     radial-gradient(circle at 16% 78%,rgba(57,196,120,.05),transparent 10rem),
     linear-gradient(145deg,rgba(31,5,9,.99),rgba(35,7,11,.98))!important;
 }
-.login-card .wm-login-mark{color:rgba(234,201,114,.045)!important}
-.login-card-graphic span:nth-child(1){border-color:rgba(231,184,86,.08)!important}
-.login-card-graphic span:nth-child(2){background:rgba(231,184,86,.22)!important;box-shadow:0 0 12px rgba(231,184,86,.12)!important}
+.login-card .wm-login-mark{color:rgba(242,233,216,.045)!important}
+.login-card-graphic span:nth-child(1){border-color:rgba(242,233,216,.08)!important}
+.login-card-graphic span:nth-child(2){background:rgba(242,233,216,.22)!important;box-shadow:0 0 12px rgba(242,233,216,.12)!important}
 .login-card-graphic span:nth-child(3){background:radial-gradient(circle,rgba(44,171,97,.08),transparent 70%)!important}
 .login-access-panel{
   border-color:#641d2e!important;
   background:
-    radial-gradient(circle at 100% 0,rgba(231,184,86,.10),transparent 8rem),
+    radial-gradient(circle at 100% 0,rgba(242,233,216,.10),transparent 8rem),
     linear-gradient(145deg,rgba(40,8,13,.97),rgba(32,6,9,.99))!important;
 }
 .login-trust-row span,
@@ -3933,10 +3933,10 @@ body.menu-open{
     gap:5px!important;
     border-radius:0!important;
     border:0!important;
-    border-bottom:1px solid rgba(229,184,82,.42)!important;
+    border-bottom:1px solid rgba(232,220,198,.42)!important;
     overflow:hidden!important;
     background:
-      radial-gradient(circle at 18% 18%,rgba(244,204,107,.18),transparent 9rem),
+      radial-gradient(circle at 18% 18%,rgba(242,233,216,.18),transparent 9rem),
       radial-gradient(circle at 86% 40%,rgba(64,220,130,.18),transparent 13rem),
       linear-gradient(90deg,#390e17 0%,#521624 42%,#6c2034 72%,#40101a 100%)!important;
     box-shadow:0 8px 24px rgba(0,0,0,.20)!important;
@@ -3947,8 +3947,8 @@ body.menu-open{
     inset:0!important;
     border-radius:0!important;
     background:
-      linear-gradient(110deg,transparent 0 36%,rgba(240,199,99,.055) 36% 38%,transparent 38% 100%),
-      radial-gradient(circle at 58% 50%,rgba(240,199,99,.06),transparent 32%)!important;
+      linear-gradient(110deg,transparent 0 36%,rgba(242,233,216,.055) 36% 38%,transparent 38% 100%),
+      radial-gradient(circle at 58% 50%,rgba(242,233,216,.06),transparent 32%)!important;
     pointer-events:none!important;
   }
   .topbar::after{
@@ -3957,7 +3957,7 @@ body.menu-open{
     right:18px!important;
     top:50%!important;
     transform:translateY(-50%)!important;
-    color:rgba(255,222,137,.06)!important;
+    color:rgba(242,233,216,.06)!important;
     font-size:31px!important;
     font-weight:1000!important;
     letter-spacing:5px!important;
@@ -3971,13 +3971,13 @@ body.menu-open{
   .balance-box,
   .wallet-chip,
   .icon-btn{
-    background:linear-gradient(145deg,#f7d77d 0%,#e0b14d 48%,#bb8428 100%)!important;
-    border:1px solid #f1cb6b!important;
-    color:#181206!important;
+    background:linear-gradient(145deg,#F2E9D8 0%,#E8DCC6 48%,#B9A685 100%)!important;
+    border:1px solid #F2E9D8!important;
+    color:#35121F!important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 7px 16px rgba(0,0,0,.14)!important;
     backdrop-filter:none!important;
   }
-  .menu-btn,.icon-btn,.wallet-chip,.balance-box small,.balance-box b,.topbar .brand span,.topbar .brand small{color:#181206!important}
+  .menu-btn,.icon-btn,.wallet-chip,.balance-box small,.balance-box b,.topbar .brand span,.topbar .brand small{color:#35121F!important}
 
   .menu-btn{
     width:38px!important;height:42px!important;flex:0 0 38px!important;
@@ -3991,8 +3991,8 @@ body.menu-open{
   .topbar .brand span{display:none!important}
   .topbar .brand .brand-mark.crown-k{
     width:31px!important;height:31px!important;padding:3px!important;border-radius:9px!important;
-    background:linear-gradient(145deg,#ffe39b,#e2b24f 55%,#bb8628)!important;
-    border-color:rgba(120,80,16,.35)!important;
+    background:linear-gradient(145deg,#F2E9D8,#E8DCC6 55%,#B9A685)!important;
+    border-color:rgba(100,30,54,.35)!important;
   }
   .header-right{margin-left:0!important;flex:1 1 auto!important;min-width:0!important;gap:5px!important;justify-content:flex-end!important}
   .balance-box{
@@ -4031,32 +4031,32 @@ body.menu-open{
 /* ===== USER FINAL TUNE 2026-09-29: BRIGHTER LOGIN WATERMARK + DARK GLASS HEADER ===== */
 /* 1) Make the decorative watermark behind the login panel easier to see, without competing with the form. */
 .login-card .wm-login-mark{
-  color:rgba(244,210,120,.13)!important;
-  text-shadow:0 0 24px rgba(234,190,82,.10)!important;
+  color:rgba(242,233,216,.13)!important;
+  text-shadow:0 0 24px rgba(242,233,216,.10)!important;
 }
 .login-card-graphic{
-  border-color:rgba(236,197,101,.17)!important;
+  border-color:rgba(242,233,216,.17)!important;
   box-shadow:
-    0 0 0 28px rgba(236,197,101,.055),
-    0 0 0 64px rgba(236,197,101,.032),
+    0 0 0 28px rgba(242,233,216,.055),
+    0 0 0 64px rgba(242,233,216,.032),
     0 0 34px rgba(61,205,122,.055)!important;
   opacity:1!important;
 }
 .login-card-graphic span:nth-child(1){
-  border-color:rgba(236,197,101,.15)!important;
+  border-color:rgba(242,233,216,.15)!important;
 }
 .login-card-graphic span:nth-child(2){
-  background:rgba(244,207,111,.42)!important;
-  box-shadow:0 0 18px rgba(244,207,111,.22)!important;
+  background:rgba(242,233,216,.42)!important;
+  box-shadow:0 0 18px rgba(242,233,216,.22)!important;
 }
 .login-card-graphic span:nth-child(3){
   background:radial-gradient(circle,rgba(70,220,132,.16),transparent 70%)!important;
 }
 .login-card:after{
-  border-color:rgba(236,197,101,.15)!important;
+  border-color:rgba(242,233,216,.15)!important;
   box-shadow:
-    0 0 0 34px rgba(236,197,101,.048),
-    0 0 0 84px rgba(236,197,101,.026)!important;
+    0 0 0 34px rgba(242,233,216,.048),
+    0 0 0 84px rgba(242,233,216,.026)!important;
 }
 
 /* 2) Replace the heavy full-gold top controls with premium dark emerald/black glass. */
@@ -4066,10 +4066,10 @@ body.menu-open{
 .wallet-chip,
 .icon-btn{
   background:
-    radial-gradient(circle at 100% 0,rgba(231,188,83,.075),transparent 4rem),
+    radial-gradient(circle at 100% 0,rgba(242,233,216,.075),transparent 4rem),
     linear-gradient(145deg,rgba(51,12,20,.96),rgba(33,6,10,.98))!important;
-  border:1px solid rgba(229,185,82,.46)!important;
-  color:#e9c970!important;
+  border:1px solid rgba(232,220,198,.46)!important;
+  color:#F2E9D8!important;
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.055),
     0 7px 16px rgba(0,0,0,.16)!important;
@@ -4082,10 +4082,10 @@ body.menu-open{
 .balance-box small,
 .topbar .brand span,
 .topbar .brand small{
-  color:#e9c970!important;
+  color:#F2E9D8!important;
 }
 .balance-box b{
-  color:#E6C886!important;
+  color:#F2E9D8!important;
 }
 .wallet-chip.deposit{
   background:
@@ -4096,26 +4096,26 @@ body.menu-open{
 }
 .wallet-chip.withdraw{
   background:
-    radial-gradient(circle at 100% 0,rgba(231,188,83,.08),transparent 4rem),
+    radial-gradient(circle at 100% 0,rgba(242,233,216,.08),transparent 4rem),
     linear-gradient(145deg,rgba(50,12,19,.97),rgba(33,6,10,.99))!important;
-  border-color:rgba(229,185,82,.46)!important;
-  color:#edcf7d!important;
+  border-color:rgba(232,220,198,.46)!important;
+  color:#F2E9D8!important;
 }
 .menu-btn:hover,
 .icon-btn:hover,
 .wallet-chip:hover,
 .balance-box:hover,
 .topbar .brand:hover{
-  border-color:rgba(244,207,111,.72)!important;
+  border-color:rgba(242,233,216,.72)!important;
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.075),
-    0 0 0 1px rgba(236,197,101,.08),
+    0 0 0 1px rgba(242,233,216,.08),
     0 9px 20px rgba(0,0,0,.19)!important;
 }
 /* Keep the logo itself warm gold so the K remains the premium focal point. */
 .topbar .brand .brand-mark.crown-k{
-  background:linear-gradient(145deg,#ffe39b,#e2b24f 55%,#bb8628)!important;
-  border-color:rgba(244,207,111,.42)!important;
+  background:linear-gradient(145deg,#F2E9D8,#E8DCC6 55%,#B9A685)!important;
+  border-color:rgba(242,233,216,.42)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 10px rgba(0,0,0,.18)!important;
 }
 .topbar .brand .brand-mark.crown-k .crown,
@@ -4131,18 +4131,18 @@ body.menu-open{
 /* ===== FINAL POLISH 2026-09-29: HEADER HIERARCHY + CLUB CRESTS + CLEAN MARKETS + ACTIVE NAV ===== */
 /* Header hierarchy: balance is the primary information, actions are quieter. */
 .balance-box{
-  border-color:rgba(239,199,99,.62)!important;
+  border-color:rgba(242,233,216,.62)!important;
   background:
-    radial-gradient(circle at 100% 0,rgba(239,199,99,.12),transparent 5rem),
+    radial-gradient(circle at 100% 0,rgba(242,233,216,.12),transparent 5rem),
     linear-gradient(145deg,rgba(59,15,24,.98),rgba(35,7,11,.99))!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(239,199,99,.035),0 8px 18px rgba(0,0,0,.17)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(242,233,216,.035),0 8px 18px rgba(0,0,0,.17)!important;
 }
-.balance-box small{color:#b39b60!important}
-.balance-box b{color:#E6C886!important;font-weight:1000!important;letter-spacing:.12px}
+.balance-box small{color:#B9A685!important}
+.balance-box b{color:#F2E9D8!important;font-weight:1000!important;letter-spacing:.12px}
 .wallet-chip.deposit,
 .wallet-chip.withdraw{box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 5px 13px rgba(0,0,0,.13)!important}
 .wallet-chip.deposit{border-color:rgba(102,190,132,.42)!important}
-.wallet-chip.withdraw{border-color:rgba(206,171,82,.34)!important}
+.wallet-chip.withdraw{border-color:rgba(232,220,198,.34)!important}
 
 /* League/meta text gets a small readability lift. */
 .league-name small{color:#8d9a92!important}
@@ -4161,7 +4161,7 @@ body.menu-open{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 4px 10px rgba(0,0,0,.16);
 }
 .club-crest img{width:23px;height:23px;object-fit:contain;display:block}
-.club-crest .crest-fallback{display:none;width:100%;height:100%;place-items:center;color:#e8ca78;font-size:8px;font-weight:1000;letter-spacing:.1px}
+.club-crest .crest-fallback{display:none;width:100%;height:100%;place-items:center;color:#F2E9D8;font-size:8px;font-weight:1000;letter-spacing:.1px}
 .club-crest.fallback img{display:none}
 .club-crest.fallback .crest-fallback{display:grid}
 
@@ -4170,27 +4170,27 @@ body.menu-open{
   min-height:40px!important;
   margin-top:9px!important;
   border-radius:13px!important;
-  border-color:rgba(155,117,48,.52)!important;
-  background:linear-gradient(145deg,rgba(28,25,16,.94),rgba(17,18,13,.98))!important;
-  color:#d8b86b!important;
+  border-color:rgba(185,166,133,.52)!important;
+  background:linear-gradient(145deg,rgba(53,18,31,.94),rgba(17,18,13,.98))!important;
+  color:#E8DCC6!important;
   font-size:9px!important;
   letter-spacing:.36px!important;
   padding:7px 12px!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.025)!important;
 }
-.more-markets-btn.compact span:last-child{font-size:16px!important;color:#e9ca78}
-.more-markets-btn.compact:hover{border-color:rgba(221,177,76,.72)!important;background:linear-gradient(145deg,#231e11,#2c0a10)!important}
+.more-markets-btn.compact span:last-child{font-size:16px!important;color:#F2E9D8}
+.more-markets-btn.compact:hover{border-color:rgba(232,220,198,.72)!important;background:linear-gradient(145deg,#35121F,#2c0a10)!important}
 
 /* Stronger active state on mobile without making every tab bright. */
 .nav-item{transition:color .16s ease,transform .16s ease}
-.nav-item.active{color:#f1cb6d!important;text-shadow:0 0 15px rgba(231,184,86,.18)}
+.nav-item.active{color:#F2E9D8!important;text-shadow:0 0 15px rgba(242,233,216,.18)}
 .nav-item.active::after{
   content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);
   width:24px;height:2px;border-radius:999px;
-  background:linear-gradient(90deg,transparent,#e7b856,transparent);
-  box-shadow:0 0 10px rgba(231,184,86,.38);
+  background:linear-gradient(90deg,transparent,#F2E9D8,transparent);
+  box-shadow:0 0 10px rgba(242,233,216,.38);
 }
-.nav-item.active .nav-icon{filter:drop-shadow(0 0 7px rgba(231,184,86,.22))}
+.nav-item.active .nav-icon{filter:drop-shadow(0 0 7px rgba(242,233,216,.22))}
 
 /* Team crests in the all-markets hero. */
 .market-page-team{display:flex;align-items:center;gap:8px}
@@ -4237,7 +4237,7 @@ body.menu-open{
   display:block;
   object-fit:contain;
   object-position:center;
-  filter:drop-shadow(0 4px 8px rgba(0,0,0,.38)) drop-shadow(0 0 7px rgba(231,184,86,.10));
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.38)) drop-shadow(0 0 7px rgba(242,233,216,.10));
 }
 .topbar .brand-mark.crown-k.kimem-logo-mark{
   width:48px;
@@ -4263,66 +4263,66 @@ body.menu-open{
 }
 
 /* KIMEM — white / cream / gold / coffee visual refinement. Existing behavior and task bar unchanged. */
-:root{--k-white:#E6C886;--k-cream:#D7B36A;--k-gold:#BF932A;--k-lightgold:#DFC57B;--k-coffee:#493326;--k-deep:#30231B;--k-line:#D7B36A;--k-muted:#786957;--k-paper:#E6C886}
-#loginView{background:#E6C886!important;color:#30231b!important}
+:root{--k-white:#F2E9D8;--k-cream:#E8DCC6;--k-gold:#B9A685;--k-lightgold:#E8DCC6;--k-coffee:#491225;--k-deep:#3B1422;--k-line:#E8DCC6;--k-muted:#68444F;--k-paper:#F2E9D8}
+#loginView{background:#F2E9D8!important;color:#3B1422!important}
 #loginView:before{background:none!important}
-#loginView .login-shell{background:#E6C886!important}
-#loginView .login-visual{background:radial-gradient(ellipse at 100% 0,rgba(223,197,123,.45),transparent 60%),linear-gradient(130deg,#493326,#30231b 65%,#62482b)!important;color:#E6C886!important}
-#loginView .login-visual:before{background:linear-gradient(135deg,transparent 64%,rgba(223,197,123,.07) 64%,transparent 85%)!important}
-#loginView .login-visual:after{border-color:rgba(223,197,123,.30)!important;background:transparent!important;box-shadow:0 0 0 34px rgba(223,197,123,.045),0 0 0 72px rgba(223,197,123,.025)!important}
-#loginView .login-visual h2,#loginView .mobile-login-brand b{color:#E6C886!important}
-#loginView .login-visual h2 span,#loginView .mobile-login-brand small{color:#dfc57b!important}
-#loginView .login-visual-copy{color:#D7B36A!important}
-#loginView .login-eyebrow{color:#D7B36A!important;background:rgba(48,35,27,.46)!important;border-color:rgba(223,197,123,.4)!important}
-#loginView .login-card{background:#E6C886!important;color:#30231b!important;border-color:#D7B36A!important;box-shadow:0 -8px 30px #30231b16!important}
+#loginView .login-shell{background:#F2E9D8!important}
+#loginView .login-visual{background:radial-gradient(ellipse at 100% 0,rgba(232,220,198,.45),transparent 60%),linear-gradient(130deg,#491225,#3B1422 65%,#641E36)!important;color:#F2E9D8!important}
+#loginView .login-visual:before{background:linear-gradient(135deg,transparent 64%,rgba(232,220,198,.07) 64%,transparent 85%)!important}
+#loginView .login-visual:after{border-color:rgba(232,220,198,.30)!important;background:transparent!important;box-shadow:0 0 0 34px rgba(232,220,198,.045),0 0 0 72px rgba(232,220,198,.025)!important}
+#loginView .login-visual h2,#loginView .mobile-login-brand b{color:#F2E9D8!important}
+#loginView .login-visual h2 span,#loginView .mobile-login-brand small{color:#E8DCC6!important}
+#loginView .login-visual-copy{color:#E8DCC6!important}
+#loginView .login-eyebrow{color:#E8DCC6!important;background:rgba(59,20,34,.46)!important;border-color:rgba(232,220,198,.4)!important}
+#loginView .login-card{background:#F2E9D8!important;color:#3B1422!important;border-color:#E8DCC6!important;box-shadow:0 -8px 30px #3B142216!important}
 #loginView .login-card:before,#loginView .login-card:after,#loginView .login-card-graphic,#loginView .wm-login-mark{display:none!important}
-#loginView .login-card h1,#loginView .login-card .brand span,#loginView .login-access-copy b,#loginView .login-security b{color:#30231b!important}
-#loginView .login-card>p,#loginView .field label,#loginView .remember-line,#loginView .login-access-copy small,#loginView .login-security small,#loginView .login-legal,#loginView .demo-note{color:#786957!important}
-#loginView .login-access-panel,#loginView .login-trust-row span,#loginView .login-security.premium div{background:#E6C886!important;border-color:#D7B36A!important;color:#493326!important;box-shadow:none!important}
-#loginView .login-access-icon{background:#D7B36A!important;border-color:#d7bc79!important;color:#87601d!important}
-#loginView .login-access-icon svg{stroke:#87601d!important}
-#loginView .login-access-status{color:#49634c!important;background:#D7B36A!important;border-color:#E6C886!important}
-#loginView .login-input-wrap{background:#E6C886!important;border:1px solid #C29854!important;color:#30231b!important;box-shadow:none!important}
-#loginView .field input{background:transparent!important;color:#30231b!important;box-shadow:none!important}
-#loginView .field input::placeholder{color:#918679!important}
-#loginView .input-icon,#loginView .password-toggle,#loginView .link-btn,#loginView .login-trust-row i{color:#87601d!important}
-#loginView .remember-line input{accent-color:#bf932a}
-#loginView .signin{background:linear-gradient(110deg,#dfc57b,#bf932a)!important;color:#30231b!important;border:1px solid #bf932a!important;box-shadow:0 8px 20px #9e620020!important}
-#loginView .login-security.premium span{color:#87601d!important}
-#appView{background:#E6C886;color:#30231b;min-height:100vh}
-#appView .topbar{background:linear-gradient(100deg,#493326,#30231b)!important;border:0!important;border-bottom:1px solid #bf932a!important;box-shadow:0 3px 12px #30231b26!important;color:#E6C886!important}
+#loginView .login-card h1,#loginView .login-card .brand span,#loginView .login-access-copy b,#loginView .login-security b{color:#3B1422!important}
+#loginView .login-card>p,#loginView .field label,#loginView .remember-line,#loginView .login-access-copy small,#loginView .login-security small,#loginView .login-legal,#loginView .demo-note{color:#68444F!important}
+#loginView .login-access-panel,#loginView .login-trust-row span,#loginView .login-security.premium div{background:#F2E9D8!important;border-color:#E8DCC6!important;color:#491225!important;box-shadow:none!important}
+#loginView .login-access-icon{background:#E8DCC6!important;border-color:#E8DCC6!important;color:#751B37!important}
+#loginView .login-access-icon svg{stroke:#751B37!important}
+#loginView .login-access-status{color:#49634c!important;background:#E8DCC6!important;border-color:#F2E9D8!important}
+#loginView .login-input-wrap{background:#F2E9D8!important;border:1px solid #C8B797!important;color:#3B1422!important;box-shadow:none!important}
+#loginView .field input{background:transparent!important;color:#3B1422!important;box-shadow:none!important}
+#loginView .field input::placeholder{color:#B9A685!important}
+#loginView .input-icon,#loginView .password-toggle,#loginView .link-btn,#loginView .login-trust-row i{color:#751B37!important}
+#loginView .remember-line input{accent-color:#B9A685}
+#loginView .signin{background:linear-gradient(110deg,#E8DCC6,#B9A685)!important;color:#3B1422!important;border:1px solid #B9A685!important;box-shadow:0 8px 20px #B9A68520!important}
+#loginView .login-security.premium span{color:#751B37!important}
+#appView{background:#F2E9D8;color:#3B1422;min-height:100vh}
+#appView .topbar{background:linear-gradient(100deg,#491225,#3B1422)!important;border:0!important;border-bottom:1px solid #B9A685!important;box-shadow:0 3px 12px #3B142226!important;color:#F2E9D8!important}
 #appView .topbar::before,#appView .topbar::after{display:none!important}
 #appView .topbar .brand{background:transparent!important;border:0!important;box-shadow:none!important;justify-content:flex-start!important;padding:0!important;backdrop-filter:none!important}
-#appView .topbar .brand span{display:block!important;color:#E6C886!important;font-size:21px!important;font-weight:950!important;letter-spacing:-.6px!important;white-space:nowrap;line-height:1!important}
-#appView .topbar .brand small{color:#dfc57b!important;font-size:9px!important;letter-spacing:2px!important;margin-top:4px!important}
+#appView .topbar .brand span{display:block!important;color:#F2E9D8!important;font-size:21px!important;font-weight:950!important;letter-spacing:-.6px!important;white-space:nowrap;line-height:1!important}
+#appView .topbar .brand small{color:#E8DCC6!important;font-size:9px!important;letter-spacing:2px!important;margin-top:4px!important}
 #appView .topbar .brand .brand-mark{background:transparent!important;border:0!important;box-shadow:none!important}
-#appView .topbar .menu-btn,#appView .topbar .icon-btn,#appView .topbar .balance-box,#appView .topbar .wallet-chip{background:#E6C8860c!important;color:#E6C886!important;border:1px solid #dfc57b55!important;box-shadow:none!important;backdrop-filter:none!important}
-#appView .topbar .balance-box small{color:#dfc57b!important}
-#appView .topbar .balance-box b{color:#E6C886!important}
-#appView .topbar .wallet-chip.deposit{background:#dfc57b!important;color:#30231b!important;border-color:#dfc57b!important}
-#appView .topbar .wallet-chip.withdraw{color:#D7B36A!important}
-#appView .topbar .search input{background:#E6C8860c!important;border:1px solid #dfc57b55!important;color:#E6C886!important}
-#appView .content .section-head h3,#appView .content .slider-head b{color:#30231b!important}
-#appView .content .section-head span,#appView .content .slider-head span{color:#786957!important}
-#appView .content .display{border-color:#C29854!important}
-#appView .content .display-screen{background:linear-gradient(120deg,#493326,#30231b)!important}
-#appView .content .display-footer{background:#493326!important;color:#D7B36A!important;border-color:#bf932a!important}
-#appView .content .filter{background:#E6C886!important;color:#493326!important;border:1px solid #D7B36A!important;box-shadow:none!important}
-#appView .content .filter.active{background:#493326!important;color:#E6C886!important;border-color:#493326!important}
-#appView .content .league-card{background:#E6C886!important;border:1px solid #D7B36A!important;box-shadow:0 2px 8px #49332609!important}
-#appView .content .league-head{background:#D7B36A!important;color:#30231b!important;border-color:#D7B36A!important}
-#appView .content .league-head b,#appView .content .league-name b,#appView .content .teams b{color:#30231b!important}
-#appView .content .league-head>span,#appView .content .league-name small,#appView .content .match .meta{color:#786957!important}
-#appView .content .match{background:#E6C886!important;border-color:#D7B36A!important;color:#30231b!important}
-#appView .content .club-crest{background:#E6C886!important;border-color:#D7B36A!important;box-shadow:none!important}
-#appView .content .club-crest .crest-fallback{color:#87601d!important}
-#appView .content .odds-primary .odd{background:#E6C886!important;border-color:#D7B36A!important;color:#493326!important;box-shadow:none!important}
-#appView .content .odds-primary .odd span{color:#786957!important}
-#appView .content .odds-primary .odd strong{color:#30231b!important}
-#appView .content .odds-primary .odd.selected{background:#dfc57b!important;border-color:#bf932a!important}
-#appView .content .odds-primary .odd.selected strong{color:#30231b!important}
-#appView .content .more-markets-btn.compact{background:#E6C886!important;color:#87601d!important;border-color:#C29854!important;box-shadow:none!important}
-#appView .content .more-markets-btn.compact span:last-child{color:#87601d!important}
+#appView .topbar .menu-btn,#appView .topbar .icon-btn,#appView .topbar .balance-box,#appView .topbar .wallet-chip{background:#F2E9D80c!important;color:#F2E9D8!important;border:1px solid #E8DCC655!important;box-shadow:none!important;backdrop-filter:none!important}
+#appView .topbar .balance-box small{color:#E8DCC6!important}
+#appView .topbar .balance-box b{color:#F2E9D8!important}
+#appView .topbar .wallet-chip.deposit{background:#E8DCC6!important;color:#3B1422!important;border-color:#E8DCC6!important}
+#appView .topbar .wallet-chip.withdraw{color:#E8DCC6!important}
+#appView .topbar .search input{background:#F2E9D80c!important;border:1px solid #E8DCC655!important;color:#F2E9D8!important}
+#appView .content .section-head h3,#appView .content .slider-head b{color:#3B1422!important}
+#appView .content .section-head span,#appView .content .slider-head span{color:#68444F!important}
+#appView .content .display{border-color:#C8B797!important}
+#appView .content .display-screen{background:linear-gradient(120deg,#491225,#3B1422)!important}
+#appView .content .display-footer{background:#491225!important;color:#E8DCC6!important;border-color:#B9A685!important}
+#appView .content .filter{background:#F2E9D8!important;color:#491225!important;border:1px solid #E8DCC6!important;box-shadow:none!important}
+#appView .content .filter.active{background:#491225!important;color:#F2E9D8!important;border-color:#491225!important}
+#appView .content .league-card{background:#F2E9D8!important;border:1px solid #E8DCC6!important;box-shadow:0 2px 8px #49122509!important}
+#appView .content .league-head{background:#E8DCC6!important;color:#3B1422!important;border-color:#E8DCC6!important}
+#appView .content .league-head b,#appView .content .league-name b,#appView .content .teams b{color:#3B1422!important}
+#appView .content .league-head>span,#appView .content .league-name small,#appView .content .match .meta{color:#68444F!important}
+#appView .content .match{background:#F2E9D8!important;border-color:#E8DCC6!important;color:#3B1422!important}
+#appView .content .club-crest{background:#F2E9D8!important;border-color:#E8DCC6!important;box-shadow:none!important}
+#appView .content .club-crest .crest-fallback{color:#751B37!important}
+#appView .content .odds-primary .odd{background:#F2E9D8!important;border-color:#E8DCC6!important;color:#491225!important;box-shadow:none!important}
+#appView .content .odds-primary .odd span{color:#68444F!important}
+#appView .content .odds-primary .odd strong{color:#3B1422!important}
+#appView .content .odds-primary .odd.selected{background:#E8DCC6!important;border-color:#B9A685!important}
+#appView .content .odds-primary .odd.selected strong{color:#3B1422!important}
+#appView .content .more-markets-btn.compact{background:#F2E9D8!important;color:#751B37!important;border-color:#C8B797!important;box-shadow:none!important}
+#appView .content .more-markets-btn.compact span:last-child{color:#751B37!important}
 @media(max-width:800px){
  #loginView .login-shell{display:block!important;height:auto!important;min-height:100dvh!important;overflow:visible!important}
  #loginView .login-visual{height:auto!important;min-height:0!important;padding:24px 20px 30px!important}
@@ -4350,12 +4350,12 @@ body.menu-open{
 }
 
 
-#appView .content .screen-content h1{color:#E6C886!important}
-#appView .content .screen-content h1 span{color:#dfc57b!important}
-#appView .content .screen-content p{color:#D7B36A!important}
-#appView .content .screen-badge{color:#D7B36A!important;background:#30231b!important;border-color:#dfc57b55!important}
-#appView .content .upload-label{color:#E6C886!important;background:#30231b!important;border-color:#dfc57b55!important}
-#loginView .login-card .demo-note,#loginView .login-card .login-legal{color:#786957!important;opacity:1!important}
+#appView .content .screen-content h1{color:#F2E9D8!important}
+#appView .content .screen-content h1 span{color:#E8DCC6!important}
+#appView .content .screen-content p{color:#E8DCC6!important}
+#appView .content .screen-badge{color:#E8DCC6!important;background:#3B1422!important;border-color:#E8DCC655!important}
+#appView .content .upload-label{color:#F2E9D8!important;background:#3B1422!important;border-color:#E8DCC655!important}
+#loginView .login-card .demo-note,#loginView .login-card .login-legal{color:#68444F!important;opacity:1!important}
 #loginView .field{border:none!important;outline:none!important}
 #loginView .field .login-input-wrap{outline:none!important}
 
@@ -4375,11 +4375,11 @@ body.menu-open{
   #appView .topbar #profileBtn{height:35px!important;min-height:35px!important;font-size:15px!important}
   #appView .topbar #menuBtn,#appView .topbar #notifyBtn{font-size:14px!important}
   #appView .layout{padding:5px!important}
-  #appView .content .kimem-sport-shortcuts{display:flex;overflow-x:auto;gap:0;margin:0 0 5px;padding:2px 0;border-bottom:1px solid #C29854;background:#E6C886;scrollbar-width:none}
+  #appView .content .kimem-sport-shortcuts{display:flex;overflow-x:auto;gap:0;margin:0 0 5px;padding:2px 0;border-bottom:1px solid #C8B797;background:#F2E9D8;scrollbar-width:none}
   #appView .content .kimem-sport-shortcuts::-webkit-scrollbar{display:none}
-  #appView .content .kimem-sport-shortcuts button{flex:1 0 auto;min-width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:40px;padding:3px 7px;border:0;border-bottom:2px solid transparent;background:transparent;color:#493326;font:600 10px/1.2 Arial,sans-serif;white-space:nowrap}
+  #appView .content .kimem-sport-shortcuts button{flex:1 0 auto;min-width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:40px;padding:3px 7px;border:0;border-bottom:2px solid transparent;background:transparent;color:#491225;font:600 10px/1.2 Arial,sans-serif;white-space:nowrap}
   #appView .content .kimem-sport-shortcuts button i{font-style:normal;font-size:17px;line-height:1.1}
-  #appView .content .kimem-sport-shortcuts button.active{border-bottom-color:#bf932a;color:#87601d;font-weight:800}
+  #appView .content .kimem-sport-shortcuts button.active{border-bottom-color:#B9A685;color:#751B37;font-weight:800}
   #appView .content .display{border-radius:7px!important;margin-bottom:5px!important}
   #appView .content .display-screen{height:clamp(100px,32vw,136px)!important}
   #appView .content .screen-badge{font-size:8px!important;padding:4px 7px!important}
@@ -4416,7 +4416,7 @@ body.menu-open{
   #appView .content .match .club-crest .crest-fallback{font-size:6px!important}
   #appView .content .match .meta{min-width:0!important;text-align:left!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:4px!important;font-size:9px!important;line-height:1.2!important}
   #appView .content .match .meta br{display:none}
-  #appView .content .match .meta .score{display:inline!important;font-size:10px!important;margin:0!important;color:#493326!important}
+  #appView .content .match .meta .score{display:inline!important;font-size:10px!important;margin:0!important;color:#491225!important}
   #appView .content .match .meta .live{font-size:9px!important}
   #appView .content .match .odds-primary{grid-column:2;grid-row:1;display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:2px!important;margin:0!important}
   #appView .content .match .odds-primary .odd{min-width:0!important;min-height:34px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:2px!important;border-radius:3px!important}
@@ -4450,18 +4450,18 @@ body.menu-open{
  #appView .topbar .search{display:none!important}
  #appView .layout{padding:0!important;gap:0!important}
  #appView .content{display:flex!important;flex-direction:column!important;gap:0!important;min-width:0!important;padding:0!important}
- #appView .content .filter-row{order:-3;display:flex!important;align-items:stretch!important;gap:0!important;padding:0!important;margin:0!important;background:#493326!important;border-bottom:1px solid #bf932a!important;min-height:35px}
- #appView .content .filter-row .filter{flex:1 0 auto;min-height:35px!important;padding:7px 8px!important;margin:0!important;border-radius:0!important;border:0!important;border-bottom:2px solid transparent!important;background:transparent!important;color:#E6C886!important;font-size:11px!important;font-weight:700!important;text-transform:uppercase!important;box-shadow:none!important;white-space:nowrap}
+ #appView .content .filter-row{order:-3;display:flex!important;align-items:stretch!important;gap:0!important;padding:0!important;margin:0!important;background:#491225!important;border-bottom:1px solid #B9A685!important;min-height:35px}
+ #appView .content .filter-row .filter{flex:1 0 auto;min-height:35px!important;padding:7px 8px!important;margin:0!important;border-radius:0!important;border:0!important;border-bottom:2px solid transparent!important;background:transparent!important;color:#F2E9D8!important;font-size:11px!important;font-weight:700!important;text-transform:uppercase!important;box-shadow:none!important;white-space:nowrap}
  #appView .content .filter-row [data-mode="all"]{order:0;font-size:0!important}
  #appView .content .filter-row [data-mode="all"]::after{content:"SPORT";font-size:11px}
  #appView .content .filter-row [data-mode="upcoming"]{order:1}
  #appView .content .filter-row [data-mode="live"]{order:2}
  #appView .content .filter-row #bestGamesFilter{order:3}
- #appView .content .filter-row .filter.active{color:#dfc57b!important;border-bottom-color:#dfc57b!important;background:transparent!important}
- #appView .content .kimem-sport-shortcuts{order:-2;gap:0!important;padding:0!important;margin:0!important;min-height:47px;background:#30231b!important;border-bottom:1px solid #bf932a!important}
- #appView .content .kimem-sport-shortcuts button{min-width:76px;min-height:47px;flex:1 0 auto;font-size:10px;color:#E6C886;padding:4px 6px;gap:3px;border-bottom:2px solid transparent}
+ #appView .content .filter-row .filter.active{color:#E8DCC6!important;border-bottom-color:#E8DCC6!important;background:transparent!important}
+ #appView .content .kimem-sport-shortcuts{order:-2;gap:0!important;padding:0!important;margin:0!important;min-height:47px;background:#3B1422!important;border-bottom:1px solid #B9A685!important}
+ #appView .content .kimem-sport-shortcuts button{min-width:76px;min-height:47px;flex:1 0 auto;font-size:10px;color:#F2E9D8;padding:4px 6px;gap:3px;border-bottom:2px solid transparent}
  #appView .content .kimem-sport-shortcuts button i{font-size:20px}
- #appView .content .kimem-sport-shortcuts button.active{color:#dfc57b;border-bottom-color:#dfc57b}
+ #appView .content .kimem-sport-shortcuts button.active{color:#E8DCC6;border-bottom-color:#E8DCC6}
  #appView .content:has(.filter-row [data-mode="live"].active) > .display,
  #appView .content:has(.filter-row [data-mode="live"].active) > .slider-wrap,
  #appView .content:has(.filter-row [data-mode="upcoming"].active) > .display,
@@ -4470,12 +4470,12 @@ body.menu-open{
  #appView .content:has(#bestGamesFilter.active) > .slider-wrap{display:none!important}
  #appView .content .display{margin:5px 5px 3px!important;border-radius:3px!important}
  #appView .content .slider-wrap{margin:3px 5px 5px!important}
- #appView .content .section-head{margin:0!important;padding:6px 9px!important;min-height:29px;background:#493326!important;border:0!important;border-radius:0!important}
- #appView .content .section-head h3,#appView .content .section-head span{color:#E6C886!important;font-size:11px!important;margin:0!important}
+ #appView .content .section-head{margin:0!important;padding:6px 9px!important;min-height:29px;background:#491225!important;border:0!important;border-radius:0!important}
+ #appView .content .section-head h3,#appView .content .section-head span{color:#F2E9D8!important;font-size:11px!important;margin:0!important}
  #appView .content .section-head span{font-size:9px!important}
  #appView #matches{width:100%;min-width:0}
- #appView #matches .league-card{border:0!important;border-radius:0!important;margin:0!important;background:#E6C886!important;box-shadow:none!important}
- #appView #matches .league-head{display:grid!important;grid-template-columns:51% 49%;gap:0!important;min-height:25px!important;padding:0!important;border:0!important;border-bottom:1px solid #C29854!important;background:#D7B36A!important;align-items:stretch!important}
+ #appView #matches .league-card{border:0!important;border-radius:0!important;margin:0!important;background:#F2E9D8!important;box-shadow:none!important}
+ #appView #matches .league-head{display:grid!important;grid-template-columns:51% 49%;gap:0!important;min-height:25px!important;padding:0!important;border:0!important;border-bottom:1px solid #C8B797!important;background:#E8DCC6!important;align-items:stretch!important}
  #appView #matches .league-name{min-width:0;gap:4px!important;display:flex!important;padding:3px 5px!important;align-items:center!important;overflow:hidden}
  #appView #matches .league-name>div:last-child{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:3px;min-width:0;overflow:hidden}
  #appView #matches .league-name b{font-size:10px!important;font-weight:600!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2!important}
@@ -4483,22 +4483,22 @@ body.menu-open{
  #appView #matches .league-head .league-logo{width:16px!important;height:16px!important;flex:0 0 16px!important;border-radius:2px!important}
  #appView #matches .league-head>span{display:none!important}
  #appView #matches .kimem-table-head{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;min-width:0}
- #appView #matches .kimem-table-head span{display:grid;place-items:center;border-left:1px solid #C29854;color:#493326;font-size:9px;font-weight:600;padding:3px 1px;text-align:center}
- #appView #matches .match{position:relative;display:grid!important;grid-template-columns:51% 49%!important;grid-template-rows:minmax(36px,auto) 19px!important;gap:0!important;align-items:stretch!important;padding:0!important;margin:0!important;min-height:58px!important;border:0!important;border-bottom:1px solid #C29854!important;border-radius:0!important;background:#E6C886!important}
+ #appView #matches .kimem-table-head span{display:grid;place-items:center;border-left:1px solid #C8B797;color:#491225;font-size:9px;font-weight:600;padding:3px 1px;text-align:center}
+ #appView #matches .match{position:relative;display:grid!important;grid-template-columns:51% 49%!important;grid-template-rows:minmax(36px,auto) 19px!important;gap:0!important;align-items:stretch!important;padding:0!important;margin:0!important;min-height:58px!important;border:0!important;border-bottom:1px solid #C8B797!important;border-radius:0!important;background:#F2E9D8!important}
  #appView #matches .match .match-top{grid-area:1/1/2/2!important;padding:4px 5px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;justify-content:center!important;min-width:0!important;margin:0!important}
  #appView #matches .match .teams{gap:2px!important}
  #appView #matches .match .team-row{gap:4px!important;min-height:15px!important}
  #appView #matches .match .teams b{font-size:12px!important;font-weight:650!important;line-height:1.13!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere}
  #appView #matches .match .club-crest{display:none!important}
- #appView #matches .match .kimem-team-score{display:grid!important;place-items:center;flex:0 0 17px;min-width:17px;height:15px;margin-left:auto;background:#493326;color:#E6C886;font-size:10px;font-weight:700;line-height:1;border-radius:0}
+ #appView #matches .match .kimem-team-score{display:grid!important;place-items:center;flex:0 0 17px;min-width:17px;height:15px;margin-left:auto;background:#491225;color:#F2E9D8;font-size:10px;font-weight:700;line-height:1;border-radius:0}
  #appView #matches .match:has(.kimem-team-score) .meta .score{display:none!important}
  #appView #matches .match .meta{font-size:9px!important;gap:3px!important;min-width:0!important;line-height:1.15!important}
  #appView #matches .match .meta .live{font-size:9px!important}
  #appView #matches .match .odds-primary{grid-area:1/2/3/3!important;display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;align-items:stretch!important;gap:0!important;padding:0!important;margin:0!important}
- #appView #matches .match .odds-primary .odd{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;border:0!important;border-left:1px solid #C29854!important;border-radius:0!important;padding:2px!important;margin:0!important;background:#D7B36A!important;display:grid!important;place-items:center!important;box-shadow:none!important}
+ #appView #matches .match .odds-primary .odd{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;border:0!important;border-left:1px solid #C8B797!important;border-radius:0!important;padding:2px!important;margin:0!important;background:#E8DCC6!important;display:grid!important;place-items:center!important;box-shadow:none!important}
  #appView #matches .match .odds-primary .odd span{display:none!important}
  #appView #matches .match .odds-primary .odd strong{font-size:12px!important;line-height:1.1!important;font-weight:650!important}
- #appView #matches .match .odds-primary .odd.selected{background:#dfc57b!important;box-shadow:inset 0 0 0 1px #bf932a!important}
+ #appView #matches .match .odds-primary .odd.selected{background:#E8DCC6!important;box-shadow:inset 0 0 0 1px #B9A685!important}
  #appView #matches .match .more-markets-btn.compact{grid-area:2/1/3/2!important;min-height:19px!important;height:19px!important;padding:0 5px!important;margin:0!important;justify-content:flex-end!important;gap:4px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:8px!important}
  #appView #matches .match .more-markets-btn.compact span:last-child{font-size:13px!important}
 }
@@ -4508,137 +4508,137 @@ body.menu-open{
    The slider DOM remains available to existing render and event functions. */
 #appView .content > .slider-wrap{display:none!important}
 #fullPage:has(> #fullPageBody > .market-page-hero){
-  background:#E6C886!important;color:#30231b!important;
+  background:#F2E9D8!important;color:#3B1422!important;
 }
 #fullPage:has(> #fullPageBody > .market-page-hero) > .full-page-head{
-  background:linear-gradient(100deg,#493326,#30231b)!important;
-  border-bottom:1px solid #bf932a!important;
-  color:#E6C886!important;box-shadow:none!important;
+  background:linear-gradient(100deg,#491225,#3B1422)!important;
+  border-bottom:1px solid #B9A685!important;
+  color:#F2E9D8!important;box-shadow:none!important;
   min-height:54px;padding:7px 10px;gap:8px;backdrop-filter:none;
 }
 #fullPage:has(> #fullPageBody > .market-page-hero) .full-back{
-  width:34px;height:34px;border:1px solid #dfc57b66!important;
-  background:#E6C8860c!important;color:#E6C886!important;border-radius:6px;
+  width:34px;height:34px;border:1px solid #E8DCC666!important;
+  background:#F2E9D80c!important;color:#F2E9D8!important;border-radius:6px;
 }
 #fullPage:has(> #fullPageBody > .market-page-hero) .full-title-wrap small{
-  color:#dfc57b!important;font-size:8px;letter-spacing:1px;
+  color:#E8DCC6!important;font-size:8px;letter-spacing:1px;
 }
 #fullPage:has(> #fullPageBody > .market-page-hero) #fullPageTitle{
-  color:#E6C886!important;font-size:17px;font-weight:750;
+  color:#F2E9D8!important;font-size:17px;font-weight:750;
 }
 #fullPage:has(> #fullPageBody > .market-page-hero) .full-page-balance{
-  background:#E6C8860c!important;border:1px solid #dfc57b66!important;
+  background:#F2E9D80c!important;border:1px solid #E8DCC666!important;
   border-radius:6px;padding:5px 8px;
 }
-#fullPage:has(> #fullPageBody > .market-page-hero) .full-page-balance small{color:#D7B36A!important;font-size:8px}
-#fullPage:has(> #fullPageBody > .market-page-hero) #fullPageBalance{color:#dfc57b!important;font-size:12px}
-#fullPageBody:has(> .market-page-hero){padding-top:8px;padding-left:7px;padding-right:7px;color:#30231b!important}
+#fullPage:has(> #fullPageBody > .market-page-hero) .full-page-balance small{color:#E8DCC6!important;font-size:8px}
+#fullPage:has(> #fullPageBody > .market-page-hero) #fullPageBalance{color:#E8DCC6!important;font-size:12px}
+#fullPageBody:has(> .market-page-hero){padding-top:8px;padding-left:7px;padding-right:7px;color:#3B1422!important}
 #fullPageBody > .market-page-hero{
-  background:linear-gradient(145deg,#E6C886,#D7B36A)!important;
-  border:1px solid #C29854!important;border-radius:8px;
-  padding:11px;box-shadow:none!important;color:#30231b!important;
+  background:linear-gradient(145deg,#F2E9D8,#E8DCC6)!important;
+  border:1px solid #C8B797!important;border-radius:8px;
+  padding:11px;box-shadow:none!important;color:#3B1422!important;
 }
-#fullPageBody .market-page-league{color:#786957!important;font-size:10px;font-weight:650}
+#fullPageBody .market-page-league{color:#68444F!important;font-size:10px;font-weight:650}
 #fullPageBody .market-page-match{gap:5px;margin-top:12px}
-#fullPageBody .market-page-team{color:#30231b!important;font-size:13px;font-weight:750;gap:5px}
+#fullPageBody .market-page-team{color:#3B1422!important;font-size:13px;font-weight:750;gap:5px}
 #fullPageBody .market-page-team-name{white-space:normal;overflow-wrap:anywhere;line-height:1.2}
-#fullPageBody .market-page-team .club-crest{background:#E6C886!important;border:1px solid #C29854!important;box-shadow:none!important;border-radius:6px;width:29px;height:29px;flex-basis:29px}
+#fullPageBody .market-page-team .club-crest{background:#F2E9D8!important;border:1px solid #C8B797!important;box-shadow:none!important;border-radius:6px;width:29px;height:29px;flex-basis:29px}
 #fullPageBody .market-page-team .club-crest img{width:24px;height:24px}
-#fullPageBody .market-page-team .crest-fallback{color:#87601d!important}
-#fullPageBody .market-page-score{color:#493326!important;font-size:20px;min-width:50px}
-#fullPageBody .market-page-score small{color:#786957!important;font-size:9px}
+#fullPageBody .market-page-team .crest-fallback{color:#751B37!important}
+#fullPageBody .market-page-score{color:#491225!important;font-size:20px;min-width:50px}
+#fullPageBody .market-page-score small{color:#68444F!important;font-size:9px}
 #fullPageBody > .market-tabs{
   margin:9px 0 7px;gap:4px;padding:0 0 3px;
-  border-bottom:1px solid #C29854;scrollbar-width:none;
+  border-bottom:1px solid #C8B797;scrollbar-width:none;
 }
 #fullPageBody > .market-tabs::-webkit-scrollbar{display:none}
 #fullPageBody .market-tab{
-  background:#E6C886!important;color:#493326!important;
-  border:1px solid #C29854!important;border-radius:5px;
+  background:#F2E9D8!important;color:#491225!important;
+  border:1px solid #C8B797!important;border-radius:5px;
   padding:8px 11px;font-size:11px;font-weight:650;min-height:34px;
 }
 #fullPageBody .market-tab.active{
-  background:#493326!important;color:#E6C886!important;border-color:#493326!important;
-  box-shadow:inset 0 -2px #dfc57b;
+  background:#491225!important;color:#F2E9D8!important;border-color:#491225!important;
+  box-shadow:inset 0 -2px #E8DCC6;
 }
 #fullPageBody > .market-groups{gap:6px}
 #fullPageBody .market-group{
-  background:#E6C886!important;border:1px solid #C29854!important;
+  background:#F2E9D8!important;border:1px solid #C8B797!important;
   border-radius:5px;box-shadow:none!important;
 }
 #fullPageBody .market-group-head{
-  background:#D7B36A!important;border-bottom:1px solid #C29854!important;
+  background:#E8DCC6!important;border-bottom:1px solid #C8B797!important;
   padding:8px 9px;min-height:32px;
 }
-#fullPageBody .market-group-head b{color:#30231b!important;font-size:12px;font-weight:750}
-#fullPageBody .market-group-head span{color:#786957!important;font-size:9px}
+#fullPageBody .market-group-head b{color:#3B1422!important;font-size:12px;font-weight:750}
+#fullPageBody .market-group-head span{color:#68444F!important;font-size:9px}
 #fullPageBody .market-selection-grid{padding:5px;gap:4px}
 #fullPageBody .market-selection-grid .market-odd{
-  background:#E6C886!important;border:1px solid #C29854!important;
-  color:#493326!important;border-radius:4px;min-height:37px;
+  background:#F2E9D8!important;border:1px solid #C8B797!important;
+  color:#491225!important;border-radius:4px;min-height:37px;
   padding:6px 8px;font-size:11px;font-weight:650;box-shadow:none!important;
 }
-#fullPageBody .market-selection-grid .market-odd span{color:#786957!important;font-size:11px}
-#fullPageBody .market-selection-grid .market-odd strong{color:#30231b!important;font-size:13px;font-weight:750}
+#fullPageBody .market-selection-grid .market-odd span{color:#68444F!important;font-size:11px}
+#fullPageBody .market-selection-grid .market-odd strong{color:#3B1422!important;font-size:13px;font-weight:750}
 #fullPageBody .market-selection-grid .market-odd.selected{
-  background:#dfc57b!important;border-color:#bf932a!important;color:#30231b!important;
+  background:#E8DCC6!important;border-color:#B9A685!important;color:#3B1422!important;
 }
 #fullPageBody .market-selection-grid .market-odd.selected span,
-#fullPageBody .market-selection-grid .market-odd.selected strong{color:#30231b!important}
+#fullPageBody .market-selection-grid .market-odd.selected strong{color:#3B1422!important}
 #fullPageBody .market-selection-grid .market-odd:disabled{opacity:.55}
 #fullPageBody > .market-page-note{
-  color:#786957!important;background:#E6C886!important;
-  border:1px solid #C29854!important;border-radius:5px;
+  color:#68444F!important;background:#F2E9D8!important;
+  border:1px solid #C8B797!important;border-radius:5px;
   padding:9px;font-size:10px;line-height:1.5;
 }
 
 
 /* R7: warm cream sports dashboard and left-side league navigation.
    Retain the current brand, compact table and existing event handlers. */
-#appView{background:#E6C886!important;color:#30231b!important}
+#appView{background:#F2E9D8!important;color:#3B1422!important}
 #appView .topbar{
-  background:linear-gradient(180deg,#E6C886,#D7B36A)!important;
-  color:#30231b!important;border-bottom:1px solid #C29854!important;
+  background:linear-gradient(180deg,#F2E9D8,#E8DCC6)!important;
+  color:#3B1422!important;border-bottom:1px solid #C8B797!important;
   box-shadow:none!important;
 }
-#appView .topbar .brand span{color:#30231b!important}
-#appView .topbar .brand small{color:#79591f!important}
+#appView .topbar .brand span{color:#3B1422!important}
+#appView .topbar .brand small{color:#641E36!important}
 #appView .topbar .icon-btn,
 #appView .topbar .balance-box,
 #appView .topbar .wallet-chip{
-  background:#E6C886!important;color:#493326!important;
-  border:1px solid #C29854!important;box-shadow:none!important;
+  background:#F2E9D8!important;color:#491225!important;
+  border:1px solid #C8B797!important;box-shadow:none!important;
 }
-#appView .topbar .balance-box b{color:#30231b!important}
-#appView .topbar .balance-box small{color:#79591f!important}
+#appView .topbar .balance-box b{color:#3B1422!important}
+#appView .topbar .balance-box small{color:#641E36!important}
 #appView .topbar .wallet-chip.deposit{
-  background:#dfc57b!important;border-color:#bc984a!important;color:#30231b!important;
+  background:#E8DCC6!important;border-color:#B9A685!important;color:#3B1422!important;
 }
-#appView .topbar .wallet-chip.withdraw{color:#493326!important}
-#appView .topbar .search input{background:#E6C886!important;border-color:#C29854!important;color:#30231b!important}
-#appView .topbar .search input::placeholder{color:#786957!important}
-#appView .content .display-footer{background:#D7B36A!important;color:#493326!important;border-color:#C29854!important}
-#appView .content .upload-label{background:#E6C886!important;color:#493326!important;border-color:#C29854!important}
-#appView #sidebar{background:#E6C886!important;border-color:#C29854!important;color:#30231b!important}
-#appView #sidebar .side-title{color:#79591f!important}
+#appView .topbar .wallet-chip.withdraw{color:#491225!important}
+#appView .topbar .search input{background:#F2E9D8!important;border-color:#C8B797!important;color:#3B1422!important}
+#appView .topbar .search input::placeholder{color:#68444F!important}
+#appView .content .display-footer{background:#E8DCC6!important;color:#491225!important;border-color:#C8B797!important}
+#appView .content .upload-label{background:#F2E9D8!important;color:#491225!important;border-color:#C8B797!important}
+#appView #sidebar{background:#F2E9D8!important;border-color:#C8B797!important;color:#3B1422!important}
+#appView #sidebar .side-title{color:#641E36!important}
 #appView #sidebar .side-btn,
 #appView #sidebar .league-btn,
 #appView #sidebar .country-toggle,
-#appView #sidebar .league-copy b{color:#493326!important}
+#appView #sidebar .league-copy b{color:#491225!important}
 #appView #sidebar .league-copy small,
 #appView #sidebar .country-toggle small,
-#appView #sidebar .country-chevron{color:#786957!important}
+#appView #sidebar .country-chevron{color:#68444F!important}
 #appView #sidebar .country-group,
 #appView #sidebar .country-flag,
 #appView #sidebar .country-leagues .league-btn{
-  background:#E6C886!important;border-color:#C29854!important;
+  background:#F2E9D8!important;border-color:#C8B797!important;
 }
 #appView #sidebar .side-btn:hover,
 #appView #sidebar .league-btn:hover,
 #appView #sidebar .side-btn.active,
-#appView #sidebar .league-btn.active{background:#D7B36A!important;color:#30231b!important}
-#appView #sidebar .country-scroll{scrollbar-color:#c9b58e transparent}
-#appView #sidebar .country-scroll::-webkit-scrollbar-thumb{background:#c9b58e}
+#appView #sidebar .league-btn.active{background:#E8DCC6!important;color:#3B1422!important}
+#appView #sidebar .country-scroll{scrollbar-color:#E8DCC6 transparent}
+#appView #sidebar .country-scroll::-webkit-scrollbar-thumb{background:#E8DCC6}
 #appView .content .filter-row #menuBtn{display:none!important}
 @media(max-width:760px){
   #appView .topbar{grid-template-columns:minmax(86px,1fr) minmax(70px,auto) repeat(4,29px)!important;gap:3px!important}
@@ -4646,30 +4646,30 @@ body.menu-open{
   #appView .topbar #notifyBtn,
   #appView .topbar #profileBtn{width:29px!important;min-width:29px!important;height:29px!important;min-height:29px!important}
   #appView .content .filter-row{
-    background:#D7B36A!important;border-bottom:1px solid #C29854!important;min-height:38px!important;
+    background:#E8DCC6!important;border-bottom:1px solid #C8B797!important;min-height:38px!important;
   }
   #appView .content .filter-row .filter{
-    flex:1 1 auto!important;min-width:0;padding:7px 5px!important;color:#493326!important;
+    flex:1 1 auto!important;min-width:0;padding:7px 5px!important;color:#491225!important;
   }
   #appView .content .filter-row .filter.active{
-    color:#79591f!important;border-bottom-color:#a77e2d!important;
-    background:#E6C886!important;
+    color:#641E36!important;border-bottom-color:#B9A685!important;
+    background:#F2E9D8!important;
   }
   #appView .content .filter-row #menuBtn{
     order:-1;display:grid!important;place-items:center!important;flex:0 0 38px!important;
     width:38px!important;min-width:38px!important;height:auto!important;min-height:38px!important;
-    border:0!important;border-right:1px solid #C29854!important;border-radius:0!important;
-    background:#D7B36A!important;color:#493326!important;font-size:20px!important;
+    border:0!important;border-right:1px solid #C8B797!important;border-radius:0!important;
+    background:#E8DCC6!important;color:#491225!important;font-size:20px!important;
     box-shadow:none!important;padding:0!important;
   }
   #appView .content .kimem-sport-shortcuts{
-    background:#E6C886!important;border-bottom-color:#C29854!important;
+    background:#F2E9D8!important;border-bottom-color:#C8B797!important;
   }
-  #appView .content .kimem-sport-shortcuts button{color:#493326!important}
-  #appView .content .kimem-sport-shortcuts button.active{color:#79591f!important;border-bottom-color:#a77e2d!important}
-  #appView .content .section-head{background:#D7B36A!important}
-  #appView .content .section-head h3{color:#30231b!important}
-  #appView .content .section-head span{color:#786957!important}
+  #appView .content .kimem-sport-shortcuts button{color:#491225!important}
+  #appView .content .kimem-sport-shortcuts button.active{color:#641E36!important;border-bottom-color:#B9A685!important}
+  #appView .content .section-head{background:#E8DCC6!important}
+  #appView .content .section-head h3{color:#3B1422!important}
+  #appView .content .section-head span{color:#68444F!important}
   #appView #sidebar{top:44px!important;height:calc(100dvh - 44px)!important;max-height:calc(100dvh - 44px)!important;padding-top:8px!important}
   #appView #overlay{top:44px!important}
 }
@@ -4680,107 +4680,126 @@ body.menu-open{
 
 
 
-/* QIMEM SPORTS — Burgundy & Champagne Gold. Colour-only theme. */
-:root{--q-wine:#491225;--q-wine-accent:#751B37;--q-gold:#D7B36A;--q-gold-base:#D7B36A;--q-paper:#E6C886;--q-ink:#491225;--q-muted:#641E36;--q-line:#AD8148}
-html,body{background:#D7B36A;color:#491225}
-#loginView,#loginView .login-shell{background:#D7B36A!important;color:#491225!important}
-#loginView .login-visual{background:radial-gradient(ellipse at 100% 0,#751B37,transparent 61%),linear-gradient(145deg,#491225,#2F101C 85%)!important;color:#E6C886!important}
-#loginView .login-visual:after{border-color:#D7B36A70!important;box-shadow:0 0 0 34px #D7B36A12,0 0 0 72px #D7B36A0A!important}
-#loginView .login-visual h2,#loginView .mobile-login-brand b{color:#E6C886!important}
-#loginView .login-visual h2 span,#loginView .mobile-login-brand small{color:#E6C886!important}
-#loginView .login-visual-copy{color:#D7B36A!important}
-#loginView .login-eyebrow,#loginView .login-brand-strip span,#loginView .login-feature,#loginView .login-feature-row>div{background:#491225!important;color:#E6C886!important;border-color:#D7B36A80!important}
-#loginView .login-brand-strip span i{background:#D7B36A!important}
-#loginView .login-feature b{color:#E6C886!important}
-#loginView .login-feature small{color:#E6C886!important}
-#loginView .login-card{background:#D7B36A!important;color:#491225!important;border-color:#AD8148!important}
+/* QIMEM SPORTS — Burgundy & Beige. Colour-only theme. */
+:root{--q-wine:#491225;--q-wine-accent:#751B37;--q-gold:#E8DCC6;--q-gold-base:#E8DCC6;--q-paper:#F2E9D8;--q-ink:#491225;--q-muted:#641E36;--q-line:#B9A685}
+html,body{background:#E8DCC6;color:#491225}
+#loginView,#loginView .login-shell{background:#E8DCC6!important;color:#491225!important}
+#loginView .login-visual{background:radial-gradient(ellipse at 100% 0,#751B37,transparent 61%),linear-gradient(145deg,#491225,#2F101C 85%)!important;color:#F2E9D8!important}
+#loginView .login-visual:after{border-color:#E8DCC670!important;box-shadow:0 0 0 34px #E8DCC612,0 0 0 72px #E8DCC60A!important}
+#loginView .login-visual h2,#loginView .mobile-login-brand b{color:#F2E9D8!important}
+#loginView .login-visual h2 span,#loginView .mobile-login-brand small{color:#F2E9D8!important}
+#loginView .login-visual-copy{color:#E8DCC6!important}
+#loginView .login-eyebrow,#loginView .login-brand-strip span,#loginView .login-feature,#loginView .login-feature-row>div{background:#491225!important;color:#F2E9D8!important;border-color:#E8DCC680!important}
+#loginView .login-brand-strip span i{background:#E8DCC6!important}
+#loginView .login-feature b{color:#F2E9D8!important}
+#loginView .login-feature small{color:#F2E9D8!important}
+#loginView .login-card{background:#E8DCC6!important;color:#491225!important;border-color:#B9A685!important}
 #loginView .login-card h1,#loginView .login-card .brand span,#loginView .login-access-copy b,#loginView .login-security b{color:#491225!important}
-#loginView .login-access-panel,#loginView .login-trust-row span,#loginView .login-security.premium div{background:#E6C886!important;border-color:#AD8148!important;color:#491225!important}
-#loginView .login-input-wrap{background:#E6C886!important;border-color:#AD8148!important}
+#loginView .login-access-panel,#loginView .login-trust-row span,#loginView .login-security.premium div{background:#F2E9D8!important;border-color:#B9A685!important;color:#491225!important}
+#loginView .login-input-wrap{background:#F2E9D8!important;border-color:#B9A685!important}
 #loginView .field input{color:#491225!important}
 #loginView .login-card>p,#loginView .field label,#loginView .remember-line,#loginView .login-access-copy small,#loginView .login-security small,#loginView .login-legal,#loginView .demo-note{color:#641E36!important}
-#loginView .signin{background:linear-gradient(110deg,#E6C886,#D7B36A)!important;color:#491225!important;border-color:#C29854!important;box-shadow:0 8px 20px #49122515!important}
+#loginView .signin{background:linear-gradient(110deg,#F2E9D8,#E8DCC6)!important;color:#491225!important;border-color:#C8B797!important;box-shadow:0 8px 20px #49122515!important}
 #loginView .input-icon,#loginView .password-toggle,#loginView .link-btn,#loginView .login-trust-row i{color:#751B37!important}
 #loginView .remember-line input{accent-color:#751B37!important}
-#appView,#appView .layout,#appView .content{background:#D7B36A!important;color:#491225!important}
-#appView .topbar{background:linear-gradient(105deg,#491225,#751B37)!important;border-bottom-color:#D7B36A!important;color:#E6C886!important}
-#appView .topbar .brand span,#appView .topbar .balance-box b{color:#E6C886!important}
-#appView .topbar .brand small,#appView .topbar .balance-box small{color:#E6C886!important}
-#appView .topbar .menu-btn,#appView .topbar .icon-btn,#appView .topbar .balance-box,#appView .topbar .wallet-chip,#appView .topbar .search input{background:#491225!important;color:#E6C886!important;border-color:#D7B36A80!important}
-#appView .topbar .search input::placeholder{color:#D7B36A!important}
-#appView .topbar .wallet-chip.deposit{background:#D7B36A!important;color:#491225!important;border-color:#D7B36A!important}
-#appView #sidebar,#appView .content .display-footer{background:#D7B36A!important;border-color:#AD8148!important;color:#491225!important}
-#appView .content .filter-row{background:#751B37!important;border-bottom-color:#D7B36A!important}
-#appView .content .filter-row .filter{background:transparent!important;color:#E6C886!important;border-color:transparent!important}
-#appView .content .filter-row .filter.active{background:transparent!important;color:#E6C886!important;border-bottom-color:#E6C886!important}
-#appView .content .filter-row #menuBtn{background:#491225!important;color:#E6C886!important;border-color:#D7B36A80!important}
-#appView .content .kimem-sport-shortcuts{background:#491225!important;border-color:#D7B36A!important}
-#appView .content .kimem-sport-shortcuts button{color:#E6C886!important}
-#appView .content .kimem-sport-shortcuts button.active{color:#E6C886!important;border-bottom-color:#D7B36A!important}
-#appView #sidebar .country-group,#appView #sidebar .country-flag,#appView #sidebar .country-leagues .league-btn,#appView .content .league-card,#appView .content .match,#appView #matches .league-card,#appView #matches .match{background:#E6C886!important;border-color:#AD8148!important}
-#appView #sidebar .side-btn.active,#appView #sidebar .league-btn.active{background:#E6C886!important;color:#491225!important;border-color:#D7B36A!important}
-#appView .content .section-head{background:#751B37!important;border-color:#D7B36A!important}
-#appView .content .section-head h3,#appView .content .section-head span{color:#E6C886!important}
-#appView .content .league-head,#appView #matches .league-head{background:#CDA65D!important;border-color:#AD8148!important}
+#appView,#appView .layout,#appView .content{background:#E8DCC6!important;color:#491225!important}
+#appView .topbar{background:linear-gradient(105deg,#491225,#751B37)!important;border-bottom-color:#E8DCC6!important;color:#F2E9D8!important}
+#appView .topbar .brand span,#appView .topbar .balance-box b{color:#F2E9D8!important}
+#appView .topbar .brand small,#appView .topbar .balance-box small{color:#F2E9D8!important}
+#appView .topbar .menu-btn,#appView .topbar .icon-btn,#appView .topbar .balance-box,#appView .topbar .wallet-chip,#appView .topbar .search input{background:#491225!important;color:#F2E9D8!important;border-color:#E8DCC680!important}
+#appView .topbar .search input::placeholder{color:#E8DCC6!important}
+#appView .topbar .wallet-chip.deposit{background:#E8DCC6!important;color:#491225!important;border-color:#E8DCC6!important}
+#appView #sidebar,#appView .content .display-footer{background:#E8DCC6!important;border-color:#B9A685!important;color:#491225!important}
+#appView .content .filter-row{background:#751B37!important;border-bottom-color:#E8DCC6!important}
+#appView .content .filter-row .filter{background:transparent!important;color:#F2E9D8!important;border-color:transparent!important}
+#appView .content .filter-row .filter.active{background:transparent!important;color:#F2E9D8!important;border-bottom-color:#F2E9D8!important}
+#appView .content .filter-row #menuBtn{background:#491225!important;color:#F2E9D8!important;border-color:#E8DCC680!important}
+#appView .content .kimem-sport-shortcuts{background:#491225!important;border-color:#E8DCC6!important}
+#appView .content .kimem-sport-shortcuts button{color:#F2E9D8!important}
+#appView .content .kimem-sport-shortcuts button.active{color:#F2E9D8!important;border-bottom-color:#E8DCC6!important}
+#appView #sidebar .country-group,#appView #sidebar .country-flag,#appView #sidebar .country-leagues .league-btn,#appView .content .league-card,#appView .content .match,#appView #matches .league-card,#appView #matches .match{background:#F2E9D8!important;border-color:#B9A685!important}
+#appView #sidebar .side-btn.active,#appView #sidebar .league-btn.active{background:#F2E9D8!important;color:#491225!important;border-color:#E8DCC6!important}
+#appView .content .section-head{background:#751B37!important;border-color:#E8DCC6!important}
+#appView .content .section-head h3,#appView .content .section-head span{color:#F2E9D8!important}
+#appView .content .league-head,#appView #matches .league-head{background:#D9C8AD!important;border-color:#B9A685!important}
 #appView .content .league-head b,#appView .content .league-name b,#appView .content .teams b{color:#491225!important}
 #appView .content .display-screen{background:linear-gradient(125deg,#491225,#751B37)!important}
-#appView .content .screen-content h1,#appView .content .screen-content p{color:#E6C886!important}
-#appView .content .screen-content h1 span{color:#E6C886!important}
-#appView .content .screen-badge,#appView .content .upload-label{background:#491225!important;color:#E6C886!important;border-color:#D7B36A80!important}
-#appView #matches .match .kimem-team-score{background:#751B37!important;color:#E6C886!important}
-#appView .content .odds-primary .odd,#appView #matches .match .odds-primary .odd{background:#D7B36A!important;border-color:#AD8148!important;color:#491225!important}
-#appView .content .odds-primary .odd.selected,#appView #matches .match .odds-primary .odd.selected{background:#E6C886!important;border-color:#D7B36A!important}
-#appView .mobile-nav{background:#491225!important;border-color:#D7B36A!important}
-#appView .mobile-nav .nav-item{color:#D7B36A!important}
-#appView .mobile-nav .nav-item.active{color:#E6C886!important;text-shadow:none!important}
-#appView .mobile-nav .nav-item.active::after{background:#D7B36A!important}
-#appView .mobile-nav .nav-badge{background:#D7B36A!important;color:#491225!important}
-#fullPage,#fullPage:has(> #fullPageBody > .market-page-hero){background:#D7B36A!important;color:#491225!important}
-#fullPage .full-page-head,#fullPage:has(> #fullPageBody > .market-page-hero)>.full-page-head{background:linear-gradient(105deg,#491225,#751B37)!important;color:#E6C886!important;border-color:#D7B36A!important}
-#fullPage #fullPageTitle,#fullPage:has(> #fullPageBody > .market-page-hero) #fullPageTitle{color:#E6C886!important}
-#fullPage .full-title-wrap small,#fullPage #fullPageBalance,#fullPage .full-page-balance small,#fullPage .full-back,#fullPage:has(> #fullPageBody > .market-page-hero) .full-title-wrap small,#fullPage:has(> #fullPageBody > .market-page-hero) #fullPageBalance,#fullPage:has(> #fullPageBody > .market-page-hero) .full-page-balance small,#fullPage:has(> #fullPageBody > .market-page-hero) .full-back{color:#E6C886!important}
-#fullPage .full-back,#fullPage .full-page-balance,#fullPage:has(> #fullPageBody > .market-page-hero) .full-back,#fullPage:has(> #fullPageBody > .market-page-hero) .full-page-balance{background:#491225!important;border-color:#D7B36A80!important}
-#fullPageBody .market-tab.active,#fullPageBody .market-group-head{background:#E6C886!important;color:#491225!important;border-color:#D7B36A!important}
-#fullPageBody .market-group,#fullPageBody .market-tab,#fullPageBody .market-page-note{background:#E6C886!important;border-color:#AD8148!important}
-#fullPageBody .market-tab.active{background:#E6C886!important;color:#491225!important}
-#fullPageBody .market-selection-grid .market-odd{background:#D7B36A!important;border-color:#AD8148!important}
-#fullPageBody .market-selection-grid .market-odd.selected{background:#E6C886!important;border-color:#D7B36A!important}
-#fullPageBody .profile-hero,#fullPageBody .full-card,#fullPageBody .settings-list,#fullPageBody .transaction-list,#fullPageBody .full-bet-summary,#fullPageBody .full-slip-card,#fullPageBody .ticket-card,#fullPageBody .ticket-detail-hero,#fullPageBody .profile-menu,#fullPageBody .profile-detail-card,#fullPageBody .setting-group,#fullPageBody .wallet-form,#fullPageBody .support-form,#fullPageBody .support-ticket{background:#491225!important;color:#E6C886!important;border-color:#C29854!important}
-#fullPageBody .full-card small,#fullPageBody .profile-hero p,#fullPageBody .settings-row small,#fullPageBody .settings-row span,#fullPageBody .transaction-row small,#fullPageBody .full-bet-summary p,#fullPageBody .ticket-type small,#fullPageBody .profile-menu-row small,#fullPageBody .setting-item small,#fullPageBody .support-ticket small{color:#E6C886!important}
+#appView .content .screen-content h1,#appView .content .screen-content p{color:#F2E9D8!important}
+#appView .content .screen-content h1 span{color:#F2E9D8!important}
+#appView .content .screen-badge,#appView .content .upload-label{background:#491225!important;color:#F2E9D8!important;border-color:#E8DCC680!important}
+#appView #matches .match .kimem-team-score{background:#751B37!important;color:#F2E9D8!important}
+#appView .content .odds-primary .odd,#appView #matches .match .odds-primary .odd{background:#E8DCC6!important;border-color:#B9A685!important;color:#491225!important}
+#appView .content .odds-primary .odd.selected,#appView #matches .match .odds-primary .odd.selected{background:#F2E9D8!important;border-color:#E8DCC6!important}
+#appView .mobile-nav{background:#491225!important;border-color:#E8DCC6!important}
+#appView .mobile-nav .nav-item{color:#E8DCC6!important}
+#appView .mobile-nav .nav-item.active{color:#F2E9D8!important;text-shadow:none!important}
+#appView .mobile-nav .nav-item.active::after{background:#E8DCC6!important}
+#appView .mobile-nav .nav-badge{background:#E8DCC6!important;color:#491225!important}
+#fullPage,#fullPage:has(> #fullPageBody > .market-page-hero){background:#E8DCC6!important;color:#491225!important}
+#fullPage .full-page-head,#fullPage:has(> #fullPageBody > .market-page-hero)>.full-page-head{background:linear-gradient(105deg,#491225,#751B37)!important;color:#F2E9D8!important;border-color:#E8DCC6!important}
+#fullPage #fullPageTitle,#fullPage:has(> #fullPageBody > .market-page-hero) #fullPageTitle{color:#F2E9D8!important}
+#fullPage .full-title-wrap small,#fullPage #fullPageBalance,#fullPage .full-page-balance small,#fullPage .full-back,#fullPage:has(> #fullPageBody > .market-page-hero) .full-title-wrap small,#fullPage:has(> #fullPageBody > .market-page-hero) #fullPageBalance,#fullPage:has(> #fullPageBody > .market-page-hero) .full-page-balance small,#fullPage:has(> #fullPageBody > .market-page-hero) .full-back{color:#F2E9D8!important}
+#fullPage .full-back,#fullPage .full-page-balance,#fullPage:has(> #fullPageBody > .market-page-hero) .full-back,#fullPage:has(> #fullPageBody > .market-page-hero) .full-page-balance{background:#491225!important;border-color:#E8DCC680!important}
+#fullPageBody .market-tab.active,#fullPageBody .market-group-head{background:#F2E9D8!important;color:#491225!important;border-color:#E8DCC6!important}
+#fullPageBody .market-group,#fullPageBody .market-tab,#fullPageBody .market-page-note{background:#F2E9D8!important;border-color:#B9A685!important}
+#fullPageBody .market-tab.active{background:#F2E9D8!important;color:#491225!important}
+#fullPageBody .market-selection-grid .market-odd{background:#E8DCC6!important;border-color:#B9A685!important}
+#fullPageBody .market-selection-grid .market-odd.selected{background:#F2E9D8!important;border-color:#E8DCC6!important}
+#fullPageBody .profile-hero,#fullPageBody .full-card,#fullPageBody .settings-list,#fullPageBody .transaction-list,#fullPageBody .full-bet-summary,#fullPageBody .full-slip-card,#fullPageBody .ticket-card,#fullPageBody .ticket-detail-hero,#fullPageBody .profile-menu,#fullPageBody .profile-detail-card,#fullPageBody .setting-group,#fullPageBody .wallet-form,#fullPageBody .support-form,#fullPageBody .support-ticket{background:#491225!important;color:#F2E9D8!important;border-color:#C8B797!important}
+#fullPageBody .full-card small,#fullPageBody .profile-hero p,#fullPageBody .settings-row small,#fullPageBody .settings-row span,#fullPageBody .transaction-row small,#fullPageBody .full-bet-summary p,#fullPageBody .ticket-type small,#fullPageBody .profile-menu-row small,#fullPageBody .setting-item small,#fullPageBody .support-ticket small{color:#F2E9D8!important}
 #fullPageBody .full-page-section-title span{color:#641E36!important}
-#appView #betslip,#appView #betslip .bet-list,#appView #betslip .bet-bottom,#appView #betslip .bet-item,#appView #betslip .stake-box{background:#E6C886!important;color:#491225!important;border-color:#AD8148!important}
-#appView #betslip .bet-head,#appView #betslip .bet-tabs{background:#491225!important;color:#E6C886!important;border-color:#D7B36A!important}
-#appView #betslip .bet-tab{color:#D7B36A!important}
+#appView #betslip,#appView #betslip .bet-list,#appView #betslip .bet-bottom,#appView #betslip .bet-item,#appView #betslip .stake-box{background:#F2E9D8!important;color:#491225!important;border-color:#B9A685!important}
+#appView #betslip .bet-head,#appView #betslip .bet-tabs{background:#491225!important;color:#F2E9D8!important;border-color:#E8DCC6!important}
+#appView #betslip .bet-tab{color:#E8DCC6!important}
 #appView #betslip .stake-box input,#appView #betslip .stake-box span,#appView #betslip .sum-row b{color:#491225!important}
-#appView #betslip .bet-tab.active{background:#E6C886!important;color:#491225!important;border-color:#D7B36A!important}
-.modal-card{background:#491225!important;color:#E6C886!important;border-color:#D7B36A80!important}
-.modal-card .method.active,.modal-card .modal-action{background:#D7B36A!important;color:#491225!important;border-color:#D7B36A!important}
+#appView #betslip .bet-tab.active{background:#F2E9D8!important;color:#491225!important;border-color:#E8DCC6!important}
+.modal-card{background:#491225!important;color:#F2E9D8!important;border-color:#E8DCC680!important}
+.modal-card .method.active,.modal-card .modal-action{background:#E8DCC6!important;color:#491225!important;border-color:#E8DCC6!important}
 
 
-/* Two-colour theme: wine surfaces and champagne-gold surfaces only. */
-#loginView .login-card,#loginView .login-shell{background:#D7B36A!important}
-#loginView .login-access-panel,#loginView .login-trust-row span,#loginView .login-security.premium div,#loginView .login-input-wrap{background:#E6C886!important;border-color:#AD8148!important}
-#loginView .login-access-icon{background:#D7B36A!important;border-color:#AD8148!important;color:#491225!important}
+/* Two-colour theme: wine surfaces and beige surfaces only. */
+#loginView .login-card,#loginView .login-shell{background:#E8DCC6!important}
+#loginView .login-access-panel,#loginView .login-trust-row span,#loginView .login-security.premium div,#loginView .login-input-wrap{background:#F2E9D8!important;border-color:#B9A685!important}
+#loginView .login-access-icon{background:#E8DCC6!important;border-color:#B9A685!important;color:#491225!important}
 #loginView .login-access-icon svg{stroke:#491225!important}
 #loginView .login-card .field input::placeholder{color:#641E36!important}
-#loginView .signin{background:linear-gradient(110deg,#751B37,#491225)!important;color:#E6C886!important;border-color:#491225!important;box-shadow:0 8px 20px #49122525!important}
+#loginView .signin{background:linear-gradient(110deg,#751B37,#491225)!important;color:#F2E9D8!important;border-color:#491225!important;box-shadow:0 8px 20px #49122525!important}
 #loginView .login-security.premium span{color:#491225!important}
 #appView .content .filter-row{background:#751B37!important}
 #appView #sidebar .side-title,#appView #sidebar .side-btn,#appView #sidebar .league-btn,#appView #sidebar .country-toggle,#appView #sidebar .league-copy b,#appView #sidebar .league-copy small,#appView #sidebar .country-toggle small,#appView #sidebar .country-chevron{color:#491225!important}
 #appView .content .league-head b,#appView .content .league-head>span,#appView .content .league-name b,#appView .content .league-name small,#appView .content .teams b,#appView .content .match .meta,#appView .content .odds-primary .odd span,#appView .content .odds-primary .odd strong,#appView .content .more-markets-btn.compact,#appView .content .more-markets-btn.compact span:last-child{color:#491225!important}
-#appView .content .more-markets-btn.compact{background:#D7B36A!important;border-color:#AD8148!important}
+#appView .content .more-markets-btn.compact{background:#E8DCC6!important;border-color:#B9A685!important}
 #appView .content .odds-primary .odd.selected,#appView #matches .match .odds-primary .odd.selected{background:#751B37!important;border-color:#491225!important}
-#appView .content .odds-primary .odd.selected strong,#appView .content .odds-primary .odd.selected span,#appView #matches .match .odds-primary .odd.selected strong{color:#E6C886!important}
-#appView .mobile-nav .nav-item{color:#D7B36A!important}
-#appView .mobile-nav .nav-item.active{color:#E6C886!important}
-#fullPageBody > .market-page-hero{background:#E6C886!important;border-color:#AD8148!important;color:#491225!important}
+#appView .content .odds-primary .odd.selected strong,#appView .content .odds-primary .odd.selected span,#appView #matches .match .odds-primary .odd.selected strong{color:#F2E9D8!important}
+#appView .mobile-nav .nav-item{color:#E8DCC6!important}
+#appView .mobile-nav .nav-item.active{color:#F2E9D8!important}
+#fullPageBody > .market-page-hero{background:#F2E9D8!important;border-color:#B9A685!important;color:#491225!important}
 #fullPageBody .market-page-league,#fullPageBody .market-page-team,#fullPageBody .market-page-score,#fullPageBody .market-page-score small,#fullPageBody .market-group-head b,#fullPageBody .market-group-head span,#fullPageBody .market-tab,#fullPageBody .market-selection-grid .market-odd span,#fullPageBody .market-selection-grid .market-odd strong,#fullPageBody .market-page-note{color:#491225!important}
-#fullPageBody .market-tab.active,#fullPageBody .market-selection-grid .market-odd.selected{background:#751B37!important;border-color:#491225!important;color:#E6C886!important}
-#fullPageBody .market-selection-grid .market-odd.selected span,#fullPageBody .market-selection-grid .market-odd.selected strong{color:#E6C886!important}
-#appView #betslip .bet-head,#appView #betslip .bet-tabs,#appView #betslip .bet-head b{color:#E6C886!important}
+#fullPageBody .market-tab.active,#fullPageBody .market-selection-grid .market-odd.selected{background:#751B37!important;border-color:#491225!important;color:#F2E9D8!important}
+#fullPageBody .market-selection-grid .market-odd.selected span,#fullPageBody .market-selection-grid .market-odd.selected strong{color:#F2E9D8!important}
+#appView #betslip .bet-head,#appView #betslip .bet-tabs,#appView #betslip .bet-head b{color:#F2E9D8!important}
 #appView #betslip .bet-item .pick,#appView #betslip .bet-item .game,#appView #betslip .summary,#appView #betslip .stake-row label{color:#491225!important}
-#appView #betslip .place-bet:not(:disabled){background:#751B37!important;color:#E6C886!important;border-color:#491225!important}
+#appView #betslip .place-bet:not(:disabled){background:#751B37!important;color:#F2E9D8!important;border-color:#491225!important}
 
+
+/* Burgundy + Beige final balance: brand imagery and status colours unchanged. */
+#loginView .login-card,#loginView .login-shell{background:#E8DCC6!important}
+#loginView .login-visual{background:radial-gradient(ellipse at 100% 0,#751B37,transparent 61%),linear-gradient(145deg,#491225,#2F101C 85%)!important}
+#loginView .login-visual h2,#loginView .login-visual h2 span,#loginView .login-visual-copy{color:#F2E9D8!important}
+#loginView .login-access-panel,#loginView .login-trust-row span,#loginView .login-security.premium div,#loginView .login-input-wrap{background:#F2E9D8!important;border-color:#C8B797!important}
+#loginView .signin{background:#491225!important;color:#F2E9D8!important;border-color:#491225!important}
+#loginView .login-card .demo-note,#loginView .login-card .login-legal{color:#641E36!important}
+#appView .topbar,#appView .mobile-nav,#fullPage .full-page-head,#fullPage:has(> #fullPageBody > .market-page-hero)>.full-page-head{background:#491225!important;color:#F2E9D8!important;border-color:#C8B797!important}
+#appView .content .filter-row,#appView .content .section-head{background:#751B37!important;color:#F2E9D8!important}
+#appView .content .league-head,#appView #matches .league-head{background:#D9C8AD!important;border-color:#C8B797!important}
+#appView .content .match,#appView #matches .match{background:#F2E9D8!important;border-color:#C8B797!important}
+#appView .content .odds-primary .odd,#appView #matches .match .odds-primary .odd{background:#E8DCC6!important;border-color:#C8B797!important}
+#appView .content .odds-primary .odd.selected,#appView #matches .match .odds-primary .odd.selected{background:#751B37!important;border-color:#491225!important}
+#appView .topbar .wallet-chip.deposit{background:#E8DCC6!important;color:#491225!important;border-color:#C8B797!important}
+#appView .mobile-nav .nav-item.active{color:#F2E9D8!important}
+#appView .mobile-nav .nav-item.active::after{background:#E8DCC6!important}
+#fullPageBody .market-tab.active,#fullPageBody .market-selection-grid .market-odd.selected{background:#751B37!important;border-color:#491225!important;color:#F2E9D8!important}
+#fullPageBody .market-selection-grid .market-odd.selected span,#fullPageBody .market-selection-grid .market-odd.selected strong{color:#F2E9D8!important}
 </style>
 
 <link rel="preload" as="image" href="./kimem-logo-r6.png">
