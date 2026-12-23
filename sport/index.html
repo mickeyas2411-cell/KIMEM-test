@@ -4804,6 +4804,43 @@ html,body{background:#E8DCC6;color:#491225}
 /* Unified single burgundy header, filters and sports shortcuts above promo display. */
 #appView .topbar,#appView .content .filter-row,#appView .content .kimem-sport-shortcuts,#appView .content .filter-row #menuBtn{background:#491225!important}
 #appView .content .filter-row .filter,#appView .content .filter-row .filter.active,#appView .content .kimem-sport-shortcuts button,#appView .content .kimem-sport-shortcuts button.active{background:transparent!important}
+
+/* Consistent sportsbook typography and guest entry; preserve colours and menus. */
+:root{--q-type:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+html,body,button,input,select,textarea{font-family:var(--q-type)!important}
+#appView .content .kimem-sport-shortcuts button{font-family:var(--q-type)!important;font-weight:600!important}
+#appView .content .filter-row .filter,#appView .content .section-head h3{font-weight:700!important;letter-spacing:.1px!important}
+#appView .content .teams b,#appView #matches .match .teams b{font-weight:650!important;line-height:1.25!important}
+#appView .content .odds-primary .odd strong,#appView #matches .match .odds-primary .odd strong,#appView .balance-box b,#fullPageBody .market-odd strong{font-variant-numeric:tabular-nums;font-weight:700!important;letter-spacing:0!important}
+#appView .content .league-name b,#appView #matches .league-name b{font-weight:650!important}
+#appView .mobile-nav .nav-item{font-family:var(--q-type)!important;font-weight:600!important}
+#appView .register-entry{border:0;background:transparent;color:#F2E9D8;cursor:pointer;font-weight:750;font-size:12px;letter-spacing:.15px;padding:2px 4px;white-space:nowrap;line-height:1.2}
+#appView.guest-mode .balance-box>small,#appView.guest-mode #balanceTop,#appView.guest-mode #mBets .nav-badge,#appView.guest-mode #notifyBtn .notify-dot{display:none!important}
+#appView.guest-mode .balance-box{justify-content:center!important;align-items:center!important}
+#loginView .guest-back{display:block;width:100%;border:1px solid #B9A685;border-radius:8px;padding:10px;margin:9px 0 0;color:#491225;background:transparent;font-weight:700;font-size:12px}
+#loginView .login-feedback{color:#751B37;font-size:12px;line-height:1.4;margin:5px 0 0}
+#loginView .login-feedback:empty{display:none}
+#loginView .field label{font-size:11px!important;font-weight:650!important}
+#loginView .field input{font-size:15px!important}
+#loginView .signin{font-size:13px!important;font-weight:750!important}
+#fullPageBody .full-page-section-title h3,#fullPageBody .market-group-head b{font-size:14px!important;font-weight:700!important}
+#fullPageBody .full-card b,#fullPageBody .profile-menu-row b,#fullPageBody .settings-row b,#fullPageBody .setting-item b,#fullPageBody .transaction-row b,#fullPageBody .ticket-type b{font-size:13px!important;line-height:1.35!important}
+#fullPageBody .full-card small,#fullPageBody .settings-row small,#fullPageBody .profile-menu-row small,#fullPageBody .setting-item small,#fullPageBody .transaction-row small,#fullPageBody .ticket-type small{font-size:11px!important;line-height:1.45!important}
+@media(max-width:760px){
+ #appView .topbar .register-entry{font-size:10px!important;letter-spacing:0}
+ #appView .content .filter-row .filter,#appView .content .filter-row [data-mode="all"]::after{font-size:11px!important;font-weight:700!important}
+ #appView .content .filter-row [data-mode="all"]{font-size:0!important}
+ #appView .content .kimem-sport-shortcuts button{font-size:11px!important}
+ #appView #matches .match .teams b{font-size:13px!important}
+ #appView #matches .match .odds-primary .odd strong{font-size:13px!important}
+ #appView #matches .league-name b,#appView #matches .kimem-table-head span{font-size:11px!important}
+ #appView #matches .match .meta{font-size:10px!important;line-height:1.25!important}
+ #appView #matches .match .more-markets-btn.compact{font-size:9px!important}
+ #appView .content .section-head h3{font-size:13px!important}
+ #appView .content .section-head span{font-size:10px!important}
+ #appView .mobile-nav .nav-item{font-size:10px!important}
+}
+
 </style>
 
 <link rel="preload" as="image" href="./kimem-logo-r6.png">
@@ -4812,7 +4849,7 @@ html,body{background:#E8DCC6;color:#491225}
 <body>
 
 <!-- LOGIN -->
-<section id="loginView">
+<section id="loginView" class="hidden">
   <div class="login-shell">
     <div class="login-visual" aria-hidden="true">
       <div class="login-visual-top">
@@ -4882,20 +4919,21 @@ html,body{background:#E8DCC6;color:#491225}
       </div>
 
       <button class="signin" type="submit">SIGN IN TO KIMEM</button>
+      <button class="guest-back" id="guestBack" type="button">BACK TO LOBBY</button><p id="loginFeedback" role="status" class="login-feedback"></p>
 
       <div class="login-security premium">
         <div><span>🔐</span><b>SECURE</b><small>Protected account access</small></div>
         <div><span>⚡</span><b>FAST</b><small>Optimized for mobile</small></div>
         <div><span>◉</span><b>RESPONSIBLE</b><small>18+ safer play</small></div>
       </div>
-      <p class="demo-note">Demo mode · any username and password will work.</p>
+      <p class="demo-note">Demo mode · use sample details only. Do not enter real credentials.</p>
       <div class="login-legal">18+ · Play responsibly · KIMEM SPORT BET demo interface</div>
     </form>
   </div>
 </section>
 
 <!-- APP -->
-<section id="appView" class="hidden">
+<section id="appView" class="guest-mode">
 
 <header class="topbar">
   <div class="brand">
@@ -4910,7 +4948,7 @@ html,body{background:#E8DCC6;color:#491225}
   <div class="header-right">
     <div class="balance-box">
       <small>BALANCE</small>
-      <b id="balanceTop">ETB 2,450.00</b>
+      <b id="balanceTop">—</b><button id="registerBtn" class="register-entry" type="button" aria-label="Register or sign in">REGISTER</button>
     </div>
 
     <button class="wallet-chip deposit" type="button" data-wallet="deposit">DEPOSIT</button>
@@ -5193,6 +5231,7 @@ function teamRowsHTML(event){
 }
 
 let balance = 2450;
+let demoSignedIn = false;
 let selected = [];
 let sport = "all";
 let leagueFilter = "all";
@@ -5717,8 +5756,24 @@ function renderLeagueMenu(){
 
 
 function syncBalance(){
-  $("balanceTop").textContent = money(balance);
-  if($("fullPageBalance")) $("fullPageBalance").textContent = money(balance);
+  const displayBalance = demoSignedIn ? money(balance) : "GUEST";
+  $("balanceTop").textContent = displayBalance;
+  if($("fullPageBalance")) $("fullPageBalance").textContent = displayBalance;
+  $("appView").classList.toggle("guest-mode", !demoSignedIn);
+  $("registerBtn").classList.toggle("hidden",demoSignedIn);
+}
+function requireDemoAccount(){
+  if(demoSignedIn) return true;
+  showToast("Register or sign in using the Register button.");
+  return false;
+}
+function showGuestLobby(){
+  $("loginView").classList.add("hidden");
+  $("appView").classList.remove("hidden");
+  closeFullPage(); closeMenu();
+  clearMobileActive(); $("mHome").classList.add("active");
+  renderAll(); connectKimemSportsBackend();
+  window.scrollTo(0,0);
 }
 
 function showToast(message){
@@ -5749,16 +5804,25 @@ function pickName(pick){
   return pick;
 }
 
-/* LOGIN */
+/* Guest-first lobby; existing sign-in is explicitly demo only. */
+$("registerBtn").addEventListener("click", function(){
+  closeFullPage(); closeMenu();
+  $("appView").classList.add("hidden");
+  $("loginView").classList.remove("hidden");
+  $("loginFeedback").textContent="";
+  window.scrollTo(0,0);
+});
+$("guestBack").addEventListener("click",function(){ showGuestLobby(); });
 $("loginForm").addEventListener("submit", function(e){
   e.preventDefault();
-
-  $("loginView").classList.add("hidden");
-  $("appView").classList.remove("hidden");
-
-  renderAll();
-  connectKimemSportsBackend();
-  window.scrollTo(0,0);
+  if(!$("username").value.trim() || !$("password").value){
+    $("loginFeedback").textContent="Enter a username and password for the demo.";
+    return;
+  }
+  demoSignedIn=true;
+  $("password").value="";
+  $("loginFeedback").textContent="";
+  showGuestLobby();
 });
 
 if($("passwordToggle")){
@@ -6142,7 +6206,7 @@ function renderMatches(){
   });
 
   $("matches").innerHTML=html || '<div class="panel empty"><b>No matches found</b>Try another sport, league or filter.</div>';
-  $("matchCountLabel").textContent=count+(count===1?" event":" events");
+  $("matchCountLabel").textContent=count+(count===1?" event":" events")+(sportsDataConfig.provider==="not-connected"?" · DEMO":"");
   bindOdds($("matches"));
   bindMoreMarkets($("matches"),null);
 }
@@ -6186,7 +6250,9 @@ function renderSlip(){
   $("totalOdds").textContent = total ? total.toFixed(2) : "0.00";
   $("potential").textContent = money(total * st);
 
+  $("placeBet").textContent=demoSignedIn?"PLACE BET":"REGISTER FIRST";
   $("placeBet").disabled =
+    !demoSignedIn ||
     !selected.length ||
     st <= 0 ||
     st > balance;
@@ -6261,6 +6327,7 @@ $("searchBox").addEventListener("input",renderMatches);
 $("stake").addEventListener("input",renderSlip);
 
 $("placeBet").addEventListener("click",function(){
+  if(!requireDemoAccount()) return;
   const st = Math.max(0,Number($("stake").value)||0);
 
   if(!selected.length || st<=0 || st>balance) return;
@@ -6314,6 +6381,7 @@ $("videoFile").addEventListener("change",function(){
 
 /* WALLET */
 function openWallet(type){
+  if(!requireDemoAccount()) return;
   walletMode = type;
 
   $("walletTitle").textContent =
@@ -6351,6 +6419,7 @@ document.querySelectorAll(".method").forEach(function(btn){
 });
 
 $("walletAction").addEventListener("click",function(){
+  if(!requireDemoAccount()) return;
   const amount = Math.max(0,Number($("walletAmount").value)||0);
 
   if(!amount){
@@ -6419,6 +6488,7 @@ $("closeInfo").addEventListener("click",function(){
 });
 
 $("notifyBtn").addEventListener("click",function(){
+  if(!requireDemoAccount()) return;
   showInfo(
     "Notifications",
     '<div class="history">'+
@@ -6471,7 +6541,7 @@ function renderMarketPage(leagueKey,eventId,category,parent){
   fullPageParent=parent||null;
 
   $("fullPage").classList.remove("hidden");
-  $("fullPageBalance").textContent=money(balance);
+  $("fullPageBalance").textContent = demoSignedIn ? money(balance) : "GUEST";
   $("fullPageTitle").textContent="Match Markets";
 
   $("fullPageBody").innerHTML=
@@ -6691,9 +6761,8 @@ function renderProfileHome(){
   if($("fullLogout")){
     $("fullLogout").addEventListener("click",function(){
       closeFullPage();
-      $("appView").classList.add("hidden");
-      $("loginView").classList.remove("hidden");
-      window.scrollTo(0,0);
+      demoSignedIn=false; balance=2450; selected=[];
+      showGuestLobby();
     });
   }
 }
@@ -7212,9 +7281,10 @@ function renderProfileSection(section){
 }
 
 function renderFullPage(type){
+  if((type==="profile"||type==="bets")&&!requireDemoAccount()) return;
   currentFullPage = type;
   $("fullPage").classList.remove("hidden");
-  $("fullPageBalance").textContent = money(balance);
+  $("fullPageBalance").textContent = demoSignedIn ? money(balance) : "GUEST";
 
   if(type === "live"){
     $("fullPageTitle").textContent = "Live Matches";
@@ -7243,7 +7313,7 @@ function renderFullPage(type){
       '<div class="full-page-section"><div class="full-page-section-title"><h3>Your Selections</h3><span>'+selected.length+' selected</span></div><div class="full-slip-card">'+items+
       '<div class="full-slip-controls"><div class="full-stake"><label>STAKE</label><input id="fullStake" type="number" min="0" value="'+currentStake+'"></div>'+
       '<div class="summary"><div class="sum-row"><span>Total Odds</span><b>'+(total ? total.toFixed(2) : '0.00')+'</b></div><div class="sum-row win"><span>Potential Win</span><b id="fullPotential">'+money(total*currentStake)+'</b></div></div>'+
-      '<button class="full-place" id="fullPlace" type="button" '+(!selected.length || currentStake<=0 || currentStake>balance ? 'disabled' : '')+'>PLACE BET</button></div></div></div>';
+      '<button class="full-place" id="fullPlace" type="button" '+(!demoSignedIn || !selected.length || currentStake<=0 || currentStake>balance ? 'disabled' : '')+'>'+(demoSignedIn?'PLACE BET':'REGISTER FIRST')+'</button></div></div></div>';
 
     $("fullPageBody").querySelectorAll("[data-full-remove]").forEach(function(btn){
       btn.addEventListener("click",function(){
@@ -7287,6 +7357,9 @@ function renderFullPage(type){
 }
 
 function openFullPage(type){
+  if((type==="profile"||type==="bets")&&!requireDemoAccount()){
+    clearMobileActive(); $("mHome").classList.add("active"); return;
+  }
   fullPageParent = null;
   renderFullPage(type);
   document.body.style.overflow = "hidden";
@@ -7380,6 +7453,7 @@ function renderAll(){
   renderSlip();
   syncBalance();
 }
+showGuestLobby();
 
 })();
 </script>
