@@ -1,28 +1,89 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071326"><title>QIMEM GAMES | Arena</title><script id="kimem-telegram" defer src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071326"><title>QIMEM GAMES | Arena</title><meta name="referrer" content="strict-origin">
+<script id="qimem-recovery-v1">
 (function(){
- const sdk=document.getElementById('kimem-telegram');
  const inside=/tgWebApp(?:Platform|Data|Version)=/.test(location.hash+location.search)||!!window.TelegramWebviewProxy;
- let done=false;
- function recover(){
-   if(done||!inside)return;
-   const banner=document.getElementById('kimem-retry');
-   if(!banner){setTimeout(recover,300);return}
-   banner.hidden=false;
-   banner.querySelector('button').onclick=()=>location.reload();
+ let announced=false,ready=false,dom=false,attempt=0,active=false,retryTimer,slowTimer;
+ const sent=new Set();
+ window.qimemReport=function(code){
+  if(sent.has(code)||sent.size>=8)return;
+  sent.add(code);
+  fetch("https://qimem-arena-health.mickeyas2411.workers.dev/e/"+code,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(()=>{});
+ };
+ window.qimemWhenReady=function(fn){
+  if(ready)fn();else window.addEventListener("kimem-sdk-ready",fn,{once:true});
+ };
+ window.qimemEnroll=async function(url,options){
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+  try{
+   const response=await fetch(url,{...options,signal:ctl.signal});
+   const data=await response.json().catch(()=>null);
+   if(!response.ok||!data)qimemReport("registration");
+   return {ok:response.ok,status:response.status,headers:response.headers,json:async()=>data||{}};
+  }catch(e){qimemReport(ctl.signal.aborted?"registration-timeout":"registration");throw e}
+  finally{clearTimeout(timer)}
+ };
+ function show(){
+  if(!inside||ready)return;
+  const banner=document.getElementById("kimem-retry");
+  if(!banner)return;
+  banner.hidden=false;
+  banner.querySelector("button").onclick=()=>{if(!ready)location.reload()};
  }
- function connected(){
-   const web=window.Telegram?.WebApp;
-   if(!web||typeof web.ready!=='function'){recover();return}
-   try{web.ready()}catch(e){recover();return}
-   if(inside&&!web.initData){recover();return}
-   done=true;clearTimeout(timer);
-   document.getElementById('kimem-retry').hidden=true;
-   window.dispatchEvent(new Event('kimem-sdk-ready'));
+ function connect(){
+  if(ready)return true;
+  const web=window.Telegram?.WebApp;
+  if(typeof web?.ready!=="function")return false;
+  try{if(!announced){web.ready();announced=true}}catch(e){return false}
+  if(inside&&!web.initData){qimemReport("missing-auth");return false}
+  if(!dom)return true;
+  ready=true;clearTimeout(slowTimer);clearTimeout(retryTimer);
+  document.getElementById("kimem-retry").hidden=true;
+  window.dispatchEvent(new Event("kimem-sdk-ready"));
+  return true;
  }
- const timer=setTimeout(recover,8500);
- sdk.addEventListener('load',connected,{once:true});
- sdk.addEventListener('error',recover,{once:true});
+ function load(){
+  if(ready||active||connect())return;
+  clearTimeout(retryTimer);
+  if(navigator.onLine===false){show();return}
+  active=true;attempt++;
+  const script=document.createElement("script");
+  script.src="https://telegram.org/js/telegram-web-app.js";
+  script.async=true;
+  script.onload=script.onerror=()=>{
+   active=false;
+   if(connect()||!inside)return;
+   qimemReport("sdk-error");show();
+   if(attempt<3)retryTimer=setTimeout(load,attempt*1800);
+  };
+  document.head.appendChild(script);
+ }
+ window.addEventListener("error",e=>{
+  if(e.target?.tagName==="SCRIPT"&&e.target.src.startsWith(location.origin+"/"))qimemReport("asset");
+  else if(e.message&&inside)qimemReport("runtime");
+ },true);
+ document.addEventListener("DOMContentLoaded",()=>{
+  dom=true;
+  if(!connect()&&!inside){ready=true;window.dispatchEvent(new Event("kimem-sdk-ready"))}
+  if(!ready&&(!active||navigator.onLine===false))show();
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("./arena-sw.js",{updateViaCache:"none"}).catch(()=>qimemReport("cache"));
+ },{once:true});
+ window.addEventListener("online",()=>{
+  if(!ready){attempt=0;load()}
+  else if(typeof refreshQimemLobbyBalance==="function")refreshQimemLobbyBalance();
+ });
+ window.addEventListener("pageshow",()=>{if(!ready)connect()});
+ slowTimer=setTimeout(()=>{if(inside&&!connect()){show();qimemReport("sdk-slow")}},8500);
+ let touched=false;
+ for(const type of ["pointerdown","keydown","touchstart"])document.addEventListener(type,()=>{touched=true},{once:true});
+ setTimeout(()=>{
+  if(!inside||ready||touched||!active||!dom||document.hidden||!navigator.onLine||connect())return;
+  try{
+   const key="qimem-stalled-at";
+   if(Date.now()-Number(sessionStorage.getItem(key)||0)<300000)return;
+   sessionStorage.setItem(key,String(Date.now()));location.reload();
+  }catch{}
+ },18000);
+ load();
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
@@ -949,7 +1010,7 @@ function newBoard(){const el=document.getElementById('board');el.innerHTML='';co
     if(el)new MutationObserver(translateGreeting).observe(el,{childList:true,characterData:true,subtree:true});
   });
 })();
-</script><script defer src="./kimem-player-connect.js?v=05a2bd0"></script><script>
+</script><script defer src="./kimem-player-connect.js?v=arena-recovery-1"></script><script>
 const qimemWalletOrigin='https://qimem-pay.mickeyas2411.workers.dev';
 let qimemBalanceFrame=null;
 let qimemVerifiedWallet=null;
@@ -1007,8 +1068,7 @@ window.addEventListener('message',event=>{
 });
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshQimemLobbyBalance()});
 window.addEventListener('pageshow',refreshQimemLobbyBalance);
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refreshQimemLobbyBalance);
-else refreshQimemLobbyBalance();
+window.qimemWhenReady(refreshQimemLobbyBalance);
 function openQimemDeposit(){return openQimemPay('deposit')}
 function openQimemWithdraw(){return openQimemPay('withdraw')}
 function openQimemWallet(){return openQimemPay('wallet')}
@@ -1163,7 +1223,7 @@ async function kimemHistoryLoad(){
   kimemHistoryData={...data,historyStake:stake};kimemHistoryRender();
  }catch(e){if(request===kimemHistoryRequest)status.textContent='Could not load game history. Please reopen History to retry.'}
 }
-</script><script src="./bonus-center.js" defer></script><script id="qimem-coupon-compact-inline-v2">
+</script><script src="./bonus-center.js?v=arena-recovery-1" defer></script><script id="qimem-coupon-compact-inline-v2">
 /* QIMEM Game Arena: isolated coupon redemption and separate Promo Bonus balance.
    Purely additive. Does not alter main wallet, existing Bingo sections or referral engine. */
 (()=>{
@@ -1278,7 +1338,7 @@ const auth=tg?.initData||"";
  if(auth)refresh();
  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&auth)refresh()});
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();
+window.qimemWhenReady(install);
 })();
 
 </script>
@@ -1311,7 +1371,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 #lobby .game.sport .g-action.alt{position:absolute;z-index:2;left:17%;bottom:3%;width:66%;height:12.5%;min-height:0;margin:0;padding:0;background:transparent;border:0;box-shadow:none;color:transparent;text-shadow:none;font-size:0;cursor:pointer;border-radius:10px}
 #lobby .game.sport .g-action.alt:focus-visible{outline:2px solid #fff0b8;outline-offset:2px}
 </style>
-<script src="./qimem-player-presence.js?v=20261218-rank" defer></script><script id="qimem-live-player-count-script">
+<script src="./qimem-player-presence.js?v=arena-recovery-1" defer></script><script id="qimem-live-player-count-script">
 /* Room counters show verified cards purchased for the CURRENT round, never online presence. */
 (function(){
  const gameOrigin='https://kimem-bingo-backend.mickeyas2411.workers.dev';

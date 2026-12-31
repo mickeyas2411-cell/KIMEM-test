@@ -1,3 +1,4 @@
+(window.qimemWhenReady || (fn=>fn()))(function(){
 /* Isolated QIMEM Bonus Center and silent verified new-player enrollment.
    Existing Bingo screens, keyboard buttons and wallets are unchanged. */
 (function(){
@@ -8,7 +9,7 @@
  const start=tg?.initDataUnsafe?.start_param||p.get("tgWebAppStartParam")||"";
  const bonusLaunch=["bonus","bonus_history","referral","ref_enter","bonus_help","promo"].includes(start)||/^ref_[a-f0-9]{16}$/.test(start);
  const endpoint="https://qimem-pay.mickeyas2411.workers.dev/api/v1/customer/bonus-center";
- const signup=fetch("https://kimem-bingo-backend.mickeyas2411.workers.dev/api/player/register",{
+ const signup=(window.qimemEnroll || fetch)("https://kimem-bingo-backend.mickeyas2411.workers.dev/api/player/register",{
   method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:auth})
  }).then(async r=>r.ok?await r.json():null).catch(()=>null);
  if(!bonusLaunch)return;
@@ -141,3 +142,5 @@
   try{profile=await requestBonus();show()}catch{status.textContent="Bonus Center አሁን አይገኝም። እንደገና ክፈት።";show()}
  })();
 })();
+
+});

@@ -1,3 +1,4 @@
+(window.qimemWhenReady || (fn=>fn()))(function(){
 /* KIMEM: isolated, server-verified Telegram player registration. */
 (() => {
   'use strict';
@@ -48,7 +49,7 @@
       return;
     }
     try {
-      const response = await fetch(endpoint, {
+      const response = await (window.qimemEnroll || fetch)(endpoint, {
         method: 'POST',
         headers: {'content-type': 'application/json'},
         body: JSON.stringify({initData: telegram.initData}),
@@ -79,3 +80,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
   else start();
 })();
+
+});

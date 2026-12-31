@@ -1,3 +1,4 @@
+(window.qimemWhenReady || (fn=>fn()))(function(){
 // QIMEM Test mini app: count authenticated active sessions without modifying the game.
 (()=>{"use strict";
  if(window.__qimemPresenceStarted)return;
@@ -30,3 +31,5 @@
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="hidden")heartbeat()});
  window.addEventListener("online",heartbeat);
 })();
+
+});
