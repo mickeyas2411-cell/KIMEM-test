@@ -2,7 +2,7 @@
 const files={
   "arena-genna.css": "464ccf480a74e6bc1a6926a9da7fbadd9f60c6addc8d4aa6ef13e63fae15a8dc",
   "bonus-center.js": "076c2e993699e64e4205e1e1e22d61390d974e190416ce7987bdfdb51673b794",
-  "index.html": "9c68b0de96d6dcbbde52dea6c42cdc91a6da368489a8b4ee665855878470a8b8",
+  "index.html": "e814c1e326a7c1adf125dca333543fa83cde85cf98dc69c8b4a09d48bedef720",
   "kimem-player-connect.js": "9eddd64efc2cb937b542e416e2cad0f71738792962398d39a7fccd5090a17763",
   "qimem-player-presence.js": "ff254d441a3ea1438f09e8f6d2b7c22bc3680da2c14051fad6b471b8942d9434"
 };
@@ -43,7 +43,7 @@ self.addEventListener("fetch",e=>{
  if(!Object.hasOwn(files,name)||req.headers.has("range"))return;
  if(name==="index.html"&&req.mode!=="navigate")return;
  e.respondWith((async()=>{
-  try{return await timed(root+name,6000)}
+  try{return await timed(root+name,name==="index.html"?2500:4500)}
   catch{
    const saved=await (await caches.open(cacheName)).match(root+name);
    if(saved)return saved;
